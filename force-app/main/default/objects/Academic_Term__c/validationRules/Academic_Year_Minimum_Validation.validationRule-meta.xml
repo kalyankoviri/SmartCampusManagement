@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Academic_Year_Minimum_Validation</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISNEW(),
+    NOT(ISBLANK(Academic_Year__c)),
+    VALUE(LEFT(Academic_Year__c, 4)) &lt; YEAR(TODAY())
+)</errorConditionFormula>
+    <errorDisplayField>Academic_Year__c</errorDisplayField>
+    <errorMessage>A new academic term cannot start before the current calendar year.</errorMessage>
+</ValidationRule>

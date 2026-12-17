@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Class_Faculty_Required</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISBLANK(Faculty__c),
+    NOT(ISPICKVAL(Schedule_Status__c, &quot;- Cancelled&quot;))
+)</errorConditionFormula>
+    <errorDisplayField>Faculty__c</errorDisplayField>
+    <errorMessage>Faculty is required for every class schedule.</errorMessage>
+</ValidationRule>

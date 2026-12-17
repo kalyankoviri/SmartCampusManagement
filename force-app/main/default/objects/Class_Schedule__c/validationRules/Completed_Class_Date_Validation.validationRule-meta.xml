@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Completed_Class_Date_Validation</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISPICKVAL(Schedule_Status__c, &quot;Completed&quot;),
+    Class_Date__c &gt; TODAY()
+)</errorConditionFormula>
+    <errorDisplayField>Schedule_Status__c</errorDisplayField>
+    <errorMessage>A future class cannot be marked as completed.</errorMessage>
+</ValidationRule>

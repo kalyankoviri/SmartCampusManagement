@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Academic_Term_Start_Date_Required</fullName>
+    <active>true</active>
+    <errorConditionFormula>ISBLANK(Start_Date__c)</errorConditionFormula>
+    <errorDisplayField>Start_Date__c</errorDisplayField>
+    <errorMessage>Academic term start date is required.</errorMessage>
+</ValidationRule>

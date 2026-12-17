@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Class_Academic_Term_Required</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(ISBLANK(Academic_Term__c), NOT(ISPICKVAL(Schedule_Status__c, "- Cancelled")))</errorConditionFormula>
+    <errorDisplayField>Academic_Term__c</errorDisplayField>
+    <errorMessage>Academic term is required.</errorMessage>
+</ValidationRule>

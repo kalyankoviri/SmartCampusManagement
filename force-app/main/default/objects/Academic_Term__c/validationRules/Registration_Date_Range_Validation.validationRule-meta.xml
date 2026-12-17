@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Registration_Date_Range_Validation</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    NOT(ISBLANK(Registration_Start_Date__c)),
+    NOT(ISBLANK(Registration_End_Date__c)),
+    Registration_End_Date__c &lt; Registration_Start_Date__c
+)</errorConditionFormula>
+    <errorDisplayField>Registration_End_Date__c</errorDisplayField>
+    <errorMessage>Registration end date cannot be earlier than registration start date.</errorMessage>
+</ValidationRule>

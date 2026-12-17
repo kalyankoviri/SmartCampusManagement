@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Registration_Before_Term_Start_Validatio</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    NOT(ISBLANK(Registration_End_Date__c)),
+    NOT(ISBLANK(Start_Date__c)),
+    Registration_End_Date__c &gt;= Start_Date__c
+)</errorConditionFormula>
+    <errorDisplayField>Registration_End_Date__c</errorDisplayField>
+    <errorMessage>Registration end date must be before the academic term start date.</errorMessage>
+</ValidationRule>
