@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Published_Result_Marks_Required</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    Published__c,
+    OR(
+        ISBLANK(Marks_Obtained__c),
+        ISBLANK(Maximum_Marks__c)
+    )
+)</errorConditionFormula>
+    <errorDisplayField>Published__c</errorDisplayField>
+    <errorMessage>Marks obtained and maximum marks are required before publishing.</errorMessage>
+</ValidationRule>

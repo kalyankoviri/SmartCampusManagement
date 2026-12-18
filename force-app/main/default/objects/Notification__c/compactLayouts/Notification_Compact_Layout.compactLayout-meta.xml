@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Notification_Compact_Layout</fullName>
+    <fields>Name</fields>
+    <fields>Notification_Number__c</fields>
+    <fields>Notification_Title__c</fields>
+    <fields>Notification_Type__c</fields>
+    <fields>Priority__c</fields>
+    <fields>Status__c</fields>
+    <label>Notification Compact Layout</label>
+</CompactLayout>

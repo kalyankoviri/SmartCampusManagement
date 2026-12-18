@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>Confirmation email sent when a student course enrollment is recorded or confirmed.</description>
+    <encodingKey>UTF-8</encodingKey>
+    <name>Enrollment Confirmation Email</name>
+    <style>none</style>
+    <subject>Enrollment Confirmation - {!Student_Enrollment__c.Course__c} ({!Student_Enrollment__c.Enrollment_ID__c})</subject>
+    <type>text</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

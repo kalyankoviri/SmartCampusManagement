@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Interview_Date_Cannot_Be_Past</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISNEW(),
+    NOT(ISBLANK(Interview_Date__c)),
+    Interview_Date__c &lt; TODAY()
+)</errorConditionFormula>
+    <errorDisplayField>Interview_Date__c</errorDisplayField>
+    <errorMessage>New interview date cannot be in the past.</errorMessage>
+</ValidationRule>

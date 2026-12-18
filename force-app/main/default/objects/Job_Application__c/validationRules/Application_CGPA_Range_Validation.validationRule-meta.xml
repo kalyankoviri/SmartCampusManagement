@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Application_CGPA_Range_Validation</fullName>
+    <active>true</active>
+    <errorConditionFormula>OR(
+    CGPA__c &lt; 0,
+    CGPA__c &gt; 10
+)</errorConditionFormula>
+    <errorDisplayField>CGPA__c</errorDisplayField>
+    <errorMessage>CGPA must be between 0 and 10.</errorMessage>
+</ValidationRule>

@@ -1,58 +1,56 @@
-# Salesforce DX Project
+# Smart Campus Management
 
-Salesforce DX is a development approach that brings source-driven development, team collaboration, and continuous integration to the Salesforce Platform. Instead of working directly in an org through a web browser, you work with metadata as source files in a local DX project, track changes in version control, and deploy through automated processes.
+An enterprise **Salesforce DX** application (API v**68.0**) for managing end-to-end university and campus operations—spanning academic departments, student enrollments, faculty schedules, attendance tracking, examinations, fee billing & payments, campus placements, executive analytics, and external ERP integrations.
 
-This project template gets you started with the tools and structure you need to build Salesforce applications using source control, scratch orgs, and the Salesforce CLI.
+---
 
-## Prerequisites
+## Key Capabilities
 
-Before you start, make sure you have:
+- **20 Custom Objects + 1 Platform Event** (`Campus_Event__e`) with 254 custom fields, 299 validation rules, 2 record types, 20 compact layouts, and 20 page layouts.
+- **Enterprise Apex Architecture**: `TriggerHandler` framework, 14 object triggers/handlers, 5 domain service classes, centralized `CampusSelector`, `CampusSecurityUtil` (CRUD/FLS & `WITH USER_MODE`), `CampusLogger`, and `CampusWrappers`.
+- **Lightning Experience Portal**: `Smart_Campus` App, `Smart_Campus_Home` FlexiPage, `CampusPortalController`, and 7 Lightning Web Components (`campusAppContainer`, `campusDashboard`, `studentPortal`, `facultyPortal`, `attendanceScreen`, `financePortal`, `placementPortal`).
+- **Declarative Automation**: 5 Record-Triggered Flows, 1 Approval Process (`Job_Posting__c.Job_Posting_Approval`), 1 Workflow, and 4 Email Templates.
+- **Integrations & Async Apex**: `CampusRestApi` (`/smartcampus/v1/*`), `CampusExternalCalloutService` (`Campus_External_API` Named Credential), `CampusIntegrationQueueable`, and `CampusNightlyBatch`.
+- **Analytics**: 5 Custom Report Types, 6 Reports, and `Smart_Campus_Executive_Dashboard`.
 
-- **Salesforce CLI** - Download from [developer.salesforce.com/tools/salesforcecli](https://developer.salesforce.com/tools/salesforcecli). See [Install Salesforce CLI](https://developer.salesforce.com/docs/atlas.en-us.sfdx_setup.meta/sfdx_setup/sfdx_setup_install_cli.htm) for details.
-- **VS Code with Salesforce Extension Pack** - See [Installation Instructions](https://developer.salesforce.com/docs/platform/sfvscode-extensions/guide/install.html) for details. Includes the Agentforce Vibes extension.
-- **A development org** - Sign up for a free Developer Edition org [here](https://developer.salesforce.com/signup).
-- **Dev Hub enabled** (optional, required to create scratch orgs) - You can enable Dev Hub in your development org under Setup > Dev Hub.  See [Provide Developers Access to Salesforce DX Tools](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_setup_dx_tools.htm).
+---
 
-## Project Structure
+## 12-Phase Delivery Summary
 
-Your DX project follows this structure:
+| Phase | Scope | Key Deliverables |
+| :--- | :--- | :--- |
+| **Phase 1** | Data Model & Schema | 20 Custom Objects, 254 Custom Fields, 299 Validation Rules, 2 Record Types, 20 Compact Layouts |
+| **Phase 2** | UI Layouts, Tabs & App | 20 Page Layouts, 20 Custom Tabs, `Smart_Campus` Lightning Application |
+| **Phase 3** | Security & Governance | 5 Roles, 6 Permission Sets, 2 Public Groups, 2 Queues |
+| **Phase 4** | Apex Foundation | `CampusConstants`, `CampusException`, `CampusLogger`, `CampusSecurityUtil`, `CampusSelector`, `CampusWrappers`, `TriggerHandler` |
+| **Phase 5** | Triggers & Business Services | 14 Triggers & Handlers, 5 Domain Services (`StudentEnrollmentService`, `AttendanceService`, `ExaminationResultService`, `FeePaymentService`, `PlacementService`) |
+| **Phase 6** | Declarative Automation | 5 Flows, 4 Email Templates, `Job_Posting_Approval` Approval Process, `Job_Posting__c` Workflow |
+| **Phase 7** | LWC Portals & Controller | `CampusPortalController`, 7 LWCs, `Smart_Campus_Home` FlexiPage |
+| **Phase 8** | Integrations & Async Apex | `CampusRestApi`, `CampusExternalCalloutService`, `CampusIntegrationQueueable`, `CampusNightlyBatch`, `Campus_Event__e`, `Campus_External_API` |
+| **Phase 9** | Reports & Dashboards | 5 Report Types, 6 Reports (`Smart_Campus_Reports`), `Smart_Campus_Executive_Dashboard` |
+| **Phase 10** | Enterprise Security Review | Sharing, CRUD/FLS (`WITH USER_MODE`), SOQL injection & input validation audit |
+| **Phase 11** | Full Deployment & Testing | Deployed to `SmartCampusOrg`; **132/132** Apex tests passing across 19 test classes (**91%** test run coverage) |
+| **Phase 12** | Documentation & Manifest | Regenerated `manifest/package.xml` and enterprise `docs/` suite |
 
-- **`force-app/main/default/`** - Your metadata source files live in this default package directory. You can configure additional package directories in the `sfdx-project.json` file.
-- **`config/`** - Scratch org definitions and project settings
-- **`scripts/`** - Automation scripts for common tasks
-- **`sfdx-project.json`** - Project manifest that defines package directories, namespace, API version, and other project-level settings
+---
 
-See [Salesforce DX Project Configuration](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_ws_config.htm).
+## Documentation
 
-## Get Started
+- [Architecture Guide](docs/ARCHITECTURE.md) — System architecture, ER diagram, sequence diagram, LWC component diagram, and folder structure
+- [API & Integration Documentation](docs/API_DOCUMENTATION.md) — `CampusRestApi` (`/smartcampus/v1/*`), `CampusExternalCalloutService`, `Campus_Event__e`, and `CampusPortalController`
+- [Deployment Guide](docs/DEPLOYMENT_GUIDE.md) — Manifest deployment, phased bootstrap, post-deploy setup, and verification
+- [Developer Guide](docs/DEVELOPER_GUIDE.md) — Coding standards, testing, validation rules, and extension patterns
+- [User Guide](docs/USER_GUIDE.md) — Personas, permission sets, portal walkthroughs, and analytics
+- [Release Notes](docs/RELEASE_NOTES.md) — v1.0.0 release summary
 
-Ready to start developing? The [Get Started with Salesforce DX](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_get_started_dx.htm) guide walks you through your first project, from creating a scratch org to creating a simple Apex class or LWC to deploying your code to a sandbox.
+---
 
-## Common Salesforce CLI Commands
+## Quick Start
 
-Here are common CLI commands that you'll use the most:
+```bash
+# Deploy all metadata using the regenerated manifest
+sf project deploy start --manifest manifest/package.xml --target-org SmartCampusOrg
 
-- `sf org login web`: Authorize an org
-- `sf org open`: Open your org in a browser
-- `sf org create scratch`: Create a scratch org
-- `sf project deploy start`: Deploy metadata to your org
-- `sf project retrieve start`: Retrieve metadata from your org
-- `sf template generate <artifact>`: Scaffold new components, such as Apex classes and triggers, LWC components, Lightning apps, and more
-- `sf apex <command>`: Run Apex tests, run anonymous Apex blocks, and view logs
-- `sf data <command>`: Work with test data
-- `sf alias <command>`: Manage org aliases
-- `sf config <command>`: Configure CLI settings
-
-## Use Agentforce Vibes to Build Lightning Apps
-
-Transform your ideas into custom Lightning apps that extend CRM workflows directly in Lightning Experience. Through natural conversations with Agentforce Vibes, implement custom objects and fields, complex business logic, and dynamic UI components. See [Build a Lightning App Using Agentforce Vibes](https://developer.salesforce.com/docs/platform/einstein-for-devs/guide/lexapp-overview.html).
-
-## Additional Resources
-
-- [Agentforce Vibes Developer Guide](https://developer.salesforce.com/docs/platform/einstein-for-devs/guide/einstein-overview.html)
-- [Salesforce CLI Installation Guide](https://developer.salesforce.com/docs/atlas.en-us.sfdx_setup.meta/sfdx_setup/sfdx_setup_intro.htm)
-- [Salesforce DX Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/)
-- [Salesforce CLI Command Reference](https://developer.salesforce.com/docs/atlas.en-us.sfdx_cli_reference.meta/sfdx_cli_reference/)
-- [Salesforce CLI Plugin Development Guide](https://developer.salesforce.com/docs/platform/salesforce-cli-plugin/guide/conceptual-overview.html)
-- [Salesforce VS Code Extensions Documentation](https://developer.salesforce.com/tools/vscode/)
-
+# Run all Apex tests with code coverage
+sf apex run test --test-level RunLocalTests --code-coverage --result-format human --target-org SmartCampusOrg
+```

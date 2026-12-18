@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Cover_Letter_Length_Validation</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    NOT(ISBLANK(Cover_Letter__c)),
+    LEN(TRIM(Cover_Letter__c)) &lt; 20
+)</errorConditionFormula>
+    <errorDisplayField>Cover_Letter__c</errorDisplayField>
+    <errorMessage>Cover letter must contain at least 20 characters.</errorMessage>
+</ValidationRule>

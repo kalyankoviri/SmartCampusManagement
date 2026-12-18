@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Status_Date_After_Application_Date</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    NOT(ISBLANK(Status_Date__c)),
+    NOT(ISBLANK(Application_Date__c)),
+    Status_Date__c &lt; Application_Date__c
+)</errorConditionFormula>
+    <errorDisplayField>Status_Date__c</errorDisplayField>
+    <errorMessage>Status date cannot be earlier than application date.</errorMessage>
+</ValidationRule>

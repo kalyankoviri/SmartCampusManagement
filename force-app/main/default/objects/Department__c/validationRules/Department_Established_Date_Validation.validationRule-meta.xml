@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Department_Established_Date_Validation</fullName>
+    <active>true</active>
+    <errorConditionFormula>Established_Date__c &gt; TODAY()</errorConditionFormula>
+    <errorDisplayField>Established_Date__c</errorDisplayField>
+    <errorMessage>Department established date cannot be in the future.Department established date cannot be in the future.</errorMessage>
+</ValidationRule>

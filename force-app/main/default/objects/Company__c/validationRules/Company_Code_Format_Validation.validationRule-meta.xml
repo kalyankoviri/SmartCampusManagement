@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Company_Code_Format_Validation</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    NOT(ISBLANK(Company_Code__c)),
+    NOT(REGEX(Company_Code__c, &quot;^[A-Z]{2,5}[0-9]{2,4}$&quot;))
+)</errorConditionFormula>
+    <errorDisplayField>Company_Code__c</errorDisplayField>
+    <errorMessage>Company code must contain 2–5 uppercase letters followed by 2–4 digits (e.g., TECH101).</errorMessage>
+</ValidationRule>

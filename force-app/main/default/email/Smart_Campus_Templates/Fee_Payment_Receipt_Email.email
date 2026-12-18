@@ -1,0 +1,18 @@
+Dear {!Payment__c.Student__c},
+
+Thank you for your fee payment. Please find your payment receipt details below:
+
+Receipt Details:
+- Payment Number: {!Payment__c.Payment_Number__c}
+- Student Fee Record: {!Payment__c.Student_Fee__c}
+- Amount Paid: {!Payment__c.Payment_Amount__c}
+- Payment Date: {!Payment__c.Payment_Date__c}
+- Payment Method: {!Payment__c.Payment_Method__c}
+- Payment Status: {!Payment__c.Payment_Status__c}
+- Transaction ID: {!Payment__c.Transaction_ID__c}
+- Payment Reference: {!Payment__c.Payment_Reference__c}
+
+Please retain this email for your records. If you have any questions, contact the Accounts Office.
+
+Best Regards,
+Smart Campus Finance & Accounts

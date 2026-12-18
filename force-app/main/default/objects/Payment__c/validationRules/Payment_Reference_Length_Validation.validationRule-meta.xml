@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Payment_Reference_Length_Validation</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    NOT(ISBLANK(Payment_Reference__c)),
+    LEN(TRIM(Payment_Reference__c)) &lt; 3
+)</errorConditionFormula>
+    <errorDisplayField>Payment_Reference__c</errorDisplayField>
+    <errorMessage>Payment reference must contain at least 3 characters.</errorMessage>
+</ValidationRule>

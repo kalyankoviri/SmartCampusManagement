@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomTab xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Smart Campus Portal unified LWC workspace hosting Executive Dashboard, Student, Faculty, Attendance, Finance, and Placement portals.</description>
+    <label>Smart Campus Portal</label>
+    <lwcComponent>campusAppContainer</lwcComponent>
+    <motif>Custom55: Books</motif>
+</CustomTab>

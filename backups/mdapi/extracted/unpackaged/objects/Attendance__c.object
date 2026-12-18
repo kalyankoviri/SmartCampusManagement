@@ -1,0 +1,446 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionOverrides>
+        <actionName>Accept</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Accept</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Accept</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>CancelEdit</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>CancelEdit</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>CancelEdit</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Clone</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Clone</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Clone</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Delete</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Delete</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Delete</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Edit</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Edit</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Edit</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>List</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>List</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>List</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>New</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>New</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>New</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>SaveEdit</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>SaveEdit</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>SaveEdit</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Tab</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Tab</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Tab</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <allowInChatterGroups>false</allowInChatterGroups>
+    <compactLayoutAssignment>SYSTEM</compactLayoutAssignment>
+    <deploymentStatus>Deployed</deploymentStatus>
+    <enableActivities>false</enableActivities>
+    <enableBulkApi>true</enableBulkApi>
+    <enableFeeds>false</enableFeeds>
+    <enableHistory>false</enableHistory>
+    <enableLicensing>false</enableLicensing>
+    <enableReports>false</enableReports>
+    <enableSearch>true</enableSearch>
+    <enableSharing>true</enableSharing>
+    <enableStreamingApi>true</enableStreamingApi>
+    <externalSharingModel>ControlledByParent</externalSharingModel>
+    <fields>
+        <fullName>Attendance_Date__c</fullName>
+        <label>Attendance Date</label>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>Attendance_Method__c</fullName>
+        <label>Attendance Method</label>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value>
+                    <fullName>- Manual</fullName>
+                    <default>false</default>
+                    <label>- Manual</label>
+                </value>
+                <value>
+                    <fullName>- QR Code</fullName>
+                    <default>false</default>
+                    <label>- QR Code</label>
+                </value>
+                <value>
+                    <fullName>- Biometric</fullName>
+                    <default>false</default>
+                    <label>- Biometric</label>
+                </value>
+                <value>
+                    <fullName>- RFID</fullName>
+                    <default>false</default>
+                    <label>- RFID</label>
+                </value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Attendance_Number__c</fullName>
+        <displayFormat>ATT-{00000}</displayFormat>
+        <externalId>false</externalId>
+        <label>Attendance Number</label>
+        <trackTrending>false</trackTrending>
+        <type>AutoNumber</type>
+    </fields>
+    <fields>
+        <fullName>Attendance_Status__c</fullName>
+        <label>Attendance Status</label>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value>
+                    <fullName>- Present</fullName>
+                    <default>false</default>
+                    <label>- Present</label>
+                </value>
+                <value>
+                    <fullName>- Absent</fullName>
+                    <default>false</default>
+                    <label>- Absent</label>
+                </value>
+                <value>
+                    <fullName>- Late</fullName>
+                    <default>false</default>
+                    <label>- Late</label>
+                </value>
+                <value>
+                    <fullName>- Half Day</fullName>
+                    <default>false</default>
+                    <label>- Half Day</label>
+                </value>
+                <value>
+                    <fullName>- Excused</fullName>
+                    <default>false</default>
+                    <label>- Excused</label>
+                </value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Check_In_Time__c</fullName>
+        <label>Check-In Time</label>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>DateTime</type>
+    </fields>
+    <fields>
+        <fullName>Check_Out_Time__c</fullName>
+        <label>Check-Out Time</label>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>DateTime</type>
+    </fields>
+    <fields>
+        <fullName>Class_Schedule__c</fullName>
+        <deleteConstraint>SetNull</deleteConstraint>
+        <label>Class Schedule</label>
+        <referenceTo>Class_Schedule__c</referenceTo>
+        <relationshipLabel>Attendances</relationshipLabel>
+        <relationshipName>Attendances</relationshipName>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Faculty__c</fullName>
+        <deleteConstraint>SetNull</deleteConstraint>
+        <label>Faculty</label>
+        <referenceTo>Faculty__c</referenceTo>
+        <relationshipLabel>Attendances</relationshipLabel>
+        <relationshipName>Attendances</relationshipName>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Remarks__c</fullName>
+        <label>Remarks</label>
+        <length>1000</length>
+        <trackTrending>false</trackTrending>
+        <type>LongTextArea</type>
+        <visibleLines>3</visibleLines>
+    </fields>
+    <fields>
+        <fullName>Student__c</fullName>
+        <label>Student</label>
+        <referenceTo>Student__c</referenceTo>
+        <relationshipLabel>Attendances</relationshipLabel>
+        <relationshipName>Attendances</relationshipName>
+        <relationshipOrder>0</relationshipOrder>
+        <reparentableMasterDetail>false</reparentableMasterDetail>
+        <trackTrending>false</trackTrending>
+        <type>MasterDetail</type>
+        <writeRequiresMasterRead>false</writeRequiresMasterRead>
+    </fields>
+    <label>Attendance</label>
+    <listViews>
+        <fullName>All</fullName>
+        <filterScope>Everything</filterScope>
+        <label>All</label>
+    </listViews>
+    <nameField>
+        <label>Attendance Name</label>
+        <type>Text</type>
+    </nameField>
+    <pluralLabel>Attendances</pluralLabel>
+    <searchLayouts/>
+    <sharingModel>ControlledByParent</sharingModel>
+    <validationRules>
+        <fullName>Absent_Student_Check_In_Validation</fullName>
+        <active>true</active>
+        <errorConditionFormula>AND(
+    ISPICKVAL(Attendance_Status__c, &quot;Absent&quot;),
+    NOT(ISBLANK(Check_In_Time__c))
+)</errorConditionFormula>
+        <errorDisplayField>Check_In_Time__c</errorDisplayField>
+        <errorMessage>Absent students cannot have a check-in time.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Absent_Student_Check_Out_Validation</fullName>
+        <active>true</active>
+        <errorConditionFormula>AND(
+    ISPICKVAL(Attendance_Status__c, &quot;Absent&quot;),
+    NOT(ISBLANK(Check_Out_Time__c))
+)</errorConditionFormula>
+        <errorDisplayField>Check_Out_Time__c</errorDisplayField>
+        <errorMessage>Absent students cannot have a check-out time.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Attendance_Check_In_Required</fullName>
+        <active>true</active>
+        <errorConditionFormula>AND(
+    ISPICKVAL(Attendance_Status__c, &quot;Present&quot;),
+    ISBLANK(Check_In_Time__c)
+)</errorConditionFormula>
+        <errorDisplayField>Check_In_Time__c</errorDisplayField>
+        <errorMessage>Check-in time is required for present students.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Attendance_Class_Schedule_Required</fullName>
+        <active>true</active>
+        <errorConditionFormula>ISBLANK(Class_Schedule__c)</errorConditionFormula>
+        <errorDisplayField>Class_Schedule__c</errorDisplayField>
+        <errorMessage>Class schedule is required.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Attendance_Completed_Class_Validation</fullName>
+        <active>true</active>
+        <errorConditionFormula>AND(
+    NOT(ISBLANK(Class_Schedule__c)),
+    ISPICKVAL(
+        Class_Schedule__r.Schedule_Status__c,
+        &quot;Cancelled&quot;
+    )
+)</errorConditionFormula>
+        <errorDisplayField>Class_Schedule__c</errorDisplayField>
+        <errorMessage>Attendance cannot be recorded for a cancelled class.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Attendance_Date_Cannot_Be_Future</fullName>
+        <active>true</active>
+        <errorConditionFormula>Attendance_Date__c &gt; TODAY()</errorConditionFormula>
+        <errorDisplayField>Attendance_Date__c</errorDisplayField>
+        <errorMessage>Attendance date cannot be in the future.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Attendance_Date_Required</fullName>
+        <active>true</active>
+        <errorConditionFormula>ISBLANK(Attendance_Date__c)</errorConditionFormula>
+        <errorDisplayField>Attendance_Date__c</errorDisplayField>
+        <errorMessage>Attendance date is required.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Attendance_Faculty_Required</fullName>
+        <active>true</active>
+        <errorConditionFormula>ISBLANK(Faculty__c)</errorConditionFormula>
+        <errorDisplayField>Faculty__c</errorDisplayField>
+        <errorMessage>Faculty is required for every attendance record.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Attendance_Method_Required</fullName>
+        <active>true</active>
+        <errorConditionFormula>ISBLANK(TEXT(Attendance_Method__c))</errorConditionFormula>
+        <errorDisplayField>Attendance_Method__c</errorDisplayField>
+        <errorMessage>Attendance method is required.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Attendance_Remarks_Length_Validation</fullName>
+        <active>true</active>
+        <errorConditionFormula>AND(
+    NOT(ISBLANK(Remarks__c)),
+    LEN(TRIM(Remarks__c)) &lt; 5
+)</errorConditionFormula>
+        <errorDisplayField>Remarks__c</errorDisplayField>
+        <errorMessage>Attendance remarks must contain at least 5 characters.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Attendance_Status_Required</fullName>
+        <active>true</active>
+        <errorConditionFormula>ISBLANK(TEXT(Attendance_Status__c))</errorConditionFormula>
+        <errorDisplayField>Attendance_Status__c</errorDisplayField>
+        <errorMessage>Attendance status is required.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Attendance_Student_Required</fullName>
+        <active>true</active>
+        <errorConditionFormula>ISBLANK(Student__c)</errorConditionFormula>
+        <errorDisplayField>Student__c</errorDisplayField>
+        <errorMessage>Student is required for every attendance record.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Attendance_Time_Sequence_Validation</fullName>
+        <active>true</active>
+        <errorConditionFormula>AND(
+    NOT(ISBLANK(Check_In_Time__c)),
+    NOT(ISBLANK(Check_Out_Time__c)),
+    Check_In_Time__c &gt;= Check_Out_Time__c
+)</errorConditionFormula>
+        <errorDisplayField>Check_In_Time__c</errorDisplayField>
+        <errorMessage>Check-in time must be earlier than check-out time.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Check_Out_After_Check_In</fullName>
+        <active>true</active>
+        <errorConditionFormula>AND(
+    NOT(ISBLANK(Check_In_Time__c)),
+    NOT(ISBLANK(Check_Out_Time__c)),
+    Check_Out_Time__c &lt;= Check_In_Time__c
+)</errorConditionFormula>
+        <errorDisplayField>Check_Out_Time__c</errorDisplayField>
+        <errorMessage>Check-out time must be later than check-in time.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Present_Attendance_Check_In_Validation</fullName>
+        <active>true</active>
+        <errorConditionFormula>AND(
+    ISPICKVAL(Attendance_Status__c, &quot;Present&quot;),
+    ISBLANK(Check_In_Time__c)
+)</errorConditionFormula>
+        <errorDisplayField>Check_In_Time__c</errorDisplayField>
+        <errorMessage>Check-in time must be entered for present attendance.</errorMessage>
+    </validationRules>
+    <visibility>Public</visibility>
+</CustomObject>

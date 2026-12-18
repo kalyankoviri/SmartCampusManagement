@@ -1,0 +1,1605 @@
+
+===========================================================================
+OBJECT: Academic_Term__c
+===========================================================================
+
+Field: Academic_Year__c
+Label: Academic Year
+Type: Text
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Description__c
+Label: Description
+Type: LongTextArea
+Required: -
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: End_Date__c
+Label: End Date
+Type: Date
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Registration_End_Date__c
+Label: Registration End Date
+Type: Date
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Registration_Start_Date__c
+Label: Registration Start Date
+Type: Date
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Semester__c
+Label: Semester
+Type: Picklist
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+Picklist Values: - Semester 1, - Semester 2, - Semester 3, - Semester 4, - Semester 5, - Semester 6, - Semester 7, - Semester 8
+
+Field: Start_Date__c
+Label: Start Date
+Type: Date
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Status__c
+Label: Status
+Type: Picklist
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+Picklist Values: - Upcoming, - Ongoing, - Completed, - Cancelled
+
+===========================================================================
+OBJECT: Attendance__c
+===========================================================================
+
+Field: Attendance_Date__c
+Label: Attendance Date
+Type: Date
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Attendance_Method__c
+Label: Attendance Method
+Type: Picklist
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+Picklist Values: - Manual, - QR Code, - Biometric, - RFID
+
+Field: Attendance_Number__c
+Label: Attendance Number
+Type: AutoNumber
+Required: -
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Attendance_Status__c
+Label: Attendance Status
+Type: Picklist
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+Picklist Values: - Present, - Absent, - Late, - Half Day, - Excused
+
+Field: Check_In_Time__c
+Label: Check-In Time
+Type: DateTime
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Check_Out_Time__c
+Label: Check-Out Time
+Type: DateTime
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Class_Schedule__c
+Label: Class Schedule
+Type: Lookup
+Required: false
+ReferenceTo: Class_Schedule__c
+RelationshipName: Attendances
+Formula: -
+
+Field: Faculty__c
+Label: Faculty
+Type: Lookup
+Required: false
+ReferenceTo: Faculty__c
+RelationshipName: Attendances
+Formula: -
+
+Field: Remarks__c
+Label: Remarks
+Type: LongTextArea
+Required: -
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Student__c
+Label: Student
+Type: MasterDetail
+Required: -
+ReferenceTo: Student__c
+RelationshipName: Attendances
+Formula: -
+
+===========================================================================
+OBJECT: Campus_Announcement__c
+===========================================================================
+
+Field: Announcement_Type__c
+Label: Announcement Type
+Type: Picklist
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+Picklist Values: - General, - Academic, - Examination, - Placement, - Fees, - Event, - Emergency
+
+Field: Course__c
+Label: Course
+Type: Lookup
+Required: false
+ReferenceTo: Course__c
+RelationshipName: Campus_Announcements
+Formula: -
+
+Field: Department__c
+Label: Department
+Type: Lookup
+Required: false
+ReferenceTo: Department__c
+RelationshipName: Campus_Announcements
+Formula: -
+
+Field: Description__c
+Label: Description
+Type: LongTextArea
+Required: -
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Expiry_Date__c
+Label: Expiry Date
+Type: Date
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Featured_Announcement__c
+Label: Featured Announcement
+Type: Checkbox
+Required: -
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Priority__c
+Label: Priority
+Type: Picklist
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+Picklist Values: - Low, - Normal, - High, - Urgent
+
+Field: Publish_Date__c
+Label: Publish Date
+Type: Date
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Status__c
+Label: Status
+Type: Picklist
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+Picklist Values: - Draft, - Published, - Expired, - Cancelled
+
+Field: Target_Audience__c
+Label: Target Audience
+Type: Picklist
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+Picklist Values: - All, - Students, - Faculty, - Department, - Specific Course
+
+Field: User__c
+Label: User
+Type: Lookup
+Required: false
+ReferenceTo: User
+RelationshipName: Campus_Announcements
+Formula: -
+
+===========================================================================
+OBJECT: Company__c
+===========================================================================
+
+Field: Application_Deadline__c
+Label: Application Deadline
+Type: Date
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Company_Address__c
+Label: Company Address
+Type: TextArea
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Company_Code__c
+Label: Company Code
+Type: Text
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Company_Size__c
+Label: Company Size
+Type: Picklist
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+Picklist Values: - Startup, - Small, - Medium, - Large, - Enterprise
+
+Field: Company__c
+Label: Company
+Type: Lookup
+Required: false
+ReferenceTo: Company__c
+RelationshipName: Companies
+Formula: -
+
+Field: Description__c
+Label: Description
+Type: LongTextArea
+Required: -
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Eligibility_Criteria__c
+Label: Eligibility Criteria
+Type: LongTextArea
+Required: -
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Email__c
+Label: Email
+Type: Email
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Employment_Type__c
+Label: Employment Type
+Type: Picklist
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+Picklist Values: - On-Campus, - Off-Campus, - Hybrid, - Remote
+
+Field: HR_Contact_Email__c
+Label: HR Contact Email
+Type: Email
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: HR_Contact_Name__c
+Label: HR Contact Name
+Type: Text
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: HR_Contact_Phone__c
+Label: HR Contact Phone
+Type: Phone
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Industry__c
+Label: Industry
+Type: Picklist
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+Picklist Values: - Information Technology, - Software Development, - Banking and Finance, - Manufacturing, - Healthcare, - Education, - Consulting, - Telecommunications, - Other
+
+Field: Job_Description__c
+Label: Job Description
+Type: LongTextArea
+Required: -
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Job_ID__c
+Label: Job ID
+Type: AutoNumber
+Required: -
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Job_Status__c
+Label: Job Status
+Type: Picklist
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+Picklist Values: - Draft, - Open, - Closed, - Cancelled, - On Hold
+
+Field: Job_Title__c
+Label: Job Title
+Type: Text
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Job_Type__c
+Label: Job Type
+Type: Picklist
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+Picklist Values: - Full-Time, - Internship, - Part-Time, - Contract
+
+Field: Location__c
+Label: Location
+Type: Text
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Maximum_Salary__c
+Label: Maximum Salary
+Type: Currency
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Minimum_CGPA__c
+Label: Minimum CGPA
+Type: Number
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Minimum_Salary__c
+Label: Minimum Salary
+Type: Currency
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Partnership_Status__c
+Label: Partnership Status
+Type: Picklist
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+Picklist Values: - Active, - Inactive, - Pending Approval, - Blacklisted
+
+Field: Passing_Year__c
+Label: Passing Year
+Type: Number
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Phone_Number__c
+Label: Phone Number
+Type: Phone
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Required_Skills__c
+Label: Required Skills
+Type: LongTextArea
+Required: -
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Vacancies__c
+Label: Vacancies
+Type: Number
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Website__c
+Label: Website
+Type: Url
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+===========================================================================
+OBJECT: Department__c
+===========================================================================
+
+Field: Department_Code__c
+Label: Department Code
+Type: Text
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Department_Email__c
+Label: Department Email
+Type: Email
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Department_Head__c
+Label: Department Head
+Type: Lookup
+Required: false
+ReferenceTo: Faculty__c
+RelationshipName: Departments
+Formula: -
+
+Field: Department_Phone__c
+Label: Department Phone
+Type: Phone
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Description__c
+Label: Description
+Type: LongTextArea
+Required: -
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Established_Date__c
+Label: Established Date
+Type: Date
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Minimum_Student_Fee__c
+Label: Minimum Student Fee
+Type: Summary
+Required: -
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Status__c
+Label: Status
+Type: Picklist
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+Picklist Values: Active, Inactive
+
+Field: Student_Count__c
+Label: Student Count
+Type: Summary
+Required: -
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+===========================================================================
+OBJECT: Exam_Result__c
+===========================================================================
+
+Field: Examination__c
+Label: Examination
+Type: Lookup
+Required: false
+ReferenceTo: Examination__c
+RelationshipName: Exam_Results
+Formula: -
+
+Field: Grade__c
+Label: Grade
+Type: Text
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: IF(
+    Percentage__c >= 90, "A+",
+    IF(
+        Percentage__c >= 80, "A",
+        IF(
+            Percentage__c >= 70, "B",
+            IF(
+                Percentage__c >= 60, "C",
+                IF(Percentage__c >= 40, "D", "F")
+            )
+        )
+    )
+)
+
+Field: Marks_Obtained__c
+Label: Marks Obtained
+Type: Number
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Maximum_Marks__c
+Label: Maximum Marks
+Type: Number
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Percentage__c
+Label: Percentage
+Type: Percent
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: IF(
+    Maximum_Marks__c > 0,
+    (Marks_Obtained__c / Maximum_Marks__c) * 100,
+    0
+)
+
+Field: Published__c
+Label: Published
+Type: Checkbox
+Required: -
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Remarks__c
+Label: Remarks
+Type: LongTextArea
+Required: -
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Result_Date__c
+Label: Result Date
+Type: Date
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Result_Number__c
+Label: Result Number
+Type: AutoNumber
+Required: -
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Result_Status__c
+Label: Result Status
+Type: Text
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: IF(
+    Percentage__c >= 40,
+    "Pass",
+    "Fail"
+)
+
+Field: Student__c
+Label: Student
+Type: MasterDetail
+Required: -
+ReferenceTo: Student__c
+RelationshipName: Exam_Results
+Formula: -
+
+===========================================================================
+OBJECT: Examination__c
+===========================================================================
+
+Field: Academic_Term__c
+Label: Academic Term
+Type: Lookup
+Required: false
+ReferenceTo: Academic_Term__c
+RelationshipName: Examinations
+Formula: -
+
+Field: Course_Subject__c
+Label: Course Subject
+Type: Lookup
+Required: false
+ReferenceTo: Course_Subject__c
+RelationshipName: Examinations
+Formula: -
+
+Field: Course__c
+Label: Course
+Type: Lookup
+Required: false
+ReferenceTo: Course__c
+RelationshipName: Examinations
+Formula: -
+
+Field: End_Time__c
+Label: End Time
+Type: Time
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Exam_Date__c
+Label: Exam Date
+Type: Date
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Exam_Number__c
+Label: Exam Number
+Type: AutoNumber
+Required: -
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Exam_Status__c
+Label: Exam Status
+Type: Picklist
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+Picklist Values: - Scheduled, - Ongoing, - Completed, - Cancelled, - Postponed
+
+Field: Exam_Type__c
+Label: Exam Type
+Type: Picklist
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+Picklist Values: - Internal Assessment, - Mid Examination, - Practical Examination, - Semester Examination, - Supplementary Examination
+
+Field: Examination_Venue__c
+Label: Examination Venue
+Type: Text
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Instructions__c
+Label: Instructions
+Type: LongTextArea
+Required: -
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Maximum_Marks__c
+Label: Maximum Marks
+Type: Number
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Passing_Marks__c
+Label: Passing Marks
+Type: Number
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Start_Time__c
+Label: Start Time
+Type: Time
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+===========================================================================
+OBJECT: Fee_Structure__c
+===========================================================================
+
+Field: Academic_Term__c
+Label: Academic Term
+Type: Lookup
+Required: false
+ReferenceTo: Academic_Term__c
+RelationshipName: Fee_Structures
+Formula: -
+
+Field: Course__c
+Label: Course
+Type: Lookup
+Required: false
+ReferenceTo: Course__c
+RelationshipName: Fee_Structures
+Formula: -
+
+Field: Due_Date__c
+Label: Due Date
+Type: Date
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Fee_Amount__c
+Label: Fee Amount
+Type: Currency
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Fee_Category__c
+Label: Fee Category
+Type: Picklist
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+Picklist Values: - Tuition Fee, - Laboratory Fee, - Library Fee, - Examination Fee, - Hostel Fee, - Transport Fee, - Other
+
+Field: Fee_Description__c
+Label: Fee Description
+Type: LongTextArea
+Required: -
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Fee_Structure_Number__c
+Label: Fee Structure Number
+Type: AutoNumber
+Required: -
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Late_Fee__c
+Label: Late Fee
+Type: Currency
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Mandatory__c
+Label: Mandatory
+Type: Checkbox
+Required: -
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Status__c
+Label: Status
+Type: Picklist
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+Picklist Values: - Active, - Inactive, - Cancelled
+
+===========================================================================
+OBJECT: Interview__c
+===========================================================================
+
+Field: End_Time__c
+Label: End Time
+Type: Time
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Feedback__c
+Label: Feedback
+Type: LongTextArea
+Required: -
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Interview_Date__c
+Label: Interview Date
+Type: Date
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Interview_Location__c
+Label: Interview Location
+Type: Text
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Interview_Mode__c
+Label: Interview Mode
+Type: Picklist
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+Picklist Values: - Online, - Offline, - Phone
+
+Field: Interview_Number__c
+Label: Interview Number
+Type: AutoNumber
+Required: -
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Interview_Round__c
+Label: Interview Round
+Type: Picklist
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+Picklist Values: - Technical, - HR, - Managerial, - Group Discussion, - Coding, - Final
+
+Field: Interview_Status__c
+Label: Interview Status
+Type: Picklist
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+Picklist Values: - Scheduled, - Completed, - Cancelled, - Rescheduled
+
+Field: Interviewer_Email__c
+Label: Interviewer Email
+Type: Email
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Interviewer_Name__c
+Label: Interviewer Name
+Type: Text
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Job_Application__c
+Label: Job Application
+Type: MasterDetail
+Required: -
+ReferenceTo: Job_Application__c
+RelationshipName: Interviews
+Formula: -
+
+Field: Result__c
+Label: Result
+Type: Picklist
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+Picklist Values: - Pending, - Passed, - Failed, - On Hold
+
+Field: Score__c
+Label: Score
+Type: Number
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Start_Time__c
+Label: Start Time
+Type: Time
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+===========================================================================
+OBJECT: Job_Application__c
+===========================================================================
+
+Field: Application_Date__c
+Label: Application Date
+Type: Date
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Application_Number__c
+Label: Application Number
+Type: AutoNumber
+Required: -
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Application_Status__c
+Label: Application Status
+Type: Picklist
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+Picklist Values: - Applied, - Shortlisted, - Assessment, - Interview, - Selected, - Rejected, - Withdrawn
+
+Field: Applied_Through__c
+Label: Applied Through
+Type: Picklist
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+Picklist Values: - Campus Placement, - Referral, - Direct
+
+Field: CGPA__c
+Label: CGPA
+Type: Number
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Candidate__c
+Label: Candidate
+Type: Lookup
+Required: false
+ReferenceTo: Candidate__c
+RelationshipName: Job_Applications
+Formula: -
+
+Field: Cover_Letter__c
+Label: Cover Letter
+Type: LongTextArea
+Required: -
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Graduation_Year__c
+Label: Graduation Year
+Type: Number
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Job_Posting__c
+Label: Job Posting
+Type: Lookup
+Required: false
+ReferenceTo: Job_Posting__c
+RelationshipName: Job_Applications
+Formula: -
+
+Field: Position__c
+Label: Position
+Type: Lookup
+Required: false
+ReferenceTo: Position__c
+RelationshipName: Job_Applications
+Formula: -
+
+Field: Resume_URL__c
+Label: Resume URL
+Type: Url
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Screening_Notes__c
+Label: Screening Notes
+Type: LongTextArea
+Required: -
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Status_Date__c
+Label: Status Date
+Type: Date
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Student__c
+Label: Student
+Type: MasterDetail
+Required: -
+ReferenceTo: Student__c
+RelationshipName: Job_Applications
+Formula: -
+
+===========================================================================
+OBJECT: Job_Posting__c
+===========================================================================
+
+Field: Application_Deadline__c
+Label: Application Deadline
+Type: Date
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Company__c
+Label: Company
+Type: Lookup
+Required: false
+ReferenceTo: Company__c
+RelationshipName: Job_Postings
+Formula: -
+
+Field: Eligibility_Criteria__c
+Label: Eligibility Criteria
+Type: LongTextArea
+Required: -
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Employment_Type__c
+Label: Employment Type
+Type: Picklist
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+Picklist Values: - On-Campus, - Off-Campus, - Hybrid, - Remote
+
+Field: Job_Description__c
+Label: Job Description
+Type: LongTextArea
+Required: -
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Job_Status__c
+Label: Job Status
+Type: Picklist
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+Picklist Values: - Draft, - Open, - Closed, - Cancelled, - On Hold
+
+Field: Job_Type__c
+Label: Job Type
+Type: Picklist
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+Picklist Values: - Full-Time, - Internship, - Part-Time, - Contract
+
+Field: Location__c
+Label: Location
+Type: Text
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Maximum_Salary__c
+Label: Maximum Salary
+Type: Currency
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Minimum_CGPA__c
+Label: Minimum CGPA
+Type: Number
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Minimum_Salary__c
+Label: Minimum Salary
+Type: Currency
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Passing_Year__c
+Label: Passing Year
+Type: Number
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Required_Skills__c
+Label: Required Skills
+Type: LongTextArea
+Required: -
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Vacancies__c
+Label: Vacancies
+Type: Number
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+===========================================================================
+OBJECT: Notification__c
+===========================================================================
+
+Field: Channel__c
+Label: Channel
+Type: Picklist
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+Picklist Values: - In-App, - Email, - SMS
+
+Field: Faculty__c
+Label: Faculty
+Type: Lookup
+Required: false
+ReferenceTo: Faculty__c
+RelationshipName: Notifications
+Formula: -
+
+Field: Message__c
+Label: Message
+Type: LongTextArea
+Required: -
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Notification_Number__c
+Label: Notification Number
+Type: AutoNumber
+Required: -
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Notification_Title__c
+Label: Notification Title
+Type: Text
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Notification_Type__c
+Label: Notification Type
+Type: Picklist
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+Picklist Values: - General, - Academic, - Attendance, - Examination, - Fees, - Placement, - System
+
+Field: Priority__c
+Label: Priority
+Type: Picklist
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+Picklist Values: - Low, - Normal, - High, - Urgent
+
+Field: Read_Date__c
+Label: Read Date
+Type: DateTime
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Sent_Date__c
+Label: Sent Date
+Type: DateTime
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Status__c
+Label: Status
+Type: Picklist
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+Picklist Values: - Draft, - Sent, - Read, - Failed
+
+Field: Student__c
+Label: Student
+Type: Lookup
+Required: false
+ReferenceTo: Student__c
+RelationshipName: Notifications
+Formula: -
+
+===========================================================================
+OBJECT: Payment__c
+===========================================================================
+
+Field: Payment_Amount__c
+Label: Payment Amount
+Type: Currency
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Payment_Date__c
+Label: Payment Date
+Type: Date
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Payment_Method__c
+Label: Payment Method
+Type: Picklist
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+Picklist Values: - Cash, - Credit Card, - Debit Card, - UPI, - Net Banking, - Bank Transfer, - Cheque
+
+Field: Payment_Number__c
+Label: Payment Number
+Type: AutoNumber
+Required: -
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Payment_Reference__c
+Label: Payment Reference
+Type: Text
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Payment_Status__c
+Label: Payment Status
+Type: Picklist
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+Picklist Values: - Initiated, - Pending, - Successful, - Failed, - Refunded
+
+Field: Receipt_Generated__c
+Label: Receipt Generated
+Type: Checkbox
+Required: -
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Remarks__c
+Label: Remarks
+Type: LongTextArea
+Required: -
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Student_Fee__c
+Label: Student Fee
+Type: MasterDetail
+Required: -
+ReferenceTo: Student_Fee__c
+RelationshipName: Payments
+Formula: -
+
+Field: Student__c
+Label: Student
+Type: Lookup
+Required: false
+ReferenceTo: Student__c
+RelationshipName: Payments
+Formula: -
+
+Field: Transaction_ID__c
+Label: Transaction ID
+Type: Text
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+===========================================================================
+OBJECT: Student_Enrollment__c
+===========================================================================
+
+Field: Academic_Term__c
+Label: Academic Term
+Type: Lookup
+Required: false
+ReferenceTo: Academic_Term__c
+RelationshipName: Student_Enrollments
+Formula: -
+
+Field: Course__c
+Label: Course
+Type: Lookup
+Required: false
+ReferenceTo: Course__c
+RelationshipName: Student_Enrollments
+Formula: -
+
+Field: Enrollment_Date__c
+Label: Enrollment Date
+Type: Date
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Enrollment_ID__c
+Label: Enrollment ID
+Type: AutoNumber
+Required: -
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Enrollment_Status__c
+Label: Enrollment Status
+Type: Picklist
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+Picklist Values: - Applied, - Confirmed, - In Progress, - Completed, - Cancelled, - Withdrawn
+
+Field: Enrollment_Type__c
+Label: Enrollment Type
+Type: Picklist
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+Picklist Values: - Regular, - Lateral Entry, - Transfer
+
+Field: Registration_Number__c
+Label: Registration Number
+Type: Text
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Remarks__c
+Label: Remarks
+Type: LongTextArea
+Required: -
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Student__c
+Label: Student
+Type: MasterDetail
+Required: -
+ReferenceTo: Student__c
+RelationshipName: Student_Enrollments
+Formula: -
+
+Field: Total_Fee__c
+Label: Total Fee
+Type: Currency
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+===========================================================================
+OBJECT: Student_Fee__c
+===========================================================================
+
+Field: Academic_Term__c
+Label: Academic Term
+Type: Lookup
+Required: false
+ReferenceTo: Academic_Term__c
+RelationshipName: Student_Fees
+Formula: -
+
+Field: Amount_Paid__c
+Label: Amount Paid
+Type: Currency
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Balance_Amount__c
+Label: Balance Amount
+Type: Currency
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: Total_Fee__c + Late_Fee__c - Discount__c - Amount_Paid__c
+
+Field: Discount__c
+Label: Discount
+Type: Currency
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Due_Date__c
+Label: Due Date
+Type: Date
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Fee_Structure__c
+Label: Fee Structure
+Type: Lookup
+Required: false
+ReferenceTo: Fee_Structure__c
+RelationshipName: Student_Fees
+Formula: -
+
+Field: Late_Fee__c
+Label: Late Fee
+Type: Currency
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Payment_Status__c
+Label: Payment Status
+Type: Picklist
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+Picklist Values: - Pending, - Partially Paid, - Paid, - Overdue, - Waived
+
+Field: Remarks__c
+Label: Remarks
+Type: LongTextArea
+Required: -
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Student_Fee_Number__c
+Label: Student Fee Number
+Type: AutoNumber
+Required: -
+ReferenceTo: -
+RelationshipName: -
+Formula: -
+
+Field: Student__c
+Label: Student
+Type: MasterDetail
+Required: -
+ReferenceTo: Student__c
+RelationshipName: Student_Fees
+Formula: -
+
+Field: Total_Fee__c
+Label: Total Fee
+Type: Currency
+Required: false
+ReferenceTo: -
+RelationshipName: -
+Formula: -

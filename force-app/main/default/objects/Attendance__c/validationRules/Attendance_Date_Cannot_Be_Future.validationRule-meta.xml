@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Attendance_Date_Cannot_Be_Future</fullName>
+    <active>true</active>
+    <errorConditionFormula>Attendance_Date__c &gt; TODAY()</errorConditionFormula>
+    <errorDisplayField>Attendance_Date__c</errorDisplayField>
+    <errorMessage>Attendance date cannot be in the future.</errorMessage>
+</ValidationRule>

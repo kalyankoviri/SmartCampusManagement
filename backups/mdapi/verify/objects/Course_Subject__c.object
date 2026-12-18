@@ -1,0 +1,466 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionOverrides>
+        <actionName>Accept</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Accept</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Accept</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>CancelEdit</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>CancelEdit</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>CancelEdit</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Clone</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Clone</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Clone</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Delete</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Delete</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Delete</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Edit</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Edit</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Edit</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>List</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>List</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>List</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>New</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>New</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>New</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>SaveEdit</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>SaveEdit</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>SaveEdit</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Tab</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Tab</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Tab</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <allowInChatterGroups>true</allowInChatterGroups>
+    <compactLayoutAssignment>SYSTEM</compactLayoutAssignment>
+    <deploymentStatus>Deployed</deploymentStatus>
+    <enableActivities>true</enableActivities>
+    <enableBulkApi>true</enableBulkApi>
+    <enableFeeds>false</enableFeeds>
+    <enableHistory>true</enableHistory>
+    <enableLicensing>false</enableLicensing>
+    <enableReports>true</enableReports>
+    <enableSearch>true</enableSearch>
+    <enableSharing>true</enableSharing>
+    <enableStreamingApi>true</enableStreamingApi>
+    <externalSharingModel>ControlledByParent</externalSharingModel>
+    <label>Course Subject</label>
+    <nameField>
+        <label>Course Subject Name</label>
+        <trackHistory>false</trackHistory>
+        <type>Text</type>
+    </nameField>
+    <pluralLabel>Course Subjects</pluralLabel>
+    <searchLayouts></searchLayouts>
+    <sharingModel>ControlledByParent</sharingModel>
+    <visibility>Public</visibility>
+    <fields>
+        <fullName>Course__c</fullName>
+        <label>Course</label>
+        <referenceTo>Course__c</referenceTo>
+        <relationshipLabel>Course Subjects</relationshipLabel>
+        <relationshipName>Course_Subjects</relationshipName>
+        <relationshipOrder>0</relationshipOrder>
+        <reparentableMasterDetail>false</reparentableMasterDetail>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>MasterDetail</type>
+        <writeRequiresMasterRead>false</writeRequiresMasterRead>
+    </fields>
+    <fields>
+        <fullName>Credits__c</fullName>
+        <externalId>false</externalId>
+        <label>Credits</label>
+        <precision>4</precision>
+        <required>false</required>
+        <scale>1</scale>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Description__c</fullName>
+        <label>Description</label>
+        <length>1000</length>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>LongTextArea</type>
+        <visibleLines>3</visibleLines>
+    </fields>
+    <fields>
+        <fullName>Faculty__c</fullName>
+        <deleteConstraint>SetNull</deleteConstraint>
+        <label>Faculty</label>
+        <referenceTo>Faculty__c</referenceTo>
+        <relationshipLabel>Course Subjects</relationshipLabel>
+        <relationshipName>Course_Subjects</relationshipName>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Maximum_Marks__c</fullName>
+        <externalId>false</externalId>
+        <label>Maximum Marks</label>
+        <precision>5</precision>
+        <required>false</required>
+        <scale>0</scale>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Passing_Marks__c</fullName>
+        <externalId>false</externalId>
+        <label>Passing Marks</label>
+        <precision>5</precision>
+        <required>false</required>
+        <scale>0</scale>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Semester_Number__c</fullName>
+        <externalId>false</externalId>
+        <label>Semester Number</label>
+        <precision>2</precision>
+        <required>false</required>
+        <scale>0</scale>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Status__c</fullName>
+        <label>Status</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value>
+                    <fullName>- Active</fullName>
+                    <default>false</default>
+                    <label>- Active</label>
+                </value>
+                <value>
+                    <fullName>- Inactive</fullName>
+                    <default>false</default>
+                    <label>- Inactive</label>
+                </value>
+                <value>
+                    <fullName>- Discontinued</fullName>
+                    <default>false</default>
+                    <label>- Discontinued</label>
+                </value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Subject_Code__c</fullName>
+        <caseSensitive>false</caseSensitive>
+        <externalId>false</externalId>
+        <label>Subject Code</label>
+        <length>20</length>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>true</unique>
+    </fields>
+    <fields>
+        <fullName>Subject_Name__c</fullName>
+        <externalId>false</externalId>
+        <label>Subject Name</label>
+        <length>20</length>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Subject_Type__c</fullName>
+        <label>Subject Type</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value>
+                    <fullName>- Core</fullName>
+                    <default>false</default>
+                    <label>- Core</label>
+                </value>
+                <value>
+                    <fullName>- Elective</fullName>
+                    <default>false</default>
+                    <label>- Elective</label>
+                </value>
+                <value>
+                    <fullName>- Practical</fullName>
+                    <default>false</default>
+                    <label>- Practical</label>
+                </value>
+                <value>
+                    <fullName>- Project</fullName>
+                    <default>false</default>
+                    <label>- Project</label>
+                </value>
+                <value>
+                    <fullName>- Laboratory</fullName>
+                    <default>false</default>
+                    <label>- Laboratory</label>
+                </value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <listViews>
+        <fullName>All</fullName>
+        <filterScope>Everything</filterScope>
+        <label>All</label>
+    </listViews>
+    <validationRules>
+        <fullName>Active_Subject_Course_Required</fullName>
+        <active>true</active>
+        <errorConditionFormula>AND(
+    ISPICKVAL(Status__c, &quot;Active&quot;),
+    ISBLANK(Course__c)
+)</errorConditionFormula>
+        <errorDisplayField>Course__c</errorDisplayField>
+        <errorMessage>Course is required for active subjects.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Active_Subject_Faculty_Required</fullName>
+        <active>true</active>
+        <errorConditionFormula>AND(
+    ISPICKVAL(Status__c, &quot;Active&quot;),
+    ISBLANK(Faculty__c)
+)</errorConditionFormula>
+        <errorDisplayField>Faculty__c</errorDisplayField>
+        <errorMessage>Faculty is required for active subjects.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Passing_Marks_Negative_Validation</fullName>
+        <active>true</active>
+        <errorConditionFormula>Passing_Marks__c &lt; 0</errorConditionFormula>
+        <errorDisplayField>Passing_Marks__c</errorDisplayField>
+        <errorMessage>Passing marks cannot be negative.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Passing_Marks_Validation</fullName>
+        <active>true</active>
+        <errorConditionFormula>AND(
+    Maximum_Marks__c &gt; 0,
+    Passing_Marks__c &gt; Maximum_Marks__c
+)</errorConditionFormula>
+        <errorDisplayField>Passing_Marks__c</errorDisplayField>
+        <errorMessage>Passing marks cannot exceed maximum marks.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Semester_Number_Range_Validation</fullName>
+        <active>true</active>
+        <errorConditionFormula>OR(
+    Semester_Number__c &lt; 1,
+    Semester_Number__c &gt; 8
+)</errorConditionFormula>
+        <errorDisplayField>Semester_Number__c</errorDisplayField>
+        <errorMessage>Semester number must be between 1 and 8.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Students_cannot_enroll_in_a_cancelled_ac</fullName>
+        <active>true</active>
+        <errorConditionFormula>ISBLANK(Subject_Code__c)</errorConditionFormula>
+        <errorDisplayField>Subject_Code__c</errorDisplayField>
+        <errorMessage>Subject code is required</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Subject_code_is_required</fullName>
+        <active>true</active>
+        <errorConditionFormula>AND(
+    NOT(ISBLANK(Subject_Code__c)),
+    NOT(REGEX(Subject_Code__c, &quot;^[A-Z]{2,5}[0-9]{2,4}$&quot;))
+)</errorConditionFormula>
+        <errorDisplayField>Subject_Code__c</errorDisplayField>
+        <errorMessage>Subject code must contain 2–5 uppercase letters followed by 2–4 digits (e.g., JAVA101).</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Subject_Code_Length_Validation</fullName>
+        <active>true</active>
+        <errorConditionFormula>AND(
+    NOT(ISBLANK(Subject_Code__c)),
+    OR(
+        LEN(Subject_Code__c) &lt; 5,
+        LEN(Subject_Code__c) &gt; 9
+    )
+)</errorConditionFormula>
+        <errorDisplayField>Subject_Code__c</errorDisplayField>
+        <errorMessage>Subject code must contain between 5 and 9 characters.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Subject_Credits_Positive_Validation</fullName>
+        <active>true</active>
+        <errorConditionFormula>Credits__c &lt;= 0</errorConditionFormula>
+        <errorDisplayField>Credits__c</errorDisplayField>
+        <errorMessage>Subject credits must be greater than zero</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Subject_Credits_Upper_Limit</fullName>
+        <active>true</active>
+        <errorConditionFormula>Credits__c &gt; 10</errorConditionFormula>
+        <errorDisplayField>Credits__c</errorDisplayField>
+        <errorMessage>Subject credits cannot exceed 10.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Subject_Description_Length_Validation</fullName>
+        <active>true</active>
+        <errorConditionFormula>AND(
+    NOT(ISBLANK(Description__c)),
+    LEN(TRIM(Description__c)) &lt; 10
+)</errorConditionFormula>
+        <errorDisplayField>Description__c</errorDisplayField>
+        <errorMessage>Subject description must contain at least 10 characters.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Subject_Name_Required</fullName>
+        <active>true</active>
+        <errorConditionFormula>ISBLANK(Name)</errorConditionFormula>
+        <errorDisplayField>Subject_Name__c</errorDisplayField>
+        <errorMessage>Subject name is required.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Subject_Status_Required</fullName>
+        <active>true</active>
+        <errorConditionFormula>ISBLANK(TEXT(Status__c))</errorConditionFormula>
+        <errorDisplayField>Status__c</errorDisplayField>
+        <errorMessage>Subject status is required.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Subject_Type_Required</fullName>
+        <active>true</active>
+        <errorConditionFormula>ISBLANK(TEXT(Subject_Type__c))</errorConditionFormula>
+        <errorDisplayField>Subject_Type__c</errorDisplayField>
+        <errorMessage>Subject type is required.</errorMessage>
+    </validationRules>
+</CustomObject>

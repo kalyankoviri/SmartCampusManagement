@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Featured_Announcement_Priority_Validatio</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    Featured_Announcement__c,
+    NOT(
+        OR(
+            ISPICKVAL(Priority__c, &quot;High&quot;),
+            ISPICKVAL(Priority__c, &quot;Urgent&quot;)
+        )
+    )
+)</errorConditionFormula>
+    <errorDisplayField>Priority__c</errorDisplayField>
+    <errorMessage>Featured announcements must have High or Urgent priority.</errorMessage>
+</ValidationRule>

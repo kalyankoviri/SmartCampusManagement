@@ -1,0 +1,17 @@
+Dear {!Student_Enrollment__c.Student__c},
+
+Your course enrollment in the Smart Campus Management System has been processed.
+
+Enrollment Summary:
+- Enrollment ID: {!Student_Enrollment__c.Enrollment_ID__c}
+- Registration Number: {!Student_Enrollment__c.Registration_Number__c}
+- Course: {!Student_Enrollment__c.Course__c}
+- Academic Term: {!Student_Enrollment__c.Academic_Term__c}
+- Enrollment Type: {!Student_Enrollment__c.Enrollment_Type__c}
+- Enrollment Date: {!Student_Enrollment__c.Enrollment_Date__c}
+- Status: {!Student_Enrollment__c.Enrollment_Status__c}
+
+Please log in to the Smart Campus portal to view your class schedule and fee details.
+
+Best Regards,
+Smart Campus Academic Office

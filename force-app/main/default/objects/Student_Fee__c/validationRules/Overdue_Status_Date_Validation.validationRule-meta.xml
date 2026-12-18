@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Overdue_Status_Date_Validation</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISPICKVAL(Payment_Status__c, &quot;Overdue&quot;),
+    Due_Date__c &gt;= TODAY(),
+    Amount_Paid__c &lt; Total_Fee__c + Late_Fee__c - Discount__c
+)</errorConditionFormula>
+    <errorDisplayField>Payment_Status__c</errorDisplayField>
+    <errorMessage>A fee can be marked Overdue only after its due date has passed.</errorMessage>
+</ValidationRule>

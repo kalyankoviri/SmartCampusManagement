@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Role xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseAccessLevel>Edit</caseAccessLevel>
+    <contactAccessLevel>Edit</contactAccessLevel>
+    <description>Placement Officer managing corporate partnerships and placements.</description>
+    <mayForecastManagerShare>false</mayForecastManagerShare>
+    <name>Placement Officer</name>
+    <opportunityAccessLevel>Edit</opportunityAccessLevel>
+    <parentRole>Campus_Director</parentRole>
+</Role>

@@ -1,17 +1,36 @@
-public with sharing class ClassScheduleTriggerHandler {
+/**
+ * @description Trigger handler for Class_Schedule__c validating schedule dates, times,
+ *              and required faculty/classroom assignments.
+ */
+public with sharing class ClassScheduleTriggerHandler extends TriggerHandler {
 
-    public static void beforeInsert(List<Class_Schedule__c> schedules) {
-        validateSchedules(schedules);
+    /**
+     * @description Initializes handler with a loop limit suitable for bulk and multi-step operations.
+     */
+    public ClassScheduleTriggerHandler() {
+        this.setMaxLoopCount(25);
     }
 
-    public static void beforeUpdate(List<Class_Schedule__c> schedules) {
-        validateSchedules(schedules);
+    /**
+     * @description Validates class schedules before insert.
+     */
+    protected override void beforeInsert() {
+        validateSchedules((List<Class_Schedule__c>) Trigger.new);
+    }
+
+    /**
+     * @description Validates class schedules before update.
+     */
+    protected override void beforeUpdate() {
+        validateSchedules((List<Class_Schedule__c>) Trigger.new);
     }
 
     private static void validateSchedules(List<Class_Schedule__c> schedules) {
+        if (schedules == null || schedules.isEmpty()) {
+            return;
+        }
 
         for (Class_Schedule__c s : schedules) {
-
             if (s.Class_Date__c == null) {
                 s.addError('Class Date is required.');
             }
@@ -29,7 +48,6 @@ public with sharing class ClassScheduleTriggerHandler {
             }
 
             if (s.Start_Time__c != null && s.End_Time__c != null) {
-
                 Integer startTime =
                     s.Start_Time__c.hour() * 3600000 +
                     s.Start_Time__c.minute() * 60000 +
@@ -47,8 +65,7 @@ public with sharing class ClassScheduleTriggerHandler {
                 }
             }
 
-            if (s.Schedule_Status__c == '- Scheduled') {
-
+            if (s.Schedule_Status__c == 'Scheduled') {
                 if (s.Faculty__c == null) {
                     s.addError('Faculty is required for scheduled classes.');
                 }

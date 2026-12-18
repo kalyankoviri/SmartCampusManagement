@@ -29,7 +29,7 @@ private class ClassScheduleTriggerHandlerTest {
             Course_Fee__c = 10000,
             Total_Seats__c = 30,
             Course_Type__c = 'Undergraduate',
-            Course_Level__c = '- Undergraduate',
+            Course_Level__c = 'Undergraduate',
             Status__c = 'Active'
         );
         insert course;
@@ -40,21 +40,21 @@ private class ClassScheduleTriggerHandlerTest {
             Subject_Name__c = 'Programming',
             Course__c = course.Id,
             Faculty__c = faculty.Id,
-            Subject_Type__c = '- Core',
+            Subject_Type__c = 'Core',
             Credits__c = 4,
             Maximum_Marks__c = 100,
             Passing_Marks__c = 40,
             Semester_Number__c = 1,
             Description__c = 'Test subject.',
-            Status__c = '- Active'
+            Status__c = 'Active'
         );
         insert subject;
 
         Academic_Term__c term = new Academic_Term__c(
             Name = 'Schedule Test Term',
             Academic_Year__c = '2026-2027',
-            Semester__c = '- Semester 1',
-            Status__c = '- Upcoming',
+            Semester__c = 'Semester 1',
+            Status__c = 'Upcoming',
             Start_Date__c = Date.today().addDays(10),
             End_Date__c = Date.today().addDays(180),
             Registration_Start_Date__c = Date.today().addDays(1),
@@ -83,12 +83,12 @@ private class ClassScheduleTriggerHandlerTest {
             Faculty__c = faculty.Id,
             Academic_Term__c = term.Id,
             Class_Date__c = Date.today().addDays(1),
-            Day_of_Week__c = '- Monday',
+            Day_of_Week__c = 'Monday',
             Start_Time__c = Time.newInstance(9, 0, 0, 0),
             End_Time__c = Time.newInstance(10, 0, 0, 0),
             Classroom__c = 'Room 101',
             Building__c = 'Main Block',
-            Schedule_Status__c = '- Scheduled',
+            Schedule_Status__c = 'Scheduled',
             Remarks__c = 'Test schedule'
         );
     }
@@ -168,7 +168,7 @@ private class ClassScheduleTriggerHandlerTest {
     @isTest
     static void testCancelledScheduleWithoutFacultyAndClassroom() {
         Class_Schedule__c s = createSchedule();
-        s.Schedule_Status__c = '- Cancelled';
+        s.Schedule_Status__c = 'Cancelled';
         s.Academic_Term__c = null;
         s.Faculty__c = null;
         s.Classroom__c = null;
@@ -194,5 +194,56 @@ private class ClassScheduleTriggerHandlerTest {
         Database.SaveResult result = Database.update(s, false);
 
         System.assertEquals(false, result.isSuccess());
+    }
+
+    @isTest
+    static void testValidScheduleUpdateAndBulk200() {
+        Class_Schedule__c s = createSchedule();
+        insert s;
+
+        Database.SaveResult updRes = Database.update(
+            new Class_Schedule__c(Id = s.Id, Name = 'Updated Schedule'),
+            false
+        );
+        System.assertEquals(
+            true,
+            updRes.isSuccess(),
+            'Valid schedule update should succeed: ' + (updRes.isSuccess() ? '' : updRes.getErrors()[0].getMessage())
+        );
+
+        Course_Subject__c subject = [SELECT Id FROM Course_Subject__c LIMIT 1];
+        Faculty__c faculty = [SELECT Id FROM Faculty__c LIMIT 1];
+        Academic_Term__c term = [SELECT Id FROM Academic_Term__c LIMIT 1];
+
+        List<Class_Schedule__c> bulkList = new List<Class_Schedule__c>();
+        for (Integer i = 0; i < 200; i++) {
+            bulkList.add(new Class_Schedule__c(
+                Name = 'Bulk Schedule ' + i,
+                Course_Subject__c = subject.Id,
+                Faculty__c = faculty.Id,
+                Academic_Term__c = term.Id,
+                Class_Date__c = Date.today().addDays(5 + i),
+                Day_of_Week__c = 'Monday',
+                Start_Time__c = Time.newInstance(9, 0, 0, 0),
+                End_Time__c = Time.newInstance(10, 0, 0, 0),
+                Classroom__c = 'Room ' + (100 + i),
+                Building__c = 'Academic Block A',
+                Schedule_Status__c = 'Scheduled'
+            ));
+        }
+
+        Test.startTest();
+        Database.SaveResult[] results = Database.insert(bulkList, false);
+        Integer soqlUsed = Limits.getQueries();
+        Test.stopTest();
+
+        Integer successCount = 0;
+        for (Database.SaveResult sr : results) {
+            if (sr.isSuccess()) {
+                successCount++;
+            }
+        }
+        System.assertEquals(200, successCount, 'All 200 bulk schedules should insert cleanly.');
+        System.assert(soqlUsed < Limits.getLimitQueries(), 'SOQL usage should remain well below governor limit.');
     }
 }

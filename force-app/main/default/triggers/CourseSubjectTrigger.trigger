@@ -1,11 +1,1 @@
-
-trigger CourseSubjectTrigger on Course_Subject__c (before insert, before update) {
-
-    if (Trigger.isBefore && Trigger.isInsert) {
-        CourseSubjectTriggerHandler.beforeInsert(Trigger.new);
-    }
-
-    if (Trigger.isBefore && Trigger.isUpdate) {
-        CourseSubjectTriggerHandler.beforeUpdate(Trigger.new);
-    }
-}
+trigger CourseSubjectTrigger on Course_Subject__c (before insert, after insert, before update, after update, before delete, after delete, after undelete) { new CourseSubjectTriggerHandler().run(); }

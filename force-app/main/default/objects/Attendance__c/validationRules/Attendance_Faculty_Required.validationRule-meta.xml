@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Attendance_Faculty_Required</fullName>
+    <active>true</active>
+    <errorConditionFormula>ISBLANK(Faculty__c)</errorConditionFormula>
+    <errorDisplayField>Faculty__c</errorDisplayField>
+    <errorMessage>Faculty is required for every attendance record.</errorMessage>
+</ValidationRule>

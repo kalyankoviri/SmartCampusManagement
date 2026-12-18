@@ -4,7 +4,7 @@
     <active>true</active>
     <errorConditionFormula>AND(
     ISBLANK(Building__c),
-    NOT(ISPICKVAL(Schedule_Status__c, &quot;- Cancelled&quot;))
+    NOT(ISPICKVAL(Schedule_Status__c, &quot;Cancelled&quot;))
 )</errorConditionFormula>
     <errorDisplayField>Building__c</errorDisplayField>
     <errorMessage>Building name is required.</errorMessage>

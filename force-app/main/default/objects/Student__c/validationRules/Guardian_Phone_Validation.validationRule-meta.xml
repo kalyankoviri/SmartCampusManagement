@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Guardian_Phone_Validation</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    NOT(ISBLANK(Guardian_Phone__c)),
+    NOT(REGEX(Guardian_Phone__c, &quot;^[0-9]{10}$&quot;))
+)</errorConditionFormula>
+    <errorDisplayField>Guardian_Phone__c</errorDisplayField>
+    <errorMessage>Please enter a valid 10-digit guardian phone number.</errorMessage>
+</ValidationRule>

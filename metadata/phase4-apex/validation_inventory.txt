@@ -1,0 +1,2649 @@
+
+OBJECT: Academic_Term__c
+RULE: Academic_Term_Description_Length_Validat
+ACTIVE: true
+ERROR CONDITION: AND(
+    NOT(ISBLANK(Description__c)),
+    LEN(TRIM(Description__c)) < 10
+)
+ERROR MESSAGE: Academic term description must contain at least 10 characters.
+----------------------------------------------------------------------
+
+OBJECT: Academic_Term__c
+RULE: Academic_Term_Description_Required
+ACTIVE: true
+ERROR CONDITION: AND(
+    ISPICKVAL(Status__c, "Ongoing"),
+    ISBLANK(Description__c)
+)
+ERROR MESSAGE: Description is required for ongoing academic terms.
+----------------------------------------------------------------------
+
+OBJECT: Academic_Term__c
+RULE: Academic_Term_End_Date_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(End_Date__c)
+ERROR MESSAGE: Academic term end date is required.
+----------------------------------------------------------------------
+
+OBJECT: Academic_Term__c
+RULE: Academic_Term_End_Date_Validation
+ACTIVE: true
+ERROR CONDITION: AND(
+    NOT(ISBLANK(Start_Date__c)),
+    NOT(ISBLANK(End_Date__c)),
+    End_Date__c <= Start_Date__c
+)
+ERROR MESSAGE: Academic term end date must be later than start date.
+----------------------------------------------------------------------
+
+OBJECT: Academic_Term__c
+RULE: Academic_Term_Semester_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(TEXT(Semester__c))
+ERROR MESSAGE: Semester is required for every academic term.
+----------------------------------------------------------------------
+
+OBJECT: Academic_Term__c
+RULE: Academic_Term_Start_Date_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(Start_Date__c)
+ERROR MESSAGE: Academic term start date is required.
+----------------------------------------------------------------------
+
+OBJECT: Academic_Term__c
+RULE: Academic_Term_Start_Date_Validation
+ACTIVE: true
+ERROR CONDITION: AND(
+    NOT(ISBLANK(Start_Date__c)),
+    Start_Date__c < TODAY(),
+    ISNEW()
+)
+ERROR MESSAGE: New academic term start date cannot be in the past.
+----------------------------------------------------------------------
+
+OBJECT: Academic_Term__c
+RULE: Academic_Year_Format_Validation
+ACTIVE: true
+ERROR CONDITION: AND(
+    NOT(ISBLANK(Academic_Year__c)),
+    NOT(REGEX(Academic_Year__c, "^[0-9]{4}-[0-9]{4}$"))
+)
+ERROR MESSAGE: Academic year must follow the format YYYY-YYYY (e.g., 2026-2027).
+----------------------------------------------------------------------
+
+OBJECT: Academic_Term__c
+RULE: Academic_Year_Minimum_Validation
+ACTIVE: true
+ERROR CONDITION: AND(
+    ISNEW(),
+    NOT(ISBLANK(Academic_Year__c)),
+    VALUE(LEFT(Academic_Year__c, 4)) < YEAR(TODAY())
+)
+ERROR MESSAGE: A new academic term cannot start before the current calendar year.
+----------------------------------------------------------------------
+
+OBJECT: Academic_Term__c
+RULE: Academic_Year_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(Academic_Year__c)
+ERROR MESSAGE: Academic year is required.
+----------------------------------------------------------------------
+
+OBJECT: Academic_Term__c
+RULE: Academic_Year_Sequence_Validation
+ACTIVE: true
+ERROR CONDITION: AND(
+    NOT(ISBLANK(Academic_Year__c)),
+    REGEX(Academic_Year__c, "^[0-9]{4}-[0-9]{4}$"),
+    VALUE(RIGHT(Academic_Year__c, 4)) <>
+    VALUE(LEFT(Academic_Year__c, 4)) + 1
+)
+ERROR MESSAGE: Academic year must be consecutive (e.g., 2026-2027).
+----------------------------------------------------------------------
+
+OBJECT: Academic_Term__c
+RULE: Completed_Term_Date_Validation
+ACTIVE: true
+ERROR CONDITION: AND(
+    ISPICKVAL(Status__c, "Completed"),
+    End_Date__c > TODAY()
+)
+ERROR MESSAGE: An academic term cannot be marked as completed before its end date.
+----------------------------------------------------------------------
+
+OBJECT: Academic_Term__c
+RULE: Ongoing_Term_Date_Validation
+ACTIVE: true
+ERROR CONDITION: AND(
+    ISPICKVAL(Status__c, "Ongoing"),
+    OR(
+        Start_Date__c > TODAY(),
+        End_Date__c < TODAY()
+    )
+)
+ERROR MESSAGE: An ongoing academic term must include today's date within its start and end dates.
+----------------------------------------------------------------------
+
+OBJECT: Academic_Term__c
+RULE: Registration_Before_Term_End_Validation
+ACTIVE: true
+ERROR CONDITION: AND(
+    NOT(ISBLANK(Registration_End_Date__c)),
+    NOT(ISBLANK(End_Date__c)),
+    Registration_End_Date__c > End_Date__c
+)
+ERROR MESSAGE: Registration end date cannot be later than the academic term end date.
+----------------------------------------------------------------------
+
+OBJECT: Academic_Term__c
+RULE: Registration_Before_Term_Start_Validatio
+ACTIVE: true
+ERROR CONDITION: AND(
+    NOT(ISBLANK(Registration_End_Date__c)),
+    NOT(ISBLANK(Start_Date__c)),
+    Registration_End_Date__c >= Start_Date__c
+)
+ERROR MESSAGE: Registration end date must be before the academic term start date.
+----------------------------------------------------------------------
+
+OBJECT: Academic_Term__c
+RULE: Registration_Date_Order_Validation
+ACTIVE: true
+ERROR CONDITION: AND(
+    NOT(ISBLANK(Registration_Start_Date__c)),
+    NOT(ISBLANK(Registration_End_Date__c)),
+    Registration_Start_Date__c >= Registration_End_Date__c
+)
+ERROR MESSAGE: Registration start date must be earlier than registration end date.
+----------------------------------------------------------------------
+
+OBJECT: Academic_Term__c
+RULE: Registration_Date_Range_Validation
+ACTIVE: true
+ERROR CONDITION: AND(
+    NOT(ISBLANK(Registration_Start_Date__c)),
+    NOT(ISBLANK(Registration_End_Date__c)),
+    Registration_End_Date__c < Registration_Start_Date__c
+)
+ERROR MESSAGE: Registration end date cannot be earlier than registration start date.
+----------------------------------------------------------------------
+
+OBJECT: Academic_Term__c
+RULE: Registration_End_Date_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(Registration_End_Date__c)
+ERROR MESSAGE: Registration end date is required.
+----------------------------------------------------------------------
+
+OBJECT: Academic_Term__c
+RULE: Registration_Start_Date_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(Registration_Start_Date__c)
+ERROR MESSAGE: Registration start date is required.
+----------------------------------------------------------------------
+
+OBJECT: Academic_Term__c
+RULE: Registration_Start_Date_Validation
+ACTIVE: true
+ERROR CONDITION: AND(
+    ISNEW(),
+    NOT(ISBLANK(Registration_Start_Date__c)),
+    Registration_Start_Date__c < TODAY()
+)
+ERROR MESSAGE: Registration start date cannot be in the past for a new academic term.
+----------------------------------------------------------------------
+
+OBJECT: Attendance__c
+RULE: Absent_Student_Check_In_Validation
+ACTIVE: true
+ERROR CONDITION: AND(
+    ISPICKVAL(Attendance_Status__c, "Absent"),
+    NOT(ISBLANK(Check_In_Time__c))
+)
+ERROR MESSAGE: Absent students cannot have a check-in time.
+----------------------------------------------------------------------
+
+OBJECT: Attendance__c
+RULE: Absent_Student_Check_Out_Validation
+ACTIVE: true
+ERROR CONDITION: AND(
+    ISPICKVAL(Attendance_Status__c, "Absent"),
+    NOT(ISBLANK(Check_Out_Time__c))
+)
+ERROR MESSAGE: Absent students cannot have a check-out time.
+----------------------------------------------------------------------
+
+OBJECT: Attendance__c
+RULE: Attendance_Check_In_Required
+ACTIVE: true
+ERROR CONDITION: AND(
+    ISPICKVAL(Attendance_Status__c, "Present"),
+    ISBLANK(Check_In_Time__c)
+)
+ERROR MESSAGE: Check-in time is required for present students.
+----------------------------------------------------------------------
+
+OBJECT: Attendance__c
+RULE: Attendance_Class_Schedule_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(Class_Schedule__c)
+ERROR MESSAGE: Class schedule is required.
+----------------------------------------------------------------------
+
+OBJECT: Attendance__c
+RULE: Attendance_Completed_Class_Validation
+ACTIVE: true
+ERROR CONDITION: AND(
+    NOT(ISBLANK(Class_Schedule__c)),
+    ISPICKVAL(
+        Class_Schedule__r.Schedule_Status__c,
+        "Cancelled"
+    )
+)
+ERROR MESSAGE: Attendance cannot be recorded for a cancelled class.
+----------------------------------------------------------------------
+
+OBJECT: Attendance__c
+RULE: Attendance_Date_Cannot_Be_Future
+ACTIVE: true
+ERROR CONDITION: Attendance_Date__c > TODAY()
+ERROR MESSAGE: Attendance date cannot be in the future.
+----------------------------------------------------------------------
+
+OBJECT: Attendance__c
+RULE: Attendance_Date_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(Attendance_Date__c)
+ERROR MESSAGE: Attendance date is required.
+----------------------------------------------------------------------
+
+OBJECT: Attendance__c
+RULE: Attendance_Faculty_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(Faculty__c)
+ERROR MESSAGE: Faculty is required for every attendance record.
+----------------------------------------------------------------------
+
+OBJECT: Attendance__c
+RULE: Attendance_Method_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(TEXT(Attendance_Method__c))
+ERROR MESSAGE: Attendance method is required.
+----------------------------------------------------------------------
+
+OBJECT: Attendance__c
+RULE: Attendance_Remarks_Length_Validation
+ACTIVE: true
+ERROR CONDITION: AND(
+    NOT(ISBLANK(Remarks__c)),
+    LEN(TRIM(Remarks__c)) < 5
+)
+ERROR MESSAGE: Attendance remarks must contain at least 5 characters.
+----------------------------------------------------------------------
+
+OBJECT: Attendance__c
+RULE: Attendance_Status_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(TEXT(Attendance_Status__c))
+ERROR MESSAGE: Attendance status is required.
+----------------------------------------------------------------------
+
+OBJECT: Attendance__c
+RULE: Attendance_Student_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(Student__c)
+ERROR MESSAGE: Student is required for every attendance record.
+----------------------------------------------------------------------
+
+OBJECT: Attendance__c
+RULE: Attendance_Time_Sequence_Validation
+ACTIVE: true
+ERROR CONDITION: AND(
+    NOT(ISBLANK(Check_In_Time__c)),
+    NOT(ISBLANK(Check_Out_Time__c)),
+    Check_In_Time__c >= Check_Out_Time__c
+)
+ERROR MESSAGE: Check-in time must be earlier than check-out time.
+----------------------------------------------------------------------
+
+OBJECT: Attendance__c
+RULE: Check_Out_After_Check_In
+ACTIVE: true
+ERROR CONDITION: AND(
+    NOT(ISBLANK(Check_In_Time__c)),
+    NOT(ISBLANK(Check_Out_Time__c)),
+    Check_Out_Time__c <= Check_In_Time__c
+)
+ERROR MESSAGE: Check-out time must be later than check-in time.
+----------------------------------------------------------------------
+
+OBJECT: Attendance__c
+RULE: Present_Attendance_Check_In_Validation
+ACTIVE: true
+ERROR CONDITION: AND(
+    ISPICKVAL(Attendance_Status__c, "Present"),
+    ISBLANK(Check_In_Time__c)
+)
+ERROR MESSAGE: Check-in time must be entered for present attendance.
+----------------------------------------------------------------------
+
+OBJECT: Campus_Announcement__c
+RULE: Announcement_Description_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(Description__c)
+ERROR MESSAGE: Announcement description is required.
+----------------------------------------------------------------------
+
+OBJECT: Campus_Announcement__c
+RULE: Announcement_Priority_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(TEXT(Priority__c))
+ERROR MESSAGE: Please select an announcement priority.
+----------------------------------------------------------------------
+
+OBJECT: Campus_Announcement__c
+RULE: Announcement_Status_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(TEXT(Status__c))
+ERROR MESSAGE: Please select an announcement status.
+----------------------------------------------------------------------
+
+OBJECT: Campus_Announcement__c
+RULE: Announcement_Type_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(TEXT(Announcement_Type__c))
+ERROR MESSAGE: Please select an announcement type.
+----------------------------------------------------------------------
+
+OBJECT: Campus_Announcement__c
+RULE: Course_Audience_Required
+ACTIVE: true
+ERROR CONDITION: AND(
+    ISPICKVAL(Target_Audience__c, "Specific Course"),
+    ISBLANK(Course__c)
+)
+ERROR MESSAGE: Please select a course for course-specific announcements.
+----------------------------------------------------------------------
+
+OBJECT: Campus_Announcement__c
+RULE: Department_Audience_Required
+ACTIVE: true
+ERROR CONDITION: AND(
+    ISPICKVAL(Target_Audience__c, "Department"),
+    ISBLANK(Department__c)
+)
+ERROR MESSAGE: Please select a department for department-specific announcements.
+----------------------------------------------------------------------
+
+OBJECT: Campus_Announcement__c
+RULE: Expired_Announcement_Status_Validation
+ACTIVE: true
+ERROR CONDITION: AND(
+    ISPICKVAL(Status__c, "Published"),
+    NOT(ISBLANK(Expiry_Date__c)),
+    Expiry_Date__c < TODAY()
+)
+ERROR MESSAGE: An expired announcement cannot remain Published.
+----------------------------------------------------------------------
+
+OBJECT: Campus_Announcement__c
+RULE: Expiry_Date_After_Publish_Date
+ACTIVE: true
+ERROR CONDITION: AND(
+    NOT(ISBLANK(Publish_Date__c)),
+    NOT(ISBLANK(Expiry_Date__c)),
+    Expiry_Date__c <= Publish_Date__c
+)
+ERROR MESSAGE: Expiry date must be later than publish date.
+----------------------------------------------------------------------
+
+OBJECT: Campus_Announcement__c
+RULE: Expiry_Date_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(Expiry_Date__c)
+ERROR MESSAGE: Expiry date is required.
+----------------------------------------------------------------------
+
+OBJECT: Campus_Announcement__c
+RULE: Featured_Announcement_Priority_Validatio
+ACTIVE: true
+ERROR CONDITION: AND(
+    Featured_Announcement__c,
+    NOT(
+        OR(
+            ISPICKVAL(Priority__c, "High"),
+            ISPICKVAL(Priority__c, "Urgent")
+        )
+    )
+)
+ERROR MESSAGE: Featured announcements must have High or Urgent priority.
+----------------------------------------------------------------------
+
+OBJECT: Campus_Announcement__c
+RULE: Publish_Date_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(Publish_Date__c)
+ERROR MESSAGE: Publish date is required.
+----------------------------------------------------------------------
+
+OBJECT: Campus_Announcement__c
+RULE: Published_Announcement_Date_Required
+ACTIVE: true
+ERROR CONDITION: AND(
+    ISPICKVAL(Status__c, "Published"),
+    ISBLANK(Publish_Date__c)
+)
+ERROR MESSAGE: Publish date is required before publishing an announcement.
+----------------------------------------------------------------------
+
+OBJECT: Campus_Announcement__c
+RULE: Published_Announcement_Description_Requi
+ACTIVE: true
+ERROR CONDITION: AND(
+    ISPICKVAL(Status__c, "Published"),
+    ISBLANK(Description__c)
+)
+ERROR MESSAGE: Description is required before publishing an announcement.
+----------------------------------------------------------------------
+
+OBJECT: Campus_Announcement__c
+RULE: Published_Announcement_Future_Date_Valid
+ACTIVE: true
+ERROR CONDITION: AND(
+    ISPICKVAL(Status__c, "Published"),
+    Publish_Date__c > TODAY()
+)
+ERROR MESSAGE: A published announcement cannot have a future publish date.
+----------------------------------------------------------------------
+
+OBJECT: Campus_Announcement__c
+RULE: Target_Audience_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(TEXT(Target_Audience__c))
+ERROR MESSAGE: Please select a target audience.
+----------------------------------------------------------------------
+
+OBJECT: Class_Schedule__c
+RULE: Building_Name_Length_Validation
+ACTIVE: true
+ERROR CONDITION: AND(
+    NOT(ISBLANK(Building__c)),
+    LEN(TRIM(Building__c)) < 2
+)
+ERROR MESSAGE: Building name must contain at least 2 characters
+----------------------------------------------------------------------
+
+OBJECT: Class_Schedule__c
+RULE: Building_Required
+ACTIVE: true
+ERROR CONDITION: AND(
+    ISBLANK(Building__c),
+    NOT(ISPICKVAL(Schedule_Status__c, "- Cancelled"))
+)
+ERROR MESSAGE: Building name is required.
+----------------------------------------------------------------------
+
+OBJECT: Class_Schedule__c
+RULE: Class_Academic_Term_Required
+ACTIVE: true
+ERROR CONDITION: AND(ISBLANK(Academic_Term__c), NOT(ISPICKVAL(Schedule_Status__c, "- Cancelled")))
+ERROR MESSAGE: Academic term is required.
+----------------------------------------------------------------------
+
+OBJECT: Class_Schedule__c
+RULE: Class_Course_Subject_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(Course_Subject__c)
+ERROR MESSAGE: Course subject is required.
+----------------------------------------------------------------------
+
+OBJECT: Class_Schedule__c
+RULE: Class_Date_Cannot_Be_Past
+ACTIVE: true
+ERROR CONDITION: AND(
+    ISNEW(),
+    NOT(ISBLANK(Class_Date__c)),
+    Class_Date__c < TODAY()
+)
+ERROR MESSAGE: New class schedule date cannot be in the past.
+----------------------------------------------------------------------
+
+OBJECT: Class_Schedule__c
+RULE: Class_Date_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(Class_Date__c)
+ERROR MESSAGE: Class date is required.
+----------------------------------------------------------------------
+
+OBJECT: Class_Schedule__c
+RULE: Class_End_Time_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(End_Time__c)
+ERROR MESSAGE: Class end time is required.
+----------------------------------------------------------------------
+
+OBJECT: Class_Schedule__c
+RULE: Class_End_Time_Validation
+ACTIVE: true
+ERROR CONDITION: AND(
+    NOT(ISBLANK(Start_Time__c)),
+    NOT(ISBLANK(End_Time__c)),
+    End_Time__c <= Start_Time__c
+)
+ERROR MESSAGE: Class end time must be later than start time.
+----------------------------------------------------------------------
+
+OBJECT: Class_Schedule__c
+RULE: Class_Faculty_Required
+ACTIVE: true
+ERROR CONDITION: AND(
+    ISBLANK(Faculty__c),
+    NOT(ISPICKVAL(Schedule_Status__c, "- Cancelled"))
+)
+ERROR MESSAGE: Faculty is required for every class schedule.
+----------------------------------------------------------------------
+
+OBJECT: Class_Schedule__c
+RULE: Class_Start_Time_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(Start_Time__c)
+ERROR MESSAGE: Class start time is required.
+----------------------------------------------------------------------
+
+OBJECT: Class_Schedule__c
+RULE: Classroom_Name_Length_Validation
+ACTIVE: true
+ERROR CONDITION: AND(
+    NOT(ISBLANK(Classroom__c)),
+    LEN(TRIM(Classroom__c)) < 2
+)
+ERROR MESSAGE: Classroom name must contain at least 2 characters.
+----------------------------------------------------------------------
+
+OBJECT: Class_Schedule__c
+RULE: Classroom_Required
+ACTIVE: true
+ERROR CONDITION: AND(
+    ISBLANK(Classroom__c),
+    NOT(ISPICKVAL(Schedule_Status__c, "- Cancelled"))
+)
+ERROR MESSAGE: Classroom is required.
+----------------------------------------------------------------------
+
+OBJECT: Class_Schedule__c
+RULE: Completed_Class_Date_Validation
+ACTIVE: true
+ERROR CONDITION: AND(
+    ISPICKVAL(Schedule_Status__c, "Completed"),
+    Class_Date__c > TODAY()
+)
+ERROR MESSAGE: A future class cannot be marked as completed.
+----------------------------------------------------------------------
+
+OBJECT: Class_Schedule__c
+RULE: Day_of_Week_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(TEXT(Day_of_Week__c))
+ERROR MESSAGE: Day of week is required.
+----------------------------------------------------------------------
+
+OBJECT: Class_Schedule__c
+RULE: Schedule_Status_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(TEXT(Schedule_Status__c))
+ERROR MESSAGE: Schedule status is required.
+----------------------------------------------------------------------
+
+OBJECT: Company__c
+RULE: Active_Partnership_Website_Required
+ACTIVE: true
+ERROR CONDITION: AND(
+    ISPICKVAL(Partnership_Status__c, "Active"),
+    ISBLANK(Website__c)
+)
+ERROR MESSAGE: Website is required for active company partnerships.
+----------------------------------------------------------------------
+
+OBJECT: Company__c
+RULE: Company_Code_Format_Validation
+ACTIVE: true
+ERROR CONDITION: AND(
+    NOT(ISBLANK(Company_Code__c)),
+    NOT(REGEX(Company_Code__c, "^[A-Z]{2,5}[0-9]{2,4}$"))
+)
+ERROR MESSAGE: Company code must contain 2–5 uppercase letters followed by 2–4 digits (e.g., TECH101).
+----------------------------------------------------------------------
+
+OBJECT: Company__c
+RULE: Company_Code_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(Company_Code__c)
+ERROR MESSAGE: Company code is required.
+----------------------------------------------------------------------
+
+OBJECT: Company__c
+RULE: Company_Description_Length_Validation
+ACTIVE: true
+ERROR CONDITION: AND(
+    NOT(ISBLANK(Description__c)),
+    LEN(TRIM(Description__c)) < 10
+)
+ERROR MESSAGE: Company description must contain at least 10 characters.
+----------------------------------------------------------------------
+
+OBJECT: Company__c
+RULE: Company_Email_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(Email__c)
+ERROR MESSAGE: Company email is required.
+----------------------------------------------------------------------
+
+OBJECT: Company__c
+RULE: Company_Industry_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(TEXT(Industry__c))
+ERROR MESSAGE: Company industry is required.
+----------------------------------------------------------------------
+
+OBJECT: Company__c
+RULE: Company_Name_Length_Validation
+ACTIVE: true
+ERROR CONDITION: AND(
+    NOT(ISBLANK(Name)),
+    LEN(TRIM(Name)) < 3
+)
+ERROR MESSAGE: Company name must contain at least 3 characters.
+----------------------------------------------------------------------
+
+OBJECT: Company__c
+RULE: Company_Phone_Format_Validation
+ACTIVE: true
+ERROR CONDITION: AND(
+    NOT(ISBLANK(Phone_Number__c)),
+    NOT(REGEX(Phone_Number__c, "^[0-9]{10}$"))
+)
+ERROR MESSAGE: Please enter a valid 10-digit company phone number.
+----------------------------------------------------------------------
+
+OBJECT: Company__c
+RULE: Company_Phone_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(Phone_Number__c)
+ERROR MESSAGE: Company phone number is required.
+----------------------------------------------------------------------
+
+OBJECT: Company__c
+RULE: Company_Size_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(TEXT(Company_Size__c))
+ERROR MESSAGE: Company size is required.
+----------------------------------------------------------------------
+
+OBJECT: Company__c
+RULE: HR_Contact_Email_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(HR_Contact_Email__c)
+ERROR MESSAGE: HR contact email is required.
+----------------------------------------------------------------------
+
+OBJECT: Company__c
+RULE: HR_Contact_Name_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(HR_Contact_Name__c)
+ERROR MESSAGE: HR contact name is required.
+----------------------------------------------------------------------
+
+OBJECT: Company__c
+RULE: HR_Contact_Phone_Format_Validation
+ACTIVE: true
+ERROR CONDITION: AND(
+    NOT(ISBLANK(HR_Contact_Phone__c)),
+    NOT(REGEX(HR_Contact_Phone__c, "^[0-9]{10}$"))
+)
+ERROR MESSAGE: Please enter a valid 10-digit HR contact phone number.
+----------------------------------------------------------------------
+
+OBJECT: Company__c
+RULE: HR_Contact_Phone_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(HR_Contact_Phone__c)
+ERROR MESSAGE: HR contact phone number is required.
+----------------------------------------------------------------------
+
+OBJECT: Company__c
+RULE: Partnership_Status_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(TEXT(Partnership_Status__c))
+ERROR MESSAGE: Partnership status is required.
+----------------------------------------------------------------------
+
+OBJECT: Course_Subject__c
+RULE: Active_Subject_Course_Required
+ACTIVE: true
+ERROR CONDITION: AND(
+    ISPICKVAL(Status__c, "Active"),
+    ISBLANK(Course__c)
+)
+ERROR MESSAGE: Course is required for active subjects.
+----------------------------------------------------------------------
+
+OBJECT: Course_Subject__c
+RULE: Active_Subject_Faculty_Required
+ACTIVE: true
+ERROR CONDITION: AND(
+    ISPICKVAL(Status__c, "Active"),
+    ISBLANK(Faculty__c)
+)
+ERROR MESSAGE: Faculty is required for active subjects.
+----------------------------------------------------------------------
+
+OBJECT: Course_Subject__c
+RULE: Passing_Marks_Negative_Validation
+ACTIVE: true
+ERROR CONDITION: Passing_Marks__c < 0
+ERROR MESSAGE: Passing marks cannot be negative.
+----------------------------------------------------------------------
+
+OBJECT: Course_Subject__c
+RULE: Passing_Marks_Validation
+ACTIVE: true
+ERROR CONDITION: AND(
+    Maximum_Marks__c > 0,
+    Passing_Marks__c > Maximum_Marks__c
+)
+ERROR MESSAGE: Passing marks cannot exceed maximum marks.
+----------------------------------------------------------------------
+
+OBJECT: Course_Subject__c
+RULE: Semester_Number_Range_Validation
+ACTIVE: true
+ERROR CONDITION: OR(
+    Semester_Number__c < 1,
+    Semester_Number__c > 8
+)
+ERROR MESSAGE: Semester number must be between 1 and 8.
+----------------------------------------------------------------------
+
+OBJECT: Course_Subject__c
+RULE: Students_cannot_enroll_in_a_cancelled_ac
+ACTIVE: true
+ERROR CONDITION: ISBLANK(Subject_Code__c)
+ERROR MESSAGE: Subject code is required
+----------------------------------------------------------------------
+
+OBJECT: Course_Subject__c
+RULE: Subject_Code_Length_Validation
+ACTIVE: true
+ERROR CONDITION: AND(
+    NOT(ISBLANK(Subject_Code__c)),
+    OR(
+        LEN(Subject_Code__c) < 5,
+        LEN(Subject_Code__c) > 9
+    )
+)
+ERROR MESSAGE: Subject code must contain between 5 and 9 characters.
+----------------------------------------------------------------------
+
+OBJECT: Course_Subject__c
+RULE: Subject_Credits_Positive_Validation
+ACTIVE: true
+ERROR CONDITION: Credits__c <= 0
+ERROR MESSAGE: Subject credits must be greater than zero
+----------------------------------------------------------------------
+
+OBJECT: Course_Subject__c
+RULE: Subject_Credits_Upper_Limit
+ACTIVE: true
+ERROR CONDITION: Credits__c > 10
+ERROR MESSAGE: Subject credits cannot exceed 10.
+----------------------------------------------------------------------
+
+OBJECT: Course_Subject__c
+RULE: Subject_Description_Length_Validation
+ACTIVE: true
+ERROR CONDITION: AND(
+    NOT(ISBLANK(Description__c)),
+    LEN(TRIM(Description__c)) < 10
+)
+ERROR MESSAGE: Subject description must contain at least 10 characters.
+----------------------------------------------------------------------
+
+OBJECT: Course_Subject__c
+RULE: Subject_Name_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(Name)
+ERROR MESSAGE: Subject name is required.
+----------------------------------------------------------------------
+
+OBJECT: Course_Subject__c
+RULE: Subject_Status_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(TEXT(Status__c))
+ERROR MESSAGE: Subject status is required.
+----------------------------------------------------------------------
+
+OBJECT: Course_Subject__c
+RULE: Subject_Type_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(TEXT(Subject_Type__c))
+ERROR MESSAGE: Subject type is required.
+----------------------------------------------------------------------
+
+OBJECT: Course_Subject__c
+RULE: Subject_code_is_required
+ACTIVE: true
+ERROR CONDITION: AND(
+    NOT(ISBLANK(Subject_Code__c)),
+    NOT(REGEX(Subject_Code__c, "^[A-Z]{2,5}[0-9]{2,4}$"))
+)
+ERROR MESSAGE: Subject code must contain 2–5 uppercase letters followed by 2–4 digits (e.g., JAVA101).
+----------------------------------------------------------------------
+
+OBJECT: Course__c
+RULE: Course_Code_Format_Validation
+ACTIVE: true
+ERROR CONDITION: AND(
+    NOT(ISBLANK(Course_Code__c)),
+    NOT(REGEX(Course_Code__c, "^[A-Z]{2,5}[0-9]{2,4}$"))
+)
+ERROR MESSAGE: Course code must contain 2–5 uppercase letters followed by 2–4 digits (e.g., CSE101).
+----------------------------------------------------------------------
+
+OBJECT: Course__c
+RULE: Course_Code_Length_Validation
+ACTIVE: true
+ERROR CONDITION: AND(
+    NOT(ISBLANK(Course_Code__c)),
+    OR(
+        LEN(Course_Code__c) < 5,
+        LEN(Course_Code__c) > 9
+    )
+)
+ERROR MESSAGE: Course code must contain between 5 and 9 characters.
+----------------------------------------------------------------------
+
+OBJECT: Course__c
+RULE: Course_Code_Required
+ACTIVE: true
+ERROR CONDITION: AND(
+    ISPICKVAL(Status__c, "Active"),
+    ISBLANK(Course_Code__c)
+)
+ERROR MESSAGE: Course code is required for active courses.
+----------------------------------------------------------------------
+
+OBJECT: Course__c
+RULE: Course_Coordinator_Required
+ACTIVE: true
+ERROR CONDITION: AND(
+    ISPICKVAL(Status__c, "Active"),
+    ISBLANK(Course_Coordinator__c)
+)
+ERROR MESSAGE: Course coordinator is required for active courses.
+----------------------------------------------------------------------
+
+OBJECT: Course__c
+RULE: Course_Department_Required
+ACTIVE: true
+ERROR CONDITION: AND(
+    ISPICKVAL(Status__c, "Active"),
+    ISBLANK(Department__c)
+)
+ERROR MESSAGE: Department is required for active courses.
+----------------------------------------------------------------------
+
+OBJECT: Course__c
+RULE: Course_Description_Length_Validation
+ACTIVE: true
+ERROR CONDITION: AND(
+    NOT(ISBLANK(Description__c)),
+    LEN(TRIM(Description__c)) < 10
+)
+ERROR MESSAGE: Course description must contain at least 10 characters.
+----------------------------------------------------------------------
+
+OBJECT: Course__c
+RULE: Course_Description_Required
+ACTIVE: true
+ERROR CONDITION: AND(
+    ISPICKVAL(Status__c, "Active"),
+    ISBLANK(Description__c)
+)
+ERROR MESSAGE: Course description is required for active courses.
+----------------------------------------------------------------------
+
+OBJECT: Course__c
+RULE: Course_Duration_Must_Be_Positive
+ACTIVE: true
+ERROR CONDITION: Course_Duration__c <= 0
+ERROR MESSAGE: Course duration must be greater than zero.
+----------------------------------------------------------------------
+
+OBJECT: Course__c
+RULE: Course_Duration_Range_Validation
+ACTIVE: true
+ERROR CONDITION: OR(
+    Course_Duration__c < 1,
+    Course_Duration__c > 10
+)
+ERROR MESSAGE: Course duration must be between 1 and 10 years.
+----------------------------------------------------------------------
+
+OBJECT: Course__c
+RULE: Course_Eligibility_Required
+ACTIVE: true
+ERROR CONDITION: AND(
+    ISPICKVAL(Status__c, "Active"),
+    ISBLANK(Eligibility_Criteria__c)
+)
+ERROR MESSAGE: Eligibility criteria are required for active courses.
+----------------------------------------------------------------------
+
+OBJECT: Course__c
+RULE: Course_Fee_Cannot_Be_Negative
+ACTIVE: true
+ERROR CONDITION: Course_Fee__c < 0
+ERROR MESSAGE: Course fee cannot be negative.
+----------------------------------------------------------------------
+
+OBJECT: Course__c
+RULE: Course_Fee_Required
+ACTIVE: true
+ERROR CONDITION: AND(
+    ISPICKVAL(Status__c, "Active"),
+    OR(
+        ISBLANK(Course_Fee__c),
+        Course_Fee__c <= 0
+    )
+)
+ERROR MESSAGE: A valid course fee greater than zero is required for active courses.
+----------------------------------------------------------------------
+
+OBJECT: Course__c
+RULE: Course_Fee_Upper_Limit_Validation
+ACTIVE: true
+ERROR CONDITION: Course_Fee__c > 1000000
+ERROR MESSAGE: Course fee cannot exceed ₹10,00,000.
+----------------------------------------------------------------------
+
+OBJECT: Course__c
+RULE: Course_Level_Required
+ACTIVE: true
+ERROR CONDITION: AND(
+    ISPICKVAL(Status__c, "Active"),
+    ISBLANK(TEXT(Course_Level__c))
+)
+ERROR MESSAGE: Course level is required for active courses.
+----------------------------------------------------------------------
+
+OBJECT: Course__c
+RULE: Course_Maximum_Duration_Validation
+ACTIVE: true
+ERROR CONDITION: Course_Duration__c > 10
+ERROR MESSAGE: Course duration cannot exceed 10 years.
+----------------------------------------------------------------------
+
+OBJECT: Course__c
+RULE: Course_Seats_Must_Be_Positive
+ACTIVE: true
+ERROR CONDITION: Total_Seats__c <= 0
+ERROR MESSAGE: Total seats must be greater than zero.
+----------------------------------------------------------------------
+
+OBJECT: Course__c
+RULE: Course_Seats_Required
+ACTIVE: true
+ERROR CONDITION: AND(
+    ISPICKVAL(Status__c, "Active"),
+    OR(
+        ISBLANK(Total_Seats__c),
+        Total_Seats__c <= 0
+    )
+)
+ERROR MESSAGE: A valid seat capacity greater than zero is required for active courses.
+----------------------------------------------------------------------
+
+OBJECT: Course__c
+RULE: Course_Type_Required
+ACTIVE: true
+ERROR CONDITION: AND(
+    ISPICKVAL(Status__c, "Active"),
+    ISBLANK(TEXT(Course_Type__c))
+)
+ERROR MESSAGE: Course type is required for active courses.
+----------------------------------------------------------------------
+
+OBJECT: Department__c
+RULE: Active_Department_Email_Required
+ACTIVE: true
+ERROR CONDITION: AND(
+    ISPICKVAL(Status__c, "Active"),
+    ISBLANK(Department_Email__c)
+)
+ERROR MESSAGE: Department email is required for active departments.
+----------------------------------------------------------------------
+
+OBJECT: Department__c
+RULE: Department_Code_Format_Validation
+ACTIVE: true
+ERROR CONDITION: AND(
+    NOT(ISBLANK(Department_Code__c)),
+    NOT(REGEX(Department_Code__c, "^[A-Z]{2,10}$"))
+)
+ERROR MESSAGE: Department code must contain 2 to 10 uppercase letters only.
+----------------------------------------------------------------------
+
+OBJECT: Department__c
+RULE: Department_Code_Required
+ACTIVE: true
+ERROR CONDITION: AND(
+    ISPICKVAL(Status__c, "Active"),
+    ISBLANK(Department_Code__c)
+)
+ERROR MESSAGE: Department code is required for active departments.
+----------------------------------------------------------------------
+
+OBJECT: Department__c
+RULE: Department_Established_Date_Validation
+ACTIVE: true
+ERROR CONDITION: Established_Date__c > TODAY()
+ERROR MESSAGE: Department established date cannot be in the future.Department established date cannot be in the future.
+----------------------------------------------------------------------
+
+OBJECT: Department__c
+RULE: Department_Name_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(Name)
+ERROR MESSAGE: Department name is required.
+----------------------------------------------------------------------
+
+OBJECT: Department__c
+RULE: Department_Phone_Validation
+ACTIVE: true
+ERROR CONDITION: AND(
+    NOT(ISBLANK(Department_Phone__c)),
+    NOT(REGEX(Department_Phone__c, "^[0-9]{10}$"))
+)
+ERROR MESSAGE: Please enter a valid 10-digit department phone number.
+----------------------------------------------------------------------
+
+OBJECT: Exam_Result__c
+RULE: Exam_Result_Examination_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(Examination__c)
+ERROR MESSAGE: Examination is required for every exam result.
+----------------------------------------------------------------------
+
+OBJECT: Exam_Result__c
+RULE: Exam_Result_Student_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(Student__c)
+ERROR MESSAGE: Student is required for every exam result.
+----------------------------------------------------------------------
+
+OBJECT: Exam_Result__c
+RULE: Marks_Cannot_Be_Negative
+ACTIVE: true
+ERROR CONDITION: Marks_Obtained__c < 0
+ERROR MESSAGE: Marks obtained cannot be negative.
+----------------------------------------------------------------------
+
+OBJECT: Exam_Result__c
+RULE: Marks_Cannot_Exceed_Maximum
+ACTIVE: true
+ERROR CONDITION: AND(
+    Maximum_Marks__c > 0,
+    Marks_Obtained__c > Maximum_Marks__c
+)
+ERROR MESSAGE: Marks obtained cannot exceed maximum marks.
+----------------------------------------------------------------------
+
+OBJECT: Exam_Result__c
+RULE: Marks_Obtained_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(Marks_Obtained__c)
+ERROR MESSAGE: Marks obtained is required.
+----------------------------------------------------------------------
+
+OBJECT: Exam_Result__c
+RULE: Publish_Only_After_Exam_Completion
+ACTIVE: true
+ERROR CONDITION: AND(
+    Published__c,
+    NOT(
+        ISPICKVAL(
+            Examination__r.Exam_Status__c,
+            "Completed"
+        )
+    )
+)
+ERROR MESSAGE: Results can only be published after the examination is completed.
+----------------------------------------------------------------------
+
+OBJECT: Exam_Result__c
+RULE: Published_Result_Cannot_Be_Unpublished
+ACTIVE: true
+ERROR CONDITION: AND(
+    PRIORVALUE(Published__c),
+    NOT(Published__c)
+)
+ERROR MESSAGE: Once published, a result cannot be unpublished.
+----------------------------------------------------------------------
+
+OBJECT: Exam_Result__c
+RULE: Published_Result_Date_Required
+ACTIVE: true
+ERROR CONDITION: AND(
+    Published__c,
+    ISBLANK(Result_Date__c)
+)
+ERROR MESSAGE: Result date is required before publishing the result.
+----------------------------------------------------------------------
+
+OBJECT: Exam_Result__c
+RULE: Published_Result_Marks_Required
+ACTIVE: true
+ERROR CONDITION: AND(
+    Published__c,
+    OR(
+        ISBLANK(Marks_Obtained__c),
+        ISBLANK(Maximum_Marks__c)
+    )
+)
+ERROR MESSAGE: Marks obtained and maximum marks are required before publishing.
+----------------------------------------------------------------------
+
+OBJECT: Exam_Result__c
+RULE: Result_Date_After_Exam_Date
+ACTIVE: true
+ERROR CONDITION: AND(
+    NOT(ISBLANK(Result_Date__c)),
+    Result_Date__c < Examination__r.Exam_Date__c
+)
+ERROR MESSAGE: Result date cannot be earlier than the examination date.
+----------------------------------------------------------------------
+
+OBJECT: Exam_Result__c
+RULE: Result_Date_Cannot_Be_Future
+ACTIVE: true
+ERROR CONDITION: Result_Date__c > TODAY()
+ERROR MESSAGE: Result date cannot be in the future.
+----------------------------------------------------------------------
+
+OBJECT: Exam_Result__c
+RULE: Result_Date_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(Result_Date__c)
+ERROR MESSAGE: Result date is required.
+----------------------------------------------------------------------
+
+OBJECT: Exam_Result__c
+RULE: Result_Date_Validation
+ACTIVE: true
+ERROR CONDITION: AND(
+    Published__c,
+    Result_Date__c < TODAY() - 3650
+)
+ERROR MESSAGE: Published result date cannot be more than 10 years old.
+----------------------------------------------------------------------
+
+OBJECT: Exam_Result__c
+RULE: Result_Maximum_Marks_Positive
+ACTIVE: true
+ERROR CONDITION: Maximum_Marks__c <= 0
+ERROR MESSAGE: Maximum marks must be greater than zero.
+----------------------------------------------------------------------
+
+OBJECT: Exam_Result__c
+RULE: Result_Remarks_Length_Validation
+ACTIVE: true
+ERROR CONDITION: AND(
+    NOT(ISBLANK(Remarks__c)),
+    LEN(TRIM(Remarks__c)) < 5
+)
+ERROR MESSAGE: Result remarks must contain at least 5 characters.
+----------------------------------------------------------------------
+
+OBJECT: Examination__c
+RULE: Completed_Exam_Date_Validation
+ACTIVE: true
+ERROR CONDITION: AND(
+    ISPICKVAL(Exam_Status__c, "Completed"),
+    Exam_Date__c > TODAY()
+)
+ERROR MESSAGE: A future examination cannot be marked as completed.
+----------------------------------------------------------------------
+
+OBJECT: Examination__c
+RULE: Exam_Academic_Term_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(Academic_Term__c)
+ERROR MESSAGE: Academic term is required for every examination.
+----------------------------------------------------------------------
+
+OBJECT: Examination__c
+RULE: Exam_Course_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(Course__c)
+ERROR MESSAGE: Course is required for every examination.
+----------------------------------------------------------------------
+
+OBJECT: Examination__c
+RULE: Exam_Course_Subject_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(Course_Subject__c)
+ERROR MESSAGE: Course subject is required for every examination.
+----------------------------------------------------------------------
+
+OBJECT: Examination__c
+RULE: Exam_Date_Cannot_Be_Past
+ACTIVE: true
+ERROR CONDITION: AND(
+    ISNEW(),
+    NOT(ISBLANK(Exam_Date__c)),
+    Exam_Date__c < TODAY()
+)
+ERROR MESSAGE: New examination date cannot be in the past.
+----------------------------------------------------------------------
+
+OBJECT: Examination__c
+RULE: Exam_Date_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(Exam_Date__c)
+ERROR MESSAGE: Examination date is required
+----------------------------------------------------------------------
+
+OBJECT: Examination__c
+RULE: Exam_End_Time_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(End_Time__c)
+ERROR MESSAGE: Examination end time is required
+----------------------------------------------------------------------
+
+OBJECT: Examination__c
+RULE: Exam_Maximum_Marks_Validation
+ACTIVE: true
+ERROR CONDITION: Maximum_Marks__c <= 0
+ERROR MESSAGE: Maximum marks must be greater than zero.
+----------------------------------------------------------------------
+
+OBJECT: Examination__c
+RULE: Exam_Passing_Marks_Negative_Validation
+ACTIVE: true
+ERROR CONDITION: Passing_Marks__c < 0
+ERROR MESSAGE: Passing marks cannot be negative.
+----------------------------------------------------------------------
+
+OBJECT: Examination__c
+RULE: Exam_Passing_Marks_Upper_Limit
+ACTIVE: true
+ERROR CONDITION: AND(
+    Maximum_Marks__c > 0,
+    Passing_Marks__c > Maximum_Marks__c
+)
+ERROR MESSAGE: Passing marks cannot exceed maximum marks.
+----------------------------------------------------------------------
+
+OBJECT: Examination__c
+RULE: Exam_Start_Time_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(Start_Time__c)
+ERROR MESSAGE: Examination start time is required.
+----------------------------------------------------------------------
+
+OBJECT: Examination__c
+RULE: Exam_Status_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(TEXT(Exam_Status__c))
+ERROR MESSAGE: Examination status is required.
+----------------------------------------------------------------------
+
+OBJECT: Examination__c
+RULE: Exam_Time_Sequence_Validation
+ACTIVE: true
+ERROR CONDITION: AND(
+    NOT(ISBLANK(Start_Time__c)),
+    NOT(ISBLANK(End_Time__c)),
+    End_Time__c <= Start_Time__c
+)
+ERROR MESSAGE: Examination end time must be later than start time.
+----------------------------------------------------------------------
+
+OBJECT: Examination__c
+RULE: Exam_Type_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(TEXT(Exam_Type__c))
+ERROR MESSAGE: Examination type is required.
+----------------------------------------------------------------------
+
+OBJECT: Examination__c
+RULE: Exam_Venue_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(Examination_Venue__c)
+ERROR MESSAGE: Examination venue is required.
+----------------------------------------------------------------------
+
+OBJECT: Faculty__c
+RULE: Active_Faculty_Department_Required
+ACTIVE: true
+ERROR CONDITION: AND(
+    ISPICKVAL(Status__c, "Active"),
+    ISBLANK(Department__c)
+)
+ERROR MESSAGE: Department is required for active faculty members.
+----------------------------------------------------------------------
+
+OBJECT: Faculty__c
+RULE: Active_Faculty_Designation_Required
+ACTIVE: true
+ERROR CONDITION: AND(
+    ISPICKVAL(Status__c, "Active"),
+    ISBLANK(TEXT(Designation__c))
+)
+ERROR MESSAGE: Designation is required for active faculty members.
+----------------------------------------------------------------------
+
+OBJECT: Faculty__c
+RULE: Active_Faculty_Email_Required
+ACTIVE: true
+ERROR CONDITION: AND(
+    ISPICKVAL(Status__c, "Active"),
+    ISBLANK(Email__c)
+)
+ERROR MESSAGE: Email address is required for active faculty members.
+----------------------------------------------------------------------
+
+OBJECT: Faculty__c
+RULE: Active_Faculty_Experience_Required
+ACTIVE: true
+ERROR CONDITION: AND(
+    ISPICKVAL(Status__c, "Active"),
+    ISBLANK(Experience_Years__c)
+)
+ERROR MESSAGE: Experience years must be entered for active faculty members.
+----------------------------------------------------------------------
+
+OBJECT: Faculty__c
+RULE: Active_Faculty_ID_Required
+ACTIVE: true
+ERROR CONDITION: AND(
+    ISPICKVAL(Status__c, "Active"),
+    ISBLANK(Faculty_ID__c)
+)
+ERROR MESSAGE: Faculty ID is required for active faculty members.
+----------------------------------------------------------------------
+
+OBJECT: Faculty__c
+RULE: Active_Faculty_Joining_Date_Required
+ACTIVE: true
+ERROR CONDITION: AND(
+    ISPICKVAL(Status__c, "Active"),
+    ISBLANK(Joining_Date__c)
+)
+ERROR MESSAGE: Joining date is required for active faculty members.
+----------------------------------------------------------------------
+
+OBJECT: Faculty__c
+RULE: Active_Faculty_Phone_Required
+ACTIVE: true
+ERROR CONDITION: AND(
+    ISPICKVAL(Status__c, "Active"),
+    ISBLANK(Phone_Number__c)
+)
+ERROR MESSAGE: Phone number is required for active faculty members.
+----------------------------------------------------------------------
+
+OBJECT: Faculty__c
+RULE: Active_Faculty_Qualification_Required
+ACTIVE: true
+ERROR CONDITION: AND(
+    ISPICKVAL(Status__c, "Active"),
+    ISBLANK(Qualification__c)
+)
+ERROR MESSAGE: Qualification is required for active faculty members.
+----------------------------------------------------------------------
+
+OBJECT: Faculty__c
+RULE: Active_Faculty_Specialization_Required
+ACTIVE: true
+ERROR CONDITION: AND(
+    ISPICKVAL(Status__c, "Active"),
+    ISBLANK(Specialization__c)
+)
+ERROR MESSAGE: Specialization is required for active faculty members.
+----------------------------------------------------------------------
+
+OBJECT: Faculty__c
+RULE: Faculty_DOB_Cannot_Be_Future
+ACTIVE: true
+ERROR CONDITION: AND(
+    NOT(ISBLANK(Date_of_Birth__c)),
+    Date_of_Birth__c > TODAY()
+)
+ERROR MESSAGE: Date of Birth cannot be in the future.
+----------------------------------------------------------------------
+
+OBJECT: Faculty__c
+RULE: Faculty_Email_Format_Validation
+ACTIVE: true
+ERROR CONDITION: AND(
+    NOT(ISBLANK(Email__c)),
+    NOT(REGEX(Email__c, "^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$"))
+)
+ERROR MESSAGE: Please enter a valid faculty email address.
+----------------------------------------------------------------------
+
+OBJECT: Faculty__c
+RULE: Faculty_Experience_Validation
+ACTIVE: true
+ERROR CONDITION: Experience_Years__c < 0
+ERROR MESSAGE: Faculty experience cannot be negative.
+----------------------------------------------------------------------
+
+OBJECT: Faculty__c
+RULE: Faculty_ID_Format_Validation
+ACTIVE: true
+ERROR CONDITION: AND(
+    NOT(ISBLANK(Faculty_ID__c)),
+    NOT(REGEX(Faculty_ID__c, "^FAC[0-9]{4}$"))
+)
+ERROR MESSAGE: Faculty ID must follow the format FAC followed by 4 digits (e.g., FAC1001).
+----------------------------------------------------------------------
+
+OBJECT: Faculty__c
+RULE: Faculty_Joining_Date_After_DOB
+ACTIVE: true
+ERROR CONDITION: AND(
+    NOT(ISBLANK(Date_of_Birth__c)),
+    NOT(ISBLANK(Joining_Date__c)),
+    Joining_Date__c < Date_of_Birth__c
+)
+ERROR MESSAGE: Joining date cannot be earlier than date of birth.
+----------------------------------------------------------------------
+
+OBJECT: Faculty__c
+RULE: Faculty_Joining_Date_Validation
+ACTIVE: true
+ERROR CONDITION: AND(
+    NOT(ISBLANK(Joining_Date__c)),
+    Joining_Date__c > TODAY()
+)
+ERROR MESSAGE: Faculty joining date cannot be in the future.
+----------------------------------------------------------------------
+
+OBJECT: Faculty__c
+RULE: Faculty_Maximum_Experience_Validation
+ACTIVE: true
+ERROR CONDITION: Experience_Years__c > 50
+ERROR MESSAGE: Faculty experience cannot exceed 50 years.
+----------------------------------------------------------------------
+
+OBJECT: Faculty__c
+RULE: Faculty_Minimum_Age_Validation
+ACTIVE: true
+ERROR CONDITION: AND(
+    NOT(ISBLANK(Date_of_Birth__c)),
+    Date_of_Birth__c > ADDMONTHS(TODAY(), -252)
+)
+ERROR MESSAGE: Faculty member must be at least 21 years old.
+----------------------------------------------------------------------
+
+OBJECT: Faculty__c
+RULE: Faculty_Phone_Validation
+ACTIVE: true
+ERROR CONDITION: AND(
+    NOT(ISBLANK(Phone_Number__c)),
+    NOT(REGEX(Phone_Number__c, "^[0-9]{10}$"))
+)
+ERROR MESSAGE: Please enter a valid 10-digit faculty phone number.
+----------------------------------------------------------------------
+
+OBJECT: Faculty__c
+RULE: Faculty_Qualification_Length_Validation
+ACTIVE: true
+ERROR CONDITION: AND(
+    NOT(ISBLANK(Qualification__c)),
+    LEN(TRIM(Qualification__c)) < 3
+)
+ERROR MESSAGE: Qualification must contain at least 3 characters.
+----------------------------------------------------------------------
+
+OBJECT: Faculty__c
+RULE: Faculty_Specialization_Length_Validation
+ACTIVE: true
+ERROR CONDITION: AND(
+    NOT(ISBLANK(Specialization__c)),
+    LEN(TRIM(Specialization__c)) < 3
+)
+ERROR MESSAGE: Specialization must contain at least 3 characters.
+----------------------------------------------------------------------
+
+OBJECT: Fee_Structure__c
+RULE: Active_Fee_Due_Date_Required
+ACTIVE: true
+ERROR CONDITION: AND(
+    ISPICKVAL(Status__c, "Active"),
+    ISBLANK(Due_Date__c)
+)
+ERROR MESSAGE: Due date is required for active fee structures.
+----------------------------------------------------------------------
+
+OBJECT: Fee_Structure__c
+RULE: Cancelled_Fee_Cannot_Be_Mandatory
+ACTIVE: true
+ERROR CONDITION: AND(
+    ISPICKVAL(Status__c, "Cancelled"),
+    Mandatory__c
+)
+ERROR MESSAGE: A cancelled fee structure cannot be mandatory.
+----------------------------------------------------------------------
+
+OBJECT: Fee_Structure__c
+RULE: Fee_Academic_Term_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(Academic_Term__c)
+ERROR MESSAGE: Academic term is required for every fee structure.
+----------------------------------------------------------------------
+
+OBJECT: Fee_Structure__c
+RULE: Fee_Amount_Must_Be_Positive
+ACTIVE: true
+ERROR CONDITION: Fee_Amount__c <= 0
+ERROR MESSAGE: Fee amount must be greater than zero.
+----------------------------------------------------------------------
+
+OBJECT: Fee_Structure__c
+RULE: Fee_Amount_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(Fee_Amount__c)
+ERROR MESSAGE: Fee amount is required.
+----------------------------------------------------------------------
+
+OBJECT: Fee_Structure__c
+RULE: Fee_Amount_Upper_Limit
+ACTIVE: true
+ERROR CONDITION: Fee_Amount__c > 1000000
+ERROR MESSAGE: Fee amount cannot exceed ₹10,00,000.
+----------------------------------------------------------------------
+
+OBJECT: Fee_Structure__c
+RULE: Fee_Category_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(TEXT(Fee_Category__c))
+ERROR MESSAGE: Fee category is required.
+----------------------------------------------------------------------
+
+OBJECT: Fee_Structure__c
+RULE: Fee_Course_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(Course__c)
+ERROR MESSAGE: Course is required for every fee structure.
+----------------------------------------------------------------------
+
+OBJECT: Fee_Structure__c
+RULE: Fee_Description_Length_Validation
+ACTIVE: true
+ERROR CONDITION: AND(
+    NOT(ISBLANK(Fee_Description__c)),
+    LEN(TRIM(Fee_Description__c)) < 10
+)
+ERROR MESSAGE: Fee description must contain at least 10 characters.
+----------------------------------------------------------------------
+
+OBJECT: Fee_Structure__c
+RULE: Fee_Due_Date_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(Due_Date__c)
+ERROR MESSAGE: Fee due date is required.
+----------------------------------------------------------------------
+
+OBJECT: Fee_Structure__c
+RULE: Fee_Status_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(TEXT(Status__c))
+ERROR MESSAGE: Fee structure status is required.
+----------------------------------------------------------------------
+
+OBJECT: Fee_Structure__c
+RULE: Late_Fee_Cannot_Be_Negative
+ACTIVE: true
+ERROR CONDITION: Late_Fee__c < 0
+ERROR MESSAGE: Late fee cannot be negative.
+----------------------------------------------------------------------
+
+OBJECT: Fee_Structure__c
+RULE: Late_Fee_Upper_Limit
+ACTIVE: true
+ERROR CONDITION: AND(
+    Fee_Amount__c > 0,
+    Late_Fee__c > Fee_Amount__c
+)
+ERROR MESSAGE: Late fee cannot exceed the original fee amount.
+----------------------------------------------------------------------
+
+OBJECT: Fee_Structure__c
+RULE: Mandatory_Fee_Amount_Validation
+ACTIVE: true
+ERROR CONDITION: AND(
+    Mandatory__c,
+    Fee_Amount__c <= 0
+)
+ERROR MESSAGE: Mandatory fee must have an amount greater than zero.
+----------------------------------------------------------------------
+
+OBJECT: Fee_Structure__c
+RULE: New_Fee_Due_Date_Validation
+ACTIVE: true
+ERROR CONDITION: AND(
+    ISNEW(),
+    NOT(ISBLANK(Due_Date__c)),
+    Due_Date__c < TODAY()
+)
+ERROR MESSAGE: New fee structures cannot have a due date in the past.
+----------------------------------------------------------------------
+
+OBJECT: Interview__c
+RULE: Completed_Interview_Feedback_Required
+ACTIVE: true
+ERROR CONDITION: AND(
+    ISPICKVAL(Interview_Status__c, "Completed"),
+    ISBLANK(Feedback__c)
+)
+ERROR MESSAGE: Feedback is required for completed interviews.
+----------------------------------------------------------------------
+
+OBJECT: Interview__c
+RULE: Completed_Interview_Result_Required
+ACTIVE: true
+ERROR CONDITION: AND(
+    ISPICKVAL(Interview_Status__c, "Completed"),
+    ISBLANK(TEXT(Result__c))
+)
+ERROR MESSAGE: Please enter the result for a completed interview.
+----------------------------------------------------------------------
+
+OBJECT: Interview__c
+RULE: Interview_Date_Cannot_Be_Past
+ACTIVE: true
+ERROR CONDITION: AND(
+    ISNEW(),
+    NOT(ISBLANK(Interview_Date__c)),
+    Interview_Date__c < TODAY()
+)
+ERROR MESSAGE: New interview date cannot be in the past.
+----------------------------------------------------------------------
+
+OBJECT: Interview__c
+RULE: Interview_Date_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(Interview_Date__c)
+ERROR MESSAGE: Interview date is required.
+----------------------------------------------------------------------
+
+OBJECT: Interview__c
+RULE: Interview_End_Time_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(End_Time__c)
+ERROR MESSAGE: Interview end time is required.
+----------------------------------------------------------------------
+
+OBJECT: Interview__c
+RULE: Interview_Mode_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(TEXT(Interview_Mode__c))
+ERROR MESSAGE: Please select an interview mode.
+----------------------------------------------------------------------
+
+OBJECT: Interview__c
+RULE: Interview_Round_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(TEXT(Interview_Round__c))
+ERROR MESSAGE: Please select an interview round.
+----------------------------------------------------------------------
+
+OBJECT: Interview__c
+RULE: Interview_Score_Range_Validation
+ACTIVE: true
+ERROR CONDITION: OR(
+    Score__c < 0,
+    Score__c > 100
+)
+ERROR MESSAGE: Interview score must be between 0 and 100.
+----------------------------------------------------------------------
+
+OBJECT: Interview__c
+RULE: Interview_Start_Time_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(Start_Time__c)
+ERROR MESSAGE: Interview start time is required.
+----------------------------------------------------------------------
+
+OBJECT: Interview__c
+RULE: Interview_Status_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(TEXT(Interview_Status__c))
+ERROR MESSAGE: Please select an interview status.
+----------------------------------------------------------------------
+
+OBJECT: Interview__c
+RULE: Interview_Time_Sequence_Validation
+ACTIVE: true
+ERROR CONDITION: AND(
+    NOT(ISBLANK(Start_Time__c)),
+    NOT(ISBLANK(End_Time__c)),
+    End_Time__c <= Start_Time__c
+)
+ERROR MESSAGE: Interview end time must be later than start time.
+----------------------------------------------------------------------
+
+OBJECT: Interview__c
+RULE: Interviewer_Email_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(Interviewer_Email__c)
+ERROR MESSAGE: Interviewer email is required.
+----------------------------------------------------------------------
+
+OBJECT: Interview__c
+RULE: Interviewer_Name_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(Interviewer_Name__c)
+ERROR MESSAGE: Interviewer name is required.
+----------------------------------------------------------------------
+
+OBJECT: Interview__c
+RULE: Online_Interview_Location_Required
+ACTIVE: true
+ERROR CONDITION: AND(
+    ISPICKVAL(Interview_Mode__c, "Online"),
+    ISBLANK(Interview_Location__c)
+)
+ERROR MESSAGE: Please enter the meeting link or location for an online interview.
+----------------------------------------------------------------------
+
+OBJECT: Interview__c
+RULE: Passed_Interview_Must_Be_Completed
+ACTIVE: true
+ERROR CONDITION: AND(
+    ISPICKVAL(Result__c, "Passed"),
+    NOT(ISPICKVAL(Interview_Status__c, "Completed"))
+)
+ERROR MESSAGE: An interview must be completed before marking the result as Passed.
+----------------------------------------------------------------------
+
+OBJECT: Job_Application__c
+RULE: Application_After_Job_Deadline
+ACTIVE: true
+ERROR CONDITION: AND(
+    NOT(ISBLANK(Application_Date__c)),
+    NOT(ISBLANK(Job_Posting__r.Application_Deadline__c)),
+    Application_Date__c > Job_Posting__r.Application_Deadline__c
+)
+ERROR MESSAGE: Application date cannot be after the job posting deadline.
+----------------------------------------------------------------------
+
+OBJECT: Job_Application__c
+RULE: Application_CGPA_Range_Validation
+ACTIVE: true
+ERROR CONDITION: OR(
+    CGPA__c < 0,
+    CGPA__c > 10
+)
+ERROR MESSAGE: CGPA must be between 0 and 10.
+----------------------------------------------------------------------
+
+OBJECT: Job_Application__c
+RULE: Application_Date_Cannot_Be_Future
+ACTIVE: true
+ERROR CONDITION: Application_Date__c > TODAY()
+ERROR MESSAGE: Application date cannot be in the future.
+----------------------------------------------------------------------
+
+OBJECT: Job_Application__c
+RULE: Application_Date_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(Application_Date__c)
+ERROR MESSAGE: Application date is required
+----------------------------------------------------------------------
+
+OBJECT: Job_Application__c
+RULE: Application_Status_Date_Required
+ACTIVE: true
+ERROR CONDITION: AND(
+    NOT(ISPICKVAL(Application_Status__c, "Applied")),
+    ISBLANK(Status_Date__c)
+)
+ERROR MESSAGE: Status date is required when the application status changes from Applied.
+----------------------------------------------------------------------
+
+OBJECT: Job_Application__c
+RULE: Application_Status_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(TEXT(Application_Status__c))
+ERROR MESSAGE: Please select an application status.
+----------------------------------------------------------------------
+
+OBJECT: Job_Application__c
+RULE: Applied_Through_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(TEXT(Applied_Through__c))
+ERROR MESSAGE: Please select how the student applied.
+----------------------------------------------------------------------
+
+OBJECT: Job_Application__c
+RULE: Closed_Job_Application_Validation
+ACTIVE: true
+ERROR CONDITION: OR(
+    ISPICKVAL(Job_Posting__r.Job_Status__c, "Closed"),
+    ISPICKVAL(Job_Posting__r.Job_Status__c, "Cancelled")
+)
+ERROR MESSAGE: Applications cannot be submitted for closed or cancelled jobs.
+----------------------------------------------------------------------
+
+OBJECT: Job_Application__c
+RULE: Cover_Letter_Length_Validation
+ACTIVE: true
+ERROR CONDITION: AND(
+    NOT(ISBLANK(Cover_Letter__c)),
+    LEN(TRIM(Cover_Letter__c)) < 20
+)
+ERROR MESSAGE: Cover letter must contain at least 20 characters.
+----------------------------------------------------------------------
+
+OBJECT: Job_Application__c
+RULE: Graduation_Year_Validation
+ACTIVE: true
+ERROR CONDITION: AND(
+    NOT(ISBLANK(Graduation_Year__c)),
+    OR(
+        Graduation_Year__c < 2000,
+        Graduation_Year__c > YEAR(TODAY()) + 6
+    )
+)
+ERROR MESSAGE: Please enter a valid graduation year.
+----------------------------------------------------------------------
+
+OBJECT: Job_Application__c
+RULE: Job_Minimum_CGPA_Validation
+ACTIVE: true
+ERROR CONDITION: AND(
+    NOT(ISBLANK(CGPA__c)),
+    NOT(ISBLANK(Job_Posting__r.Minimum_CGPA__c)),
+    CGPA__c < Job_Posting__r.Minimum_CGPA__c
+)
+ERROR MESSAGE: Student CGPA does not meet the minimum eligibility criteria for this job.
+----------------------------------------------------------------------
+
+OBJECT: Job_Application__c
+RULE: Job_Posting_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(Job_Posting__c)
+ERROR MESSAGE: Please select a job posting.
+----------------------------------------------------------------------
+
+OBJECT: Job_Application__c
+RULE: Resume_Required_For_Shortlisted
+ACTIVE: true
+ERROR CONDITION: AND(
+    OR(
+        ISPICKVAL(Application_Status__c, "Shortlisted"),
+        ISPICKVAL(Application_Status__c, "Assessment"),
+        ISPICKVAL(Application_Status__c, "Interview"),
+        ISPICKVAL(Application_Status__c, "Selected")
+    ),
+    ISBLANK(Resume_URL__c)
+)
+ERROR MESSAGE: Resume URL is required for shortlisted and advanced applications.
+----------------------------------------------------------------------
+
+OBJECT: Job_Application__c
+RULE: Screening_Notes_Length_Validation
+ACTIVE: true
+ERROR CONDITION: AND(
+    NOT(ISBLANK(Screening_Notes__c)),
+    LEN(TRIM(Screening_Notes__c)) < 5
+)
+ERROR MESSAGE: Screening notes must contain at least 5 characters.
+----------------------------------------------------------------------
+
+OBJECT: Job_Application__c
+RULE: Status_Date_After_Application_Date
+ACTIVE: true
+ERROR CONDITION: AND(
+    NOT(ISBLANK(Status_Date__c)),
+    NOT(ISBLANK(Application_Date__c)),
+    Status_Date__c < Application_Date__c
+)
+ERROR MESSAGE: Status date cannot be earlier than application date.
+----------------------------------------------------------------------
+
+OBJECT: Job_Posting__c
+RULE: Application_Deadline_Past_Validation
+ACTIVE: true
+ERROR CONDITION: AND(
+    ISNEW(),
+    NOT(ISBLANK(Application_Deadline__c)),
+    Application_Deadline__c < TODAY()
+)
+ERROR MESSAGE: Application deadline cannot be in the past when creating a job posting.
+----------------------------------------------------------------------
+
+OBJECT: Job_Posting__c
+RULE: Application_Deadline_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(Application_Deadline__c)
+ERROR MESSAGE: Application deadline is required.
+----------------------------------------------------------------------
+
+OBJECT: Job_Posting__c
+RULE: Employment_Type_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(TEXT(Employment_Type__c))
+ERROR MESSAGE: Please select an employment type.
+----------------------------------------------------------------------
+
+OBJECT: Job_Posting__c
+RULE: Job_Description_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(Job_Description__c)
+ERROR MESSAGE: Job description is required.
+----------------------------------------------------------------------
+
+OBJECT: Job_Posting__c
+RULE: Job_Location_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(Location__c)
+ERROR MESSAGE: Job location is required.
+----------------------------------------------------------------------
+
+OBJECT: Job_Posting__c
+RULE: Job_Posting_Company_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(Company__c)
+ERROR MESSAGE: Company is required for every job posting.
+----------------------------------------------------------------------
+
+OBJECT: Job_Posting__c
+RULE: Job_Status_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(TEXT(Job_Status__c))
+ERROR MESSAGE: Please select a job posting status.
+----------------------------------------------------------------------
+
+OBJECT: Job_Posting__c
+RULE: Job_Type_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(TEXT(Job_Type__c))
+ERROR MESSAGE: Please select a job type.
+----------------------------------------------------------------------
+
+OBJECT: Job_Posting__c
+RULE: Maximum_Salary_Negative_Validation
+ACTIVE: true
+ERROR CONDITION: Maximum_Salary__c < 0
+ERROR MESSAGE: Maximum salary cannot be negative.
+----------------------------------------------------------------------
+
+OBJECT: Job_Posting__c
+RULE: Minimum_CGPA_Range_Validation
+ACTIVE: true
+ERROR CONDITION: OR(
+    Minimum_CGPA__c < 0,
+    Minimum_CGPA__c > 10
+)
+ERROR MESSAGE: Minimum CGPA must be between 0 and 10.
+----------------------------------------------------------------------
+
+OBJECT: Job_Posting__c
+RULE: Minimum_Salary_Negative_Validation
+ACTIVE: true
+ERROR CONDITION: Minimum_Salary__c < 0
+ERROR MESSAGE: Minimum salary cannot be negative.
+----------------------------------------------------------------------
+
+OBJECT: Job_Posting__c
+RULE: Open_Job_Future_Deadline_Validation
+ACTIVE: true
+ERROR CONDITION: AND(
+    ISPICKVAL(Job_Status__c, "Open"),
+    NOT(ISBLANK(Application_Deadline__c)),
+    Application_Deadline__c < TODAY()
+)
+ERROR MESSAGE: An open job posting must have a future application deadline.
+----------------------------------------------------------------------
+
+OBJECT: Job_Posting__c
+RULE: Passing_Year_Validation
+ACTIVE: true
+ERROR CONDITION: AND(
+    NOT(ISBLANK(Passing_Year__c)),
+    OR(
+        Passing_Year__c < 2000,
+        Passing_Year__c > YEAR(TODAY()) + 6
+    )
+)
+ERROR MESSAGE: Please enter a valid passing year.
+----------------------------------------------------------------------
+
+OBJECT: Job_Posting__c
+RULE: Salary_Range_Validation
+ACTIVE: true
+ERROR CONDITION: AND(
+    Minimum_Salary__c > 0,
+    Maximum_Salary__c > 0,
+    Maximum_Salary__c < Minimum_Salary__c
+)
+ERROR MESSAGE: Maximum salary must be greater than or equal to minimum salary.
+----------------------------------------------------------------------
+
+OBJECT: Job_Posting__c
+RULE: Vacancies_Positive_Validation
+ACTIVE: true
+ERROR CONDITION: Vacancies__c <= 0
+ERROR MESSAGE: Error Message: Number
+----------------------------------------------------------------------
+
+OBJECT: Notification__c
+RULE: Notification_Channel_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(TEXT(Channel__c))
+ERROR MESSAGE: Please select a notification channel.
+----------------------------------------------------------------------
+
+OBJECT: Notification__c
+RULE: Notification_Message_Length_Validation
+ACTIVE: true
+ERROR CONDITION: AND(
+    NOT(ISBLANK(Message__c)),
+    LEN(TRIM(Message__c)) < 10
+)
+ERROR MESSAGE: Notification message must contain at least 10 characters.
+----------------------------------------------------------------------
+
+OBJECT: Notification__c
+RULE: Notification_Message_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(Message__c)
+ERROR MESSAGE: Notification message is required.
+----------------------------------------------------------------------
+
+OBJECT: Notification__c
+RULE: Notification_Priority_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(TEXT(Priority__c))
+ERROR MESSAGE: Please select a notification priority.
+----------------------------------------------------------------------
+
+OBJECT: Notification__c
+RULE: Notification_Recipient_Required
+ACTIVE: true
+ERROR CONDITION: AND(
+    ISBLANK(Student__c),
+    ISBLANK(Faculty__c)
+)
+ERROR MESSAGE: Select at least one recipient: Student or Faculty.
+----------------------------------------------------------------------
+
+OBJECT: Notification__c
+RULE: Notification_Status_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(TEXT(Status__c))
+ERROR MESSAGE: Please select a notification status.
+----------------------------------------------------------------------
+
+OBJECT: Notification__c
+RULE: Notification_Title_Length_Validation
+ACTIVE: true
+ERROR CONDITION: AND(
+    NOT(ISBLANK(Notification_Title__c)),
+    LEN(TRIM(Notification_Title__c)) < 5
+)
+ERROR MESSAGE: Notification title must contain at least 5 characters.
+----------------------------------------------------------------------
+
+OBJECT: Notification__c
+RULE: Notification_Title_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(Notification_Title__c)
+ERROR MESSAGE: Notification title is required.
+----------------------------------------------------------------------
+
+OBJECT: Notification__c
+RULE: Notification_Type_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(TEXT(Notification_Type__c))
+ERROR MESSAGE: Please select a notification type.
+----------------------------------------------------------------------
+
+OBJECT: Notification__c
+RULE: Read_Date_After_Sent_Date
+ACTIVE: true
+ERROR CONDITION: AND(
+    NOT(ISBLANK(Read_Date__c)),
+    NOT(ISBLANK(Sent_Date__c)),
+    Read_Date__c < Sent_Date__c
+)
+ERROR MESSAGE: Read date cannot be earlier than sent date.
+----------------------------------------------------------------------
+
+OBJECT: Notification__c
+RULE: Read_Date_Cannot_Be_Future
+ACTIVE: true
+ERROR CONDITION: Read_Date__c > NOW()
+ERROR MESSAGE: Read date cannot be in the future.
+----------------------------------------------------------------------
+
+OBJECT: Notification__c
+RULE: Read_Notification_Date_Required
+ACTIVE: true
+ERROR CONDITION: AND(
+    ISPICKVAL(Status__c, "Read"),
+    ISBLANK(Read_Date__c)
+)
+ERROR MESSAGE: Read date is required for read notifications.
+----------------------------------------------------------------------
+
+OBJECT: Notification__c
+RULE: Read_Notification_Must_Be_Sent
+ACTIVE: true
+ERROR CONDITION: AND(
+    ISPICKVAL(Status__c, "Read"),
+    ISBLANK(Sent_Date__c)
+)
+ERROR MESSAGE: A notification must have a sent date before it can be marked as Read.
+----------------------------------------------------------------------
+
+OBJECT: Notification__c
+RULE: Sent_Date_Cannot_Be_Future
+ACTIVE: true
+ERROR CONDITION: Sent_Date__c > NOW()
+ERROR MESSAGE: Sent date cannot be in the future.
+----------------------------------------------------------------------
+
+OBJECT: Notification__c
+RULE: Sent_Notification_Date_Required
+ACTIVE: true
+ERROR CONDITION: AND(
+    ISPICKVAL(Status__c, "Sent"),
+    ISBLANK(Sent_Date__c)
+)
+ERROR MESSAGE: Sent date is required for sent notifications.
+----------------------------------------------------------------------
+
+OBJECT: Payment__c
+RULE: Failed_Payment_Receipt_Validation
+ACTIVE: true
+ERROR CONDITION: AND(
+    ISPICKVAL(Payment_Status__c, "Failed"),
+    Receipt_Generated__c
+)
+ERROR MESSAGE: A receipt cannot be generated for a failed payment.
+----------------------------------------------------------------------
+
+OBJECT: Payment__c
+RULE: Payment_Amount_Positive
+ACTIVE: true
+ERROR CONDITION: Payment_Amount__c <= 0
+ERROR MESSAGE: Payment_Amount__c <= 0
+----------------------------------------------------------------------
+
+OBJECT: Payment__c
+RULE: Payment_Amount_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(Payment_Amount__c)
+ERROR MESSAGE: Payment amount is required.
+----------------------------------------------------------------------
+
+OBJECT: Payment__c
+RULE: Payment_Date_Cannot_Be_Future
+ACTIVE: true
+ERROR CONDITION: Payment_Date__c > TODAY()
+ERROR MESSAGE: Payment date cannot be in the future.
+----------------------------------------------------------------------
+
+OBJECT: Payment__c
+RULE: Payment_Date_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(Payment_Date__c)
+ERROR MESSAGE: Payment date is required.
+----------------------------------------------------------------------
+
+OBJECT: Payment__c
+RULE: Payment_Method_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(TEXT(Payment_Method__c))
+ERROR MESSAGE: Payment method is required.
+----------------------------------------------------------------------
+
+OBJECT: Payment__c
+RULE: Payment_Reference_Length_Validation
+ACTIVE: true
+ERROR CONDITION: AND(
+    NOT(ISBLANK(Payment_Reference__c)),
+    LEN(TRIM(Payment_Reference__c)) < 3
+)
+ERROR MESSAGE: Payment reference must contain at least 3 characters.
+----------------------------------------------------------------------
+
+OBJECT: Payment__c
+RULE: Payment_Status_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(TEXT(Payment_Status__c))
+ERROR MESSAGE: Payment status is required.
+----------------------------------------------------------------------
+
+OBJECT: Payment__c
+RULE: Payment_Student_Fee_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(Student_Fee__c)
+ERROR MESSAGE: Student Fee record is required for every payment.
+----------------------------------------------------------------------
+
+OBJECT: Payment__c
+RULE: Payment_Student_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(Student__c)
+ERROR MESSAGE: Student is required for every payment
+----------------------------------------------------------------------
+
+OBJECT: Payment__c
+RULE: Refunded_Payment_Transaction_Required
+ACTIVE: true
+ERROR CONDITION: AND(
+    ISPICKVAL(Payment_Status__c, "Refunded"),
+    ISBLANK(Transaction_ID__c)
+)
+ERROR MESSAGE: Transaction ID is required for refunded payments.
+----------------------------------------------------------------------
+
+OBJECT: Payment__c
+RULE: Successful_Payment_Date_Required
+ACTIVE: true
+ERROR CONDITION: AND(
+    ISPICKVAL(Payment_Status__c, "Successful"),
+    ISBLANK(Payment_Date__c)
+)
+ERROR MESSAGE: Payment date is required for successful payments.
+----------------------------------------------------------------------
+
+OBJECT: Payment__c
+RULE: Successful_Payment_Receipt_Required
+ACTIVE: true
+ERROR CONDITION: AND(
+    ISPICKVAL(Payment_Status__c, "Successful"),
+    NOT(Receipt_Generated__c)
+)
+ERROR MESSAGE: Receipt must be generated for successful payments.
+----------------------------------------------------------------------
+
+OBJECT: Payment__c
+RULE: Successful_Payment_Transaction_Required
+ACTIVE: true
+ERROR CONDITION: AND(
+    ISPICKVAL(Payment_Status__c, "Successful"),
+    ISBLANK(Transaction_ID__c)
+)
+ERROR MESSAGE: Transaction ID is required for successful payments.
+----------------------------------------------------------------------
+
+OBJECT: Payment__c
+RULE: Transaction_ID_Length_Validation
+ACTIVE: true
+ERROR CONDITION: AND(
+    NOT(ISBLANK(Transaction_ID__c)),
+    LEN(TRIM(Transaction_ID__c)) < 5
+)
+ERROR MESSAGE: Transaction ID must contain at least 5 characters.
+----------------------------------------------------------------------
+
+OBJECT: Student_Enrollment__c
+RULE: Enrollment_Academic_Term_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(Academic_Term__c)
+ERROR MESSAGE: Academic term is required for every student enrollment.
+----------------------------------------------------------------------
+
+OBJECT: Student_Enrollment__c
+RULE: Enrollment_Course_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(Course__c)
+ERROR MESSAGE: Course is required for every student enrollment.
+----------------------------------------------------------------------
+
+OBJECT: Student_Enrollment__c
+RULE: Enrollment_Date_After_Term_Start
+ACTIVE: true
+ERROR CONDITION: AND(
+    NOT(ISBLANK(Enrollment_Date__c)),
+    Enrollment_Date__c < Academic_Term__r.Start_Date__c
+)
+ERROR MESSAGE: Enrollment date cannot be earlier than the academic term start date.
+----------------------------------------------------------------------
+
+OBJECT: Student_Enrollment__c
+RULE: Enrollment_Date_Before_Term_End
+ACTIVE: true
+ERROR CONDITION: AND(
+    NOT(ISBLANK(Enrollment_Date__c)),
+    Enrollment_Date__c > Academic_Term__r.End_Date__c
+)
+ERROR MESSAGE: Enrollment date cannot be later than the academic term end date.
+----------------------------------------------------------------------
+
+OBJECT: Student_Enrollment__c
+RULE: Enrollment_Date_Cannot_Be_Future
+ACTIVE: true
+ERROR CONDITION: Enrollment_Date__c < TODAY()
+ERROR MESSAGE: Enrollment date cannot be in the future.
+----------------------------------------------------------------------
+
+OBJECT: Student_Enrollment__c
+RULE: Enrollment_Date_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(Enrollment_Date__c)
+ERROR MESSAGE: Enrollment date is required.
+----------------------------------------------------------------------
+
+OBJECT: Student_Enrollment__c
+RULE: Enrollment_Fee_Cannot_Be_Negative
+ACTIVE: true
+ERROR CONDITION: Total_Fee__c < 0
+ERROR MESSAGE: Enrollment fee cannot be negative.
+----------------------------------------------------------------------
+
+OBJECT: Student_Enrollment__c
+RULE: Enrollment_Fee_Required
+ACTIVE: true
+ERROR CONDITION: AND(
+    OR(
+        ISPICKVAL(Enrollment_Status__c, "Confirmed"),
+        ISPICKVAL(Enrollment_Status__c, "In Progress")
+    ),
+    Total_Fee__c <= 0
+)
+ERROR MESSAGE: A valid enrollment fee greater than zero is required for confirmed or in-progress enrollments.
+----------------------------------------------------------------------
+
+OBJECT: Student_Enrollment__c
+RULE: Enrollment_Fee_Upper_Limit_Validation
+ACTIVE: true
+ERROR CONDITION: Total_Fee__c > 1000000
+ERROR MESSAGE: Enrollment fee cannot exceed ₹10,00,000.
+----------------------------------------------------------------------
+
+OBJECT: Student_Enrollment__c
+RULE: Enrollment_In_Cancelled_Term
+ACTIVE: true
+ERROR CONDITION: AND(
+    NOT(ISBLANK(Academic_Term__c)),
+    ISPICKVAL(Academic_Term__r.Status__c, "Cancelled")
+)
+ERROR MESSAGE: Students cannot enroll in a cancelled academic term.
+----------------------------------------------------------------------
+
+OBJECT: Student_Enrollment__c
+RULE: Enrollment_Remarks_Length_Validation
+ACTIVE: true
+ERROR CONDITION: AND(
+    NOT(ISBLANK(Remarks__c)),
+    LEN(TRIM(Remarks__c)) < 5
+)
+ERROR MESSAGE: Enrollment remarks must contain at least 5 characters.
+----------------------------------------------------------------------
+
+OBJECT: Student_Enrollment__c
+RULE: Enrollment_Status_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(TEXT(Enrollment_Status__c))
+ERROR MESSAGE: Enrollment status is required.
+----------------------------------------------------------------------
+
+OBJECT: Student_Enrollment__c
+RULE: Enrollment_Type_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(TEXT(Enrollment_Type__c))
+ERROR MESSAGE: Enrollment type is required.
+----------------------------------------------------------------------
+
+OBJECT: Student_Enrollment__c
+RULE: Registration_Number_Format_Validation
+ACTIVE: true
+ERROR CONDITION: AND(
+    NOT(ISBLANK(Registration_Number__c)),
+    NOT(REGEX(Registration_Number__c, "^REG[0-9]{8}$"))
+)
+ERROR MESSAGE: Registration number must start with REG followed by 8 digits (e.g., REG20260001).
+----------------------------------------------------------------------
+
+OBJECT: Student_Enrollment__c
+RULE: Registration_Number_Length_Validation
+ACTIVE: true
+ERROR CONDITION: AND(
+    NOT(ISBLANK(Registration_Number__c)),
+    LEN(Registration_Number__c) <> 11
+)
+ERROR MESSAGE: Registration number must contain exactly 11 characters.
+----------------------------------------------------------------------
+
+OBJECT: Student_Enrollment__c
+RULE: Registration_Number_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(Registration_Number__c)
+ERROR MESSAGE: Registration number is required.
+----------------------------------------------------------------------
+
+OBJECT: Student_Fee__c
+RULE: Overdue_Status_Date_Validation
+ACTIVE: true
+ERROR CONDITION: AND(
+    ISPICKVAL(Payment_Status__c, "Overdue"),
+    Due_Date__c >= TODAY(),
+    Amount_Paid__c < Total_Fee__c + Late_Fee__c - Discount__c
+)
+ERROR MESSAGE: A fee can be marked Overdue only after its due date has passed.
+----------------------------------------------------------------------
+
+OBJECT: Student_Fee__c
+RULE: Paid_Status_Full_Payment_Required
+ACTIVE: true
+ERROR CONDITION: AND(
+    ISPICKVAL(Payment_Status__c, "Paid"),
+    Amount_Paid__c < Total_Fee__c + Late_Fee__c - Discount__c
+)
+ERROR MESSAGE: Payment status cannot be Paid until the full payable amount is received.
+----------------------------------------------------------------------
+
+OBJECT: Student_Fee__c
+RULE: Partial_Payment_Status_Validation
+ACTIVE: true
+ERROR CONDITION: AND(
+    ISPICKVAL(Payment_Status__c, "Partially Paid"),
+    OR(
+        Amount_Paid__c <= 0,
+        Amount_Paid__c >= Total_Fee__c + Late_Fee__c - Discount__c
+    )
+)
+ERROR MESSAGE: Partially Paid status requires an amount greater than zero and less than the total payable amount.
+----------------------------------------------------------------------
+
+OBJECT: Student_Fee__c
+RULE: Student_Fee_Academic_Term_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(Academic_Term__c)
+ERROR MESSAGE: Academic term is required.
+----------------------------------------------------------------------
+
+OBJECT: Student_Fee__c
+RULE: Student_Fee_Discount_Limit
+ACTIVE: true
+ERROR CONDITION: Discount__c > Total_Fee__c
+ERROR MESSAGE: Discount cannot exceed the total fee.
+----------------------------------------------------------------------
+
+OBJECT: Student_Fee__c
+RULE: Student_Fee_Discount_Negative
+ACTIVE: true
+ERROR CONDITION: Discount__c < 0
+ERROR MESSAGE: Discount cannot be negative.
+----------------------------------------------------------------------
+
+OBJECT: Student_Fee__c
+RULE: Student_Fee_Due_Date_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(Due_Date__c)
+ERROR MESSAGE: Student fee due date is required.
+----------------------------------------------------------------------
+
+OBJECT: Student_Fee__c
+RULE: Student_Fee_Late_Fee_Validation
+ACTIVE: true
+ERROR CONDITION: Late_Fee__c < 0
+ERROR MESSAGE: Late fee cannot be negative.
+----------------------------------------------------------------------
+
+OBJECT: Student_Fee__c
+RULE: Student_Fee_Paid_Negative_Validation
+ACTIVE: true
+ERROR CONDITION: Amount_Paid__c < 0
+ERROR MESSAGE: Amount paid cannot be negative.
+----------------------------------------------------------------------
+
+OBJECT: Student_Fee__c
+RULE: Student_Fee_Payment_Limit
+ACTIVE: true
+ERROR CONDITION: Amount_Paid__c > Total_Fee__c + Late_Fee__c - Discount__c
+ERROR MESSAGE: Amount paid cannot exceed the total payable fee.
+----------------------------------------------------------------------
+
+OBJECT: Student_Fee__c
+RULE: Student_Fee_Status_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(TEXT(Payment_Status__c))
+ERROR MESSAGE: Payment status is required.
+----------------------------------------------------------------------
+
+OBJECT: Student_Fee__c
+RULE: Student_Fee_Structure_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(Fee_Structure__c)
+ERROR MESSAGE: Fee structure is required.
+----------------------------------------------------------------------
+
+OBJECT: Student_Fee__c
+RULE: Student_Fee_Student_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(Student__c)
+ERROR MESSAGE: Student is required.
+----------------------------------------------------------------------
+
+OBJECT: Student_Fee__c
+RULE: Student_Fee_Total_Positive
+ACTIVE: true
+ERROR CONDITION: Total_Fee__c <= 0
+ERROR MESSAGE: Total fee must be greater than zero.
+----------------------------------------------------------------------
+
+OBJECT: Student_Fee__c
+RULE: Student_Fee_Total_Required
+ACTIVE: true
+ERROR CONDITION: ISBLANK(Total_Fee__c)
+ERROR MESSAGE: Total fee is required.
+----------------------------------------------------------------------
+
+OBJECT: Student__c
+RULE: Active_Student_Blood_Group_Required
+ACTIVE: true
+ERROR CONDITION: AND(
+    ISPICKVAL(Status__c, "Active"),
+    ISBLANK(TEXT(Blood_Group__c))
+)
+ERROR MESSAGE: Blood group is required for active students.
+----------------------------------------------------------------------
+
+OBJECT: Student__c
+RULE: Active_Student_Email_Required
+ACTIVE: true
+ERROR CONDITION: AND(
+    ISPICKVAL(Status__c, "Active"),
+    ISBLANK(Email__c)
+)
+ERROR MESSAGE: Email address is required for active students.
+----------------------------------------------------------------------
+
+OBJECT: Student__c
+RULE: Admission_Date_After_DOB
+ACTIVE: true
+ERROR CONDITION: AND(
+    NOT(ISBLANK(DOB__c)),
+    NOT(ISBLANK(Admission_Date__c)),
+    Admission_Date__c < DOB__c
+)
+ERROR MESSAGE: Admission date cannot be earlier than date of birth.
+----------------------------------------------------------------------
+
+OBJECT: Student__c
+RULE: Admission_Date_Cannot_Be_Future
+ACTIVE: true
+ERROR CONDITION: Admission_Date__c > TODAY()
+ERROR MESSAGE: Admission date cannot be in the future.
+----------------------------------------------------------------------
+
+OBJECT: Student__c
+RULE: Guardian_Email_Required_For_Active
+ACTIVE: true
+ERROR CONDITION: AND(
+    ISPICKVAL(Status__c, "Active"),
+    ISBLANK(Guardian_Email__c)
+)
+ERROR MESSAGE: Guardian email is required for active students.
+----------------------------------------------------------------------
+
+OBJECT: Student__c
+RULE: Guardian_Phone_Required
+ACTIVE: true
+ERROR CONDITION: AND(
+    ISPICKVAL(Status__c, "Active"),
+    ISBLANK(Guardian_Phone__c)
+)
+ERROR MESSAGE: Guardian phone number is required for active students.
+----------------------------------------------------------------------
+
+OBJECT: Student__c
+RULE: Guardian_Phone_Validation
+ACTIVE: true
+ERROR CONDITION: AND(
+    NOT(ISBLANK(Guardian_Phone__c)),
+    NOT(REGEX(Guardian_Phone__c, "^[0-9]{10}$"))
+)
+ERROR MESSAGE: Please enter a valid 10-digit guardian phone number.
+----------------------------------------------------------------------
+
+OBJECT: Student__c
+RULE: Student_Maximum_Age_Validation
+ACTIVE: true
+ERROR CONDITION: AND(
+    NOT(ISBLANK(DOB__c)),
+    DOB__c < ADDMONTHS(TODAY(), -1200)
+)
+ERROR MESSAGE: Student age cannot exceed 100 years.
+----------------------------------------------------------------------
+
+OBJECT: Student__c
+RULE: Student_Minimum_Age_Validation
+ACTIVE: true
+ERROR CONDITION: AND(
+    NOT(ISBLANK(DOB__c)),
+    DOB__c > ADDMONTHS(TODAY(), -192)
+)
+ERROR MESSAGE: Student must be at least 16 years old.
+----------------------------------------------------------------------
+
+OBJECT: Student__c
+RULE: Student_Phone_Validation
+ACTIVE: true
+ERROR CONDITION: AND(
+    NOT(ISBLANK(Phone_Number__c)),
+    NOT(REGEX(Phone_Number__c, "^[0-9]{10}$"))
+)
+ERROR MESSAGE: Please enter a valid 10-digit student phone number.
+----------------------------------------------------------------------

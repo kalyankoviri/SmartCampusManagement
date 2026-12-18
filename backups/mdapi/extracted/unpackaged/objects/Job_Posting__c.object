@@ -1,0 +1,503 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionOverrides>
+        <actionName>Accept</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Accept</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Accept</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>CancelEdit</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>CancelEdit</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>CancelEdit</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Clone</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Clone</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Clone</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Delete</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Delete</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Delete</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Edit</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Edit</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Edit</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>List</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>List</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>List</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>New</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>New</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>New</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>SaveEdit</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>SaveEdit</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>SaveEdit</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Tab</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Tab</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Tab</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <allowInChatterGroups>false</allowInChatterGroups>
+    <compactLayoutAssignment>SYSTEM</compactLayoutAssignment>
+    <deploymentStatus>Deployed</deploymentStatus>
+    <enableActivities>false</enableActivities>
+    <enableBulkApi>true</enableBulkApi>
+    <enableFeeds>false</enableFeeds>
+    <enableHistory>false</enableHistory>
+    <enableLicensing>false</enableLicensing>
+    <enableReports>false</enableReports>
+    <enableSearch>true</enableSearch>
+    <enableSharing>true</enableSharing>
+    <enableStreamingApi>true</enableStreamingApi>
+    <externalSharingModel>Private</externalSharingModel>
+    <fields>
+        <fullName>Application_Deadline__c</fullName>
+        <label>Application Deadline</label>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>Company__c</fullName>
+        <deleteConstraint>SetNull</deleteConstraint>
+        <label>Company</label>
+        <referenceTo>Company__c</referenceTo>
+        <relationshipLabel>Job Postings</relationshipLabel>
+        <relationshipName>Job_Postings</relationshipName>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Eligibility_Criteria__c</fullName>
+        <label>Eligibility Criteria</label>
+        <length>1000</length>
+        <trackTrending>false</trackTrending>
+        <type>LongTextArea</type>
+        <visibleLines>3</visibleLines>
+    </fields>
+    <fields>
+        <fullName>Employment_Type__c</fullName>
+        <label>Employment Type</label>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value>
+                    <fullName>- On-Campus</fullName>
+                    <default>false</default>
+                    <label>- On-Campus</label>
+                </value>
+                <value>
+                    <fullName>- Off-Campus</fullName>
+                    <default>false</default>
+                    <label>- Off-Campus</label>
+                </value>
+                <value>
+                    <fullName>- Hybrid</fullName>
+                    <default>false</default>
+                    <label>- Hybrid</label>
+                </value>
+                <value>
+                    <fullName>- Remote</fullName>
+                    <default>false</default>
+                    <label>- Remote</label>
+                </value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Job_Description__c</fullName>
+        <label>Job Description</label>
+        <length>2000</length>
+        <trackTrending>false</trackTrending>
+        <type>LongTextArea</type>
+        <visibleLines>3</visibleLines>
+    </fields>
+    <fields>
+        <fullName>Job_Status__c</fullName>
+        <label>Job Status</label>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value>
+                    <fullName>- Draft</fullName>
+                    <default>false</default>
+                    <label>- Draft</label>
+                </value>
+                <value>
+                    <fullName>- Open</fullName>
+                    <default>false</default>
+                    <label>- Open</label>
+                </value>
+                <value>
+                    <fullName>- Closed</fullName>
+                    <default>false</default>
+                    <label>- Closed</label>
+                </value>
+                <value>
+                    <fullName>- Cancelled</fullName>
+                    <default>false</default>
+                    <label>- Cancelled</label>
+                </value>
+                <value>
+                    <fullName>- On Hold</fullName>
+                    <default>false</default>
+                    <label>- On Hold</label>
+                </value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Job_Type__c</fullName>
+        <label>Job Type</label>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value>
+                    <fullName>- Full-Time</fullName>
+                    <default>false</default>
+                    <label>- Full-Time</label>
+                </value>
+                <value>
+                    <fullName>- Internship</fullName>
+                    <default>false</default>
+                    <label>- Internship</label>
+                </value>
+                <value>
+                    <fullName>- Part-Time</fullName>
+                    <default>false</default>
+                    <label>- Part-Time</label>
+                </value>
+                <value>
+                    <fullName>- Contract</fullName>
+                    <default>false</default>
+                    <label>- Contract</label>
+                </value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Location__c</fullName>
+        <externalId>false</externalId>
+        <label>Location</label>
+        <length>100</length>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Maximum_Salary__c</fullName>
+        <label>Maximum Salary</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackTrending>false</trackTrending>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Minimum_CGPA__c</fullName>
+        <externalId>false</externalId>
+        <label>Minimum CGPA</label>
+        <precision>5</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Minimum_Salary__c</fullName>
+        <label>Minimum Salary</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackTrending>false</trackTrending>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Passing_Year__c</fullName>
+        <externalId>false</externalId>
+        <label>Passing Year</label>
+        <precision>4</precision>
+        <required>false</required>
+        <scale>0</scale>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Required_Skills__c</fullName>
+        <label>Required Skills</label>
+        <length>1000</length>
+        <trackTrending>false</trackTrending>
+        <type>LongTextArea</type>
+        <visibleLines>3</visibleLines>
+    </fields>
+    <fields>
+        <fullName>Vacancies__c</fullName>
+        <externalId>false</externalId>
+        <label>Vacancies</label>
+        <precision>5</precision>
+        <required>false</required>
+        <scale>0</scale>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <label>Job Posting</label>
+    <listViews>
+        <fullName>All</fullName>
+        <filterScope>Everything</filterScope>
+        <label>All</label>
+    </listViews>
+    <nameField>
+        <label>Job Posting Name</label>
+        <type>Text</type>
+    </nameField>
+    <pluralLabel>Job Postings</pluralLabel>
+    <searchLayouts/>
+    <sharingModel>ReadWrite</sharingModel>
+    <validationRules>
+        <fullName>Application_Deadline_Past_Validation</fullName>
+        <active>true</active>
+        <errorConditionFormula>AND(
+    ISNEW(),
+    NOT(ISBLANK(Application_Deadline__c)),
+    Application_Deadline__c &lt; TODAY()
+)</errorConditionFormula>
+        <errorDisplayField>Application_Deadline__c</errorDisplayField>
+        <errorMessage>Application deadline cannot be in the past when creating a job posting.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Application_Deadline_Required</fullName>
+        <active>true</active>
+        <errorConditionFormula>ISBLANK(Application_Deadline__c)</errorConditionFormula>
+        <errorDisplayField>Application_Deadline__c</errorDisplayField>
+        <errorMessage>Application deadline is required.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Employment_Type_Required</fullName>
+        <active>true</active>
+        <errorConditionFormula>ISBLANK(TEXT(Employment_Type__c))</errorConditionFormula>
+        <errorDisplayField>Employment_Type__c</errorDisplayField>
+        <errorMessage>Please select an employment type.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Job_Description_Required</fullName>
+        <active>true</active>
+        <errorConditionFormula>ISBLANK(Job_Description__c)</errorConditionFormula>
+        <errorDisplayField>Job_Description__c</errorDisplayField>
+        <errorMessage>Job description is required.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Job_Location_Required</fullName>
+        <active>true</active>
+        <errorConditionFormula>ISBLANK(Location__c)</errorConditionFormula>
+        <errorDisplayField>Location__c</errorDisplayField>
+        <errorMessage>Job location is required.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Job_Posting_Company_Required</fullName>
+        <active>true</active>
+        <errorConditionFormula>ISBLANK(Company__c)</errorConditionFormula>
+        <errorDisplayField>Company__c</errorDisplayField>
+        <errorMessage>Company is required for every job posting.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Job_Status_Required</fullName>
+        <active>true</active>
+        <errorConditionFormula>ISBLANK(TEXT(Job_Status__c))</errorConditionFormula>
+        <errorDisplayField>Job_Status__c</errorDisplayField>
+        <errorMessage>Please select a job posting status.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Job_Type_Required</fullName>
+        <active>true</active>
+        <errorConditionFormula>ISBLANK(TEXT(Job_Type__c))</errorConditionFormula>
+        <errorDisplayField>Job_Type__c</errorDisplayField>
+        <errorMessage>Please select a job type.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Maximum_Salary_Negative_Validation</fullName>
+        <active>true</active>
+        <errorConditionFormula>Maximum_Salary__c &lt; 0</errorConditionFormula>
+        <errorDisplayField>Maximum_Salary__c</errorDisplayField>
+        <errorMessage>Maximum salary cannot be negative.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Minimum_CGPA_Range_Validation</fullName>
+        <active>true</active>
+        <errorConditionFormula>OR(
+    Minimum_CGPA__c &lt; 0,
+    Minimum_CGPA__c &gt; 10
+)</errorConditionFormula>
+        <errorDisplayField>Minimum_CGPA__c</errorDisplayField>
+        <errorMessage>Minimum CGPA must be between 0 and 10.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Minimum_Salary_Negative_Validation</fullName>
+        <active>true</active>
+        <errorConditionFormula>Minimum_Salary__c &lt; 0</errorConditionFormula>
+        <errorDisplayField>Minimum_Salary__c</errorDisplayField>
+        <errorMessage>Minimum salary cannot be negative.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Open_Job_Future_Deadline_Validation</fullName>
+        <active>true</active>
+        <errorConditionFormula>AND(
+    ISPICKVAL(Job_Status__c, &quot;Open&quot;),
+    NOT(ISBLANK(Application_Deadline__c)),
+    Application_Deadline__c &lt; TODAY()
+)</errorConditionFormula>
+        <errorDisplayField>Application_Deadline__c</errorDisplayField>
+        <errorMessage>An open job posting must have a future application deadline.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Passing_Year_Validation</fullName>
+        <active>true</active>
+        <errorConditionFormula>AND(
+    NOT(ISBLANK(Passing_Year__c)),
+    OR(
+        Passing_Year__c &lt; 2000,
+        Passing_Year__c &gt; YEAR(TODAY()) + 6
+    )
+)</errorConditionFormula>
+        <errorDisplayField>Passing_Year__c</errorDisplayField>
+        <errorMessage>Please enter a valid passing year.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Salary_Range_Validation</fullName>
+        <active>true</active>
+        <errorConditionFormula>AND(
+    Minimum_Salary__c &gt; 0,
+    Maximum_Salary__c &gt; 0,
+    Maximum_Salary__c &lt; Minimum_Salary__c
+)</errorConditionFormula>
+        <errorDisplayField>Maximum_Salary__c</errorDisplayField>
+        <errorMessage>Maximum salary must be greater than or equal to minimum salary.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Vacancies_Positive_Validation</fullName>
+        <active>true</active>
+        <errorConditionFormula>Vacancies__c &lt;= 0</errorConditionFormula>
+        <errorDisplayField>Vacancies__c</errorDisplayField>
+        <errorMessage>Error Message: Number</errorMessage>
+    </validationRules>
+    <visibility>Public</visibility>
+</CustomObject>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Semester_Number_Range_Validation</fullName>
+    <active>true</active>
+    <errorConditionFormula>OR(
+    Semester_Number__c &lt; 1,
+    Semester_Number__c &gt; 8
+)</errorConditionFormula>
+    <errorDisplayField>Semester_Number__c</errorDisplayField>
+    <errorMessage>Semester number must be between 1 and 8.</errorMessage>
+</ValidationRule>

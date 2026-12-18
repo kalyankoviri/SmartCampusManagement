@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Late_Fee_Upper_Limit</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    Fee_Amount__c &gt; 0,
+    Late_Fee__c &gt; Fee_Amount__c
+)</errorConditionFormula>
+    <errorDisplayField>Late_Fee__c</errorDisplayField>
+    <errorMessage>Late fee cannot exceed the original fee amount.</errorMessage>
+</ValidationRule>

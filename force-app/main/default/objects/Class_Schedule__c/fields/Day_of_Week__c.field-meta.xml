@@ -10,39 +10,39 @@
         <valueSetDefinition>
             <sorted>false</sorted>
             <value>
-                <fullName>- Monday</fullName>
+                <fullName>Monday</fullName>
                 <default>false</default>
-                <label>- Monday</label>
+                <label>Monday</label>
             </value>
             <value>
-                <fullName>- Tuesday</fullName>
+                <fullName>Tuesday</fullName>
                 <default>false</default>
-                <label>- Tuesday</label>
+                <label>Tuesday</label>
             </value>
             <value>
-                <fullName>- Wednesday</fullName>
+                <fullName>Wednesday</fullName>
                 <default>false</default>
-                <label>- Wednesday</label>
+                <label>Wednesday</label>
             </value>
             <value>
-                <fullName>- Thursday</fullName>
+                <fullName>Thursday</fullName>
                 <default>false</default>
-                <label>- Thursday</label>
+                <label>Thursday</label>
             </value>
             <value>
-                <fullName>- Friday</fullName>
+                <fullName>Friday</fullName>
                 <default>false</default>
-                <label>- Friday</label>
+                <label>Friday</label>
             </value>
             <value>
-                <fullName>- Saturday</fullName>
+                <fullName>Saturday</fullName>
                 <default>false</default>
-                <label>- Saturday</label>
+                <label>Saturday</label>
             </value>
             <value>
-                <fullName>- Sunday</fullName>
+                <fullName>Sunday</fullName>
                 <default>false</default>
-                <label>- Sunday</label>
+                <label>Sunday</label>
             </value>
         </valueSetDefinition>
     </valueSet>

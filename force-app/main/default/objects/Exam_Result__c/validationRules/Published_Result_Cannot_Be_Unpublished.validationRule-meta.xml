@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Published_Result_Cannot_Be_Unpublished</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    PRIORVALUE(Published__c),
+    NOT(Published__c)
+)</errorConditionFormula>
+    <errorDisplayField>Published__c</errorDisplayField>
+    <errorMessage>Once published, a result cannot be unpublished.</errorMessage>
+</ValidationRule>

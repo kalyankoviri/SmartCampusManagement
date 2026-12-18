@@ -1,0 +1,519 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionOverrides>
+        <actionName>Accept</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Accept</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Accept</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>CancelEdit</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>CancelEdit</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>CancelEdit</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Clone</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Clone</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Clone</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Delete</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Delete</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Delete</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Edit</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Edit</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Edit</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>List</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>List</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>List</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>New</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>New</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>New</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>SaveEdit</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>SaveEdit</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>SaveEdit</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Tab</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Tab</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Tab</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <allowInChatterGroups>false</allowInChatterGroups>
+    <compactLayoutAssignment>SYSTEM</compactLayoutAssignment>
+    <deploymentStatus>Deployed</deploymentStatus>
+    <enableActivities>false</enableActivities>
+    <enableBulkApi>true</enableBulkApi>
+    <enableFeeds>false</enableFeeds>
+    <enableHistory>false</enableHistory>
+    <enableLicensing>false</enableLicensing>
+    <enableReports>false</enableReports>
+    <enableSearch>true</enableSearch>
+    <enableSharing>true</enableSharing>
+    <enableStreamingApi>true</enableStreamingApi>
+    <externalSharingModel>Private</externalSharingModel>
+    <fields>
+        <fullName>Announcement_Type__c</fullName>
+        <label>Announcement Type</label>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value>
+                    <fullName>- General</fullName>
+                    <default>false</default>
+                    <label>- General</label>
+                </value>
+                <value>
+                    <fullName>- Academic</fullName>
+                    <default>false</default>
+                    <label>- Academic</label>
+                </value>
+                <value>
+                    <fullName>- Examination</fullName>
+                    <default>false</default>
+                    <label>- Examination</label>
+                </value>
+                <value>
+                    <fullName>- Placement</fullName>
+                    <default>false</default>
+                    <label>- Placement</label>
+                </value>
+                <value>
+                    <fullName>- Fees</fullName>
+                    <default>false</default>
+                    <label>- Fees</label>
+                </value>
+                <value>
+                    <fullName>- Event</fullName>
+                    <default>false</default>
+                    <label>- Event</label>
+                </value>
+                <value>
+                    <fullName>- Emergency</fullName>
+                    <default>false</default>
+                    <label>- Emergency</label>
+                </value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Course__c</fullName>
+        <deleteConstraint>SetNull</deleteConstraint>
+        <label>Course</label>
+        <referenceTo>Course__c</referenceTo>
+        <relationshipLabel>Campus Announcements</relationshipLabel>
+        <relationshipName>Campus_Announcements</relationshipName>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Department__c</fullName>
+        <deleteConstraint>SetNull</deleteConstraint>
+        <label>Department</label>
+        <referenceTo>Department__c</referenceTo>
+        <relationshipLabel>Campus Announcements</relationshipLabel>
+        <relationshipName>Campus_Announcements</relationshipName>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Description__c</fullName>
+        <label>Description</label>
+        <length>4000</length>
+        <trackTrending>false</trackTrending>
+        <type>LongTextArea</type>
+        <visibleLines>3</visibleLines>
+    </fields>
+    <fields>
+        <fullName>Expiry_Date__c</fullName>
+        <label>Expiry Date</label>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>Featured_Announcement__c</fullName>
+        <defaultValue>false</defaultValue>
+        <label>Featured Announcement</label>
+        <trackTrending>false</trackTrending>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Priority__c</fullName>
+        <label>Priority</label>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value>
+                    <fullName>- Low</fullName>
+                    <default>false</default>
+                    <label>- Low</label>
+                </value>
+                <value>
+                    <fullName>- Normal</fullName>
+                    <default>false</default>
+                    <label>- Normal</label>
+                </value>
+                <value>
+                    <fullName>- High</fullName>
+                    <default>false</default>
+                    <label>- High</label>
+                </value>
+                <value>
+                    <fullName>- Urgent</fullName>
+                    <default>false</default>
+                    <label>- Urgent</label>
+                </value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Publish_Date__c</fullName>
+        <label>Publish Date</label>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>Status__c</fullName>
+        <label>Status</label>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value>
+                    <fullName>- Draft</fullName>
+                    <default>false</default>
+                    <label>- Draft</label>
+                </value>
+                <value>
+                    <fullName>- Published</fullName>
+                    <default>false</default>
+                    <label>- Published</label>
+                </value>
+                <value>
+                    <fullName>- Expired</fullName>
+                    <default>false</default>
+                    <label>- Expired</label>
+                </value>
+                <value>
+                    <fullName>- Cancelled</fullName>
+                    <default>false</default>
+                    <label>- Cancelled</label>
+                </value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Target_Audience__c</fullName>
+        <label>Target Audience</label>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value>
+                    <fullName>- All</fullName>
+                    <default>false</default>
+                    <label>- All</label>
+                </value>
+                <value>
+                    <fullName>- Students</fullName>
+                    <default>false</default>
+                    <label>- Students</label>
+                </value>
+                <value>
+                    <fullName>- Faculty</fullName>
+                    <default>false</default>
+                    <label>- Faculty</label>
+                </value>
+                <value>
+                    <fullName>- Department</fullName>
+                    <default>false</default>
+                    <label>- Department</label>
+                </value>
+                <value>
+                    <fullName>- Specific Course</fullName>
+                    <default>false</default>
+                    <label>- Specific Course</label>
+                </value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>User__c</fullName>
+        <deleteConstraint>SetNull</deleteConstraint>
+        <label>User</label>
+        <referenceTo>User</referenceTo>
+        <relationshipName>Campus_Announcements</relationshipName>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Lookup</type>
+    </fields>
+    <label>Campus Announcement</label>
+    <listViews>
+        <fullName>All</fullName>
+        <filterScope>Everything</filterScope>
+        <label>All</label>
+    </listViews>
+    <nameField>
+        <label>Campus Announcement Name</label>
+        <type>Text</type>
+    </nameField>
+    <pluralLabel>Campus Announcements</pluralLabel>
+    <searchLayouts/>
+    <sharingModel>ReadWrite</sharingModel>
+    <validationRules>
+        <fullName>Announcement_Description_Required</fullName>
+        <active>true</active>
+        <errorConditionFormula>ISBLANK(Description__c)</errorConditionFormula>
+        <errorDisplayField>Description__c</errorDisplayField>
+        <errorMessage>Announcement description is required.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Announcement_Priority_Required</fullName>
+        <active>true</active>
+        <errorConditionFormula>ISBLANK(TEXT(Priority__c))</errorConditionFormula>
+        <errorDisplayField>Priority__c</errorDisplayField>
+        <errorMessage>Please select an announcement priority.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Announcement_Status_Required</fullName>
+        <active>true</active>
+        <errorConditionFormula>ISBLANK(TEXT(Status__c))</errorConditionFormula>
+        <errorDisplayField>Status__c</errorDisplayField>
+        <errorMessage>Please select an announcement status.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Announcement_Type_Required</fullName>
+        <active>true</active>
+        <errorConditionFormula>ISBLANK(TEXT(Announcement_Type__c))</errorConditionFormula>
+        <errorDisplayField>Announcement_Type__c</errorDisplayField>
+        <errorMessage>Please select an announcement type.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Course_Audience_Required</fullName>
+        <active>true</active>
+        <errorConditionFormula>AND(
+    ISPICKVAL(Target_Audience__c, &quot;Specific Course&quot;),
+    ISBLANK(Course__c)
+)</errorConditionFormula>
+        <errorDisplayField>Course__c</errorDisplayField>
+        <errorMessage>Please select a course for course-specific announcements.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Department_Audience_Required</fullName>
+        <active>true</active>
+        <errorConditionFormula>AND(
+    ISPICKVAL(Target_Audience__c, &quot;Department&quot;),
+    ISBLANK(Department__c)
+)</errorConditionFormula>
+        <errorDisplayField>Department__c</errorDisplayField>
+        <errorMessage>Please select a department for department-specific announcements.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Expired_Announcement_Status_Validation</fullName>
+        <active>true</active>
+        <errorConditionFormula>AND(
+    ISPICKVAL(Status__c, &quot;Published&quot;),
+    NOT(ISBLANK(Expiry_Date__c)),
+    Expiry_Date__c &lt; TODAY()
+)</errorConditionFormula>
+        <errorDisplayField>Status__c</errorDisplayField>
+        <errorMessage>An expired announcement cannot remain Published.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Expiry_Date_After_Publish_Date</fullName>
+        <active>true</active>
+        <errorConditionFormula>AND(
+    NOT(ISBLANK(Publish_Date__c)),
+    NOT(ISBLANK(Expiry_Date__c)),
+    Expiry_Date__c &lt;= Publish_Date__c
+)</errorConditionFormula>
+        <errorDisplayField>Expiry_Date__c</errorDisplayField>
+        <errorMessage>Expiry date must be later than publish date.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Expiry_Date_Required</fullName>
+        <active>true</active>
+        <errorConditionFormula>ISBLANK(Expiry_Date__c)</errorConditionFormula>
+        <errorDisplayField>Expiry_Date__c</errorDisplayField>
+        <errorMessage>Expiry date is required.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Featured_Announcement_Priority_Validatio</fullName>
+        <active>true</active>
+        <errorConditionFormula>AND(
+    Featured_Announcement__c,
+    NOT(
+        OR(
+            ISPICKVAL(Priority__c, &quot;High&quot;),
+            ISPICKVAL(Priority__c, &quot;Urgent&quot;)
+        )
+    )
+)</errorConditionFormula>
+        <errorDisplayField>Priority__c</errorDisplayField>
+        <errorMessage>Featured announcements must have High or Urgent priority.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Publish_Date_Required</fullName>
+        <active>true</active>
+        <errorConditionFormula>ISBLANK(Publish_Date__c)</errorConditionFormula>
+        <errorDisplayField>Publish_Date__c</errorDisplayField>
+        <errorMessage>Publish date is required.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Published_Announcement_Date_Required</fullName>
+        <active>true</active>
+        <errorConditionFormula>AND(
+    ISPICKVAL(Status__c, &quot;Published&quot;),
+    ISBLANK(Publish_Date__c)
+)</errorConditionFormula>
+        <errorDisplayField>Publish_Date__c</errorDisplayField>
+        <errorMessage>Publish date is required before publishing an announcement.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Published_Announcement_Description_Requi</fullName>
+        <active>true</active>
+        <errorConditionFormula>AND(
+    ISPICKVAL(Status__c, &quot;Published&quot;),
+    ISBLANK(Description__c)
+)</errorConditionFormula>
+        <errorDisplayField>Description__c</errorDisplayField>
+        <errorMessage>Description is required before publishing an announcement.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Published_Announcement_Future_Date_Valid</fullName>
+        <active>true</active>
+        <errorConditionFormula>AND(
+    ISPICKVAL(Status__c, &quot;Published&quot;),
+    Publish_Date__c &gt; TODAY()
+)</errorConditionFormula>
+        <errorDisplayField>Publish_Date__c</errorDisplayField>
+        <errorMessage>A published announcement cannot have a future publish date.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Target_Audience_Required</fullName>
+        <active>true</active>
+        <errorConditionFormula>ISBLANK(TEXT(Target_Audience__c))</errorConditionFormula>
+        <errorDisplayField>Target_Audience__c</errorDisplayField>
+        <errorMessage>Please select a target audience.</errorMessage>
+    </validationRules>
+    <visibility>Public</visibility>
+</CustomObject>

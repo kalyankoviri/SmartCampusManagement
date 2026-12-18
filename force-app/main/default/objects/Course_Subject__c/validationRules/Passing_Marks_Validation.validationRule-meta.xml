@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Passing_Marks_Validation</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    Maximum_Marks__c &gt; 0,
+    Passing_Marks__c &gt; Maximum_Marks__c
+)</errorConditionFormula>
+    <errorDisplayField>Passing_Marks__c</errorDisplayField>
+    <errorMessage>Passing marks cannot exceed maximum marks.</errorMessage>
+</ValidationRule>

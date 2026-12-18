@@ -1,0 +1,19 @@
+Dear Candidate,
+
+Your placement interview has been scheduled. Please review the details below:
+
+Interview Details:
+- Interview Number: {!Interview__c.Interview_Number__c}
+- Job Application: {!Interview__c.Job_Application__c}
+- Round: {!Interview__c.Interview_Round__c}
+- Date: {!Interview__c.Interview_Date__c}
+- Time: {!Interview__c.Start_Time__c} - {!Interview__c.End_Time__c}
+- Mode: {!Interview__c.Interview_Mode__c}
+- Location / Link: {!Interview__c.Interview_Location__c}
+- Interviewer: {!Interview__c.Interviewer_Name__c}
+- Status: {!Interview__c.Interview_Status__c}
+
+Please be available 10 minutes prior to the scheduled start time.
+
+Best Regards,
+Smart Campus Placement Cell

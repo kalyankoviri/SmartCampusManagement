@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Notification_Title_Length_Validation</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    NOT(ISBLANK(Notification_Title__c)),
+    LEN(TRIM(Notification_Title__c)) &lt; 5
+)</errorConditionFormula>
+    <errorDisplayField>Notification_Title__c</errorDisplayField>
+    <errorMessage>Notification title must contain at least 5 characters.</errorMessage>
+</ValidationRule>

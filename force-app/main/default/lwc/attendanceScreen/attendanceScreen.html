@@ -1,0 +1,114 @@
+<template>
+    <div class="slds-p-around_medium">
+        <lightning-card title="Bulk Attendance Marking" icon-name="standard:task">
+            <div slot="actions">
+                <lightning-button
+                    label="Mark All Present"
+                    variant="neutral"
+                    onclick={handleMarkAllPresent}
+                    class="slds-m-right_x-small">
+                </lightning-button>
+                <lightning-button
+                    label="Submit Attendance"
+                    variant="brand"
+                    icon-name="utility:save"
+                    disabled={isSaving}
+                    onclick={handleSubmit}>
+                </lightning-button>
+            </div>
+
+            <div class="slds-p-around_medium">
+                <!-- Controls -->
+                <div class="slds-grid slds-wrap slds-gutters slds-m-bottom_medium">
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_5-of-12">
+                        <lightning-combobox
+                            name="schedule"
+                            label="Class Schedule"
+                            value={selectedScheduleId}
+                            placeholder="Select a class schedule..."
+                            options={scheduleOptions}
+                            required
+                            onchange={handleScheduleChange}>
+                        </lightning-combobox>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12">
+                        <lightning-input
+                            type="date"
+                            label="Attendance Date"
+                            value={attendanceDate}
+                            required
+                            onchange={handleDateChange}>
+                        </lightning-input>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_3-of-12">
+                        <lightning-combobox
+                            name="method"
+                            label="Capture Method"
+                            value={attendanceMethod}
+                            options={methodOptions}
+                            onchange={handleMethodChange}>
+                        </lightning-combobox>
+                    </div>
+                </div>
+
+                <template if:true={isLoading}>
+                    <div class="slds-is-relative slds-p-around_large">
+                        <lightning-spinner alternative-text="Loading Students" size="medium"></lightning-spinner>
+                    </div>
+                </template>
+
+                <template if:false={isLoading}>
+                    <template if:true={hasStudents}>
+                        <div class="table-scroll">
+                            <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+                                <thead>
+                                    <tr class="slds-line-height_reset">
+                                        <th scope="col"><div class="slds-truncate">Student ID</div></th>
+                                        <th scope="col"><div class="slds-truncate">Student Name</div></th>
+                                        <th scope="col"><div class="slds-truncate">Department</div></th>
+                                        <th scope="col"><div class="slds-truncate">Status</div></th>
+                                        <th scope="col"><div class="slds-truncate">Remarks</div></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <template for:each={studentRows} for:item="row">
+                                        <tr key={row.studentId}>
+                                            <td>{row.studentCode}</td>
+                                            <td class="slds-text-title_bold">{row.studentName}</td>
+                                            <td>{row.departmentName}</td>
+                                            <td>
+                                                <lightning-combobox
+                                                    variant="label-hidden"
+                                                    label="Status"
+                                                    value={row.status}
+                                                    options={statusOptions}
+                                                    data-id={row.studentId}
+                                                    onchange={handleRowStatusChange}>
+                                                </lightning-combobox>
+                                            </td>
+                                            <td>
+                                                <lightning-input
+                                                    variant="label-hidden"
+                                                    label="Remarks"
+                                                    placeholder="Optional note"
+                                                    value={row.remarks}
+                                                    data-id={row.studentId}
+                                                    onchange={handleRowRemarksChange}>
+                                                </lightning-input>
+                                            </td>
+                                        </tr>
+                                    </template>
+                                </tbody>
+                            </table>
+                        </div>
+                    </template>
+                    <template if:false={hasStudents}>
+                        <div class="slds-p-around_large slds-text-align_center slds-text-color_weak">
+                            Select a Class Schedule to load enrolled students.
+                        </div>
+                    </template>
+                </template>
+            </div>
+        </lightning-card>
+    </div>
+</template>

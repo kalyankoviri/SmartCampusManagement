@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Application_Status_Date_Required</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    NOT(ISPICKVAL(Application_Status__c, &quot;Applied&quot;)),
+    ISBLANK(Status_Date__c)
+)</errorConditionFormula>
+    <errorDisplayField>Status_Date__c</errorDisplayField>
+    <errorMessage>Status date is required when the application status changes from Applied.</errorMessage>
+</ValidationRule>

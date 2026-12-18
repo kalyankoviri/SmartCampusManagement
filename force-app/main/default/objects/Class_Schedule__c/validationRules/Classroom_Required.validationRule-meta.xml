@@ -4,7 +4,7 @@
     <active>true</active>
     <errorConditionFormula>AND(
     ISBLANK(Classroom__c),
-    NOT(ISPICKVAL(Schedule_Status__c, &quot;- Cancelled&quot;))
+    NOT(ISPICKVAL(Schedule_Status__c, &quot;Cancelled&quot;))
 )</errorConditionFormula>
     <errorDisplayField>Classroom__c</errorDisplayField>
     <errorMessage>Classroom is required.</errorMessage>

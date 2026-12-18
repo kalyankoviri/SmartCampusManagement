@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Course_Duration_Range_Validation</fullName>
+    <active>true</active>
+    <errorConditionFormula>OR(
+    Course_Duration__c &lt; 1,
+    Course_Duration__c &gt; 10
+)</errorConditionFormula>
+    <errorDisplayField>Course_Duration__c</errorDisplayField>
+    <errorMessage>Course duration must be between 1 and 10 years.</errorMessage>
+</ValidationRule>

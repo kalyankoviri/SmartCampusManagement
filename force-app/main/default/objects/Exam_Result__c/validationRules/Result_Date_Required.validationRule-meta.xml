@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Result_Date_Required</fullName>
+    <active>true</active>
+    <errorConditionFormula>ISBLANK(Result_Date__c)</errorConditionFormula>
+    <errorDisplayField>Result_Date__c</errorDisplayField>
+    <errorMessage>Result date is required.</errorMessage>
+</ValidationRule>

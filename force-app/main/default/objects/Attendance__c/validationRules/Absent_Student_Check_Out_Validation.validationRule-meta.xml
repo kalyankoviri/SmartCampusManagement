@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Absent_Student_Check_Out_Validation</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISPICKVAL(Attendance_Status__c, &quot;Absent&quot;),
+    NOT(ISBLANK(Check_Out_Time__c))
+)</errorConditionFormula>
+    <errorDisplayField>Check_Out_Time__c</errorDisplayField>
+    <errorMessage>Absent students cannot have a check-out time.</errorMessage>
+</ValidationRule>

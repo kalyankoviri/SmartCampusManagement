@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Student_Fee_Payment_Limit</fullName>
+    <active>true</active>
+    <errorConditionFormula>Amount_Paid__c &gt; Total_Fee__c + Late_Fee__c - Discount__c</errorConditionFormula>
+    <errorDisplayField>Amount_Paid__c</errorDisplayField>
+    <errorMessage>Amount paid cannot exceed the total payable fee.</errorMessage>
+</ValidationRule>

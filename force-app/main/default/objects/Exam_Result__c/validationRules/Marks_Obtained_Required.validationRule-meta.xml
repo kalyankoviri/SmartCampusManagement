@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Marks_Obtained_Required</fullName>
+    <active>true</active>
+    <errorConditionFormula>ISBLANK(Marks_Obtained__c)</errorConditionFormula>
+    <errorDisplayField>Marks_Obtained__c</errorDisplayField>
+    <errorMessage>Marks obtained is required.</errorMessage>
+</ValidationRule>

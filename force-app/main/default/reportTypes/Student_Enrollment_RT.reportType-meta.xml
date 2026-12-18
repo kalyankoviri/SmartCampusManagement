@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ReportType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <baseObject>Student_Enrollment__c</baseObject>
+    <category>other</category>
+    <deployed>true</deployed>
+    <description>Custom Report Type for Student Enrollment records</description>
+    <label>Student Enrollments</label>
+    <sections>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Id</field>
+            <table>Student_Enrollment__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Name</field>
+            <table>Student_Enrollment__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Student__c</field>
+            <table>Student_Enrollment__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Course__c</field>
+            <table>Student_Enrollment__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Academic_Term__c</field>
+            <table>Student_Enrollment__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Enrollment_Status__c</field>
+            <table>Student_Enrollment__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Enrollment_Type__c</field>
+            <table>Student_Enrollment__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Enrollment_Date__c</field>
+            <table>Student_Enrollment__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Total_Fee__c</field>
+            <table>Student_Enrollment__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>CreatedDate</field>
+            <table>Student_Enrollment__c</table>
+        </columns>
+        <masterLabel>Student Enrollment</masterLabel>
+    </sections>
+</ReportType>

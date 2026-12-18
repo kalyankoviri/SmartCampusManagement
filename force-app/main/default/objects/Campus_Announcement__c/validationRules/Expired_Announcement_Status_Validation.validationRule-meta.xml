@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Expired_Announcement_Status_Validation</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISPICKVAL(Status__c, &quot;Published&quot;),
+    NOT(ISBLANK(Expiry_Date__c)),
+    Expiry_Date__c &lt; TODAY()
+)</errorConditionFormula>
+    <errorDisplayField>Status__c</errorDisplayField>
+    <errorMessage>An expired announcement cannot remain Published.</errorMessage>
+</ValidationRule>

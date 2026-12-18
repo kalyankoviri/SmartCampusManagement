@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Attendance_Completed_Class_Validation</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    NOT(ISBLANK(Class_Schedule__c)),
+    ISPICKVAL(
+        Class_Schedule__r.Schedule_Status__c,
+        &quot;Cancelled&quot;
+    )
+)</errorConditionFormula>
+    <errorDisplayField>Class_Schedule__c</errorDisplayField>
+    <errorMessage>Attendance cannot be recorded for a cancelled class.</errorMessage>
+</ValidationRule>

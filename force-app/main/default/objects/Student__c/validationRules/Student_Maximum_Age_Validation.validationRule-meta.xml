@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Student_Maximum_Age_Validation</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    NOT(ISBLANK(DOB__c)),
+    DOB__c &lt; ADDMONTHS(TODAY(), -1200)
+)</errorConditionFormula>
+    <errorDisplayField>DOB__c</errorDisplayField>
+    <errorMessage>Student age cannot exceed 100 years.</errorMessage>
+</ValidationRule>

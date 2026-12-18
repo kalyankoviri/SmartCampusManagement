@@ -1,0 +1,121 @@
+<template>
+    <div class="slds-p-around_medium">
+        <lightning-card title="Finance &amp; Fee Portal" icon-name="standard:currency">
+            <div slot="actions" class="slds-grid slds-grid_vertical-align-center">
+                <lightning-combobox
+                    name="statusFilter"
+                    label="Filter Status"
+                    variant="label-hidden"
+                    value={statusFilter}
+                    options={statusOptions}
+                    onchange={handleFilterChange}
+                    class="slds-m-right_x-small">
+                </lightning-combobox>
+                <lightning-button
+                    label="Overdue Only"
+                    variant={overdueButtonVariant}
+                    onclick={handleOverdueToggle}>
+                </lightning-button>
+            </div>
+
+            <div class="slds-p-around_medium">
+                <!-- Summary Strip -->
+                <div class="slds-grid slds-wrap slds-gutters slds-m-bottom_medium">
+                    <div class="slds-col slds-size_1-of-1 slds-small-size_4-of-12">
+                        <div class="summary-box slds-box">
+                            <div class="summary-label">Total Billed</div>
+                            <div class="summary-val">
+                                <lightning-formatted-number value={totalBilled} format-style="currency" currency-code="USD"></lightning-formatted-number>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1 slds-small-size_4-of-12">
+                        <div class="summary-box slds-box">
+                            <div class="summary-label">Collected</div>
+                            <div class="summary-val text-green">
+                                <lightning-formatted-number value={totalPaid} format-style="currency" currency-code="USD"></lightning-formatted-number>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1 slds-small-size_4-of-12">
+                        <div class="summary-box slds-box">
+                            <div class="summary-label">Outstanding Balance</div>
+                            <div class="summary-val text-red">
+                                <lightning-formatted-number value={totalBalance} format-style="currency" currency-code="USD"></lightning-formatted-number>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <template if:true={isLoading}>
+                    <div class="slds-is-relative slds-p-around_large">
+                        <lightning-spinner alternative-text="Loading Fees" size="medium"></lightning-spinner>
+                    </div>
+                </template>
+
+                <template if:false={isLoading}>
+                    <template if:true={hasFees}>
+                        <lightning-datatable
+                            key-field="id"
+                            data={fees}
+                            columns={columns}
+                            hide-checkbox-column
+                            onrowaction={handleRowAction}>
+                        </lightning-datatable>
+                    </template>
+                    <template if:false={hasFees}>
+                        <div class="slds-p-around_large slds-text-align_center slds-text-color_weak">
+                            No fee records match the selected filter.
+                        </div>
+                    </template>
+                </template>
+            </div>
+        </lightning-card>
+
+        <!-- Payment Modal -->
+        <template if:true={showPaymentModal}>
+            <section role="dialog" tabindex="-1" aria-modal="true" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                    <header class="slds-modal__header">
+                        <h2 class="slds-modal__title slds-hyphenate">Record Fee Payment</h2>
+                    </header>
+                    <div class="slds-modal__content slds-p-around_medium">
+                        <p class="slds-m-bottom_small">
+                            Student: <strong>{selectedFee.studentName}</strong> • Fee: <strong>{selectedFee.studentFeeNumber}</strong>
+                        </p>
+                        <lightning-input
+                            type="number"
+                            label="Payment Amount"
+                            value={paymentAmount}
+                            step="0.01"
+                            min="1"
+                            required
+                            onchange={handleAmountChange}
+                            class="slds-m-bottom_small">
+                        </lightning-input>
+                        <lightning-combobox
+                            label="Payment Method"
+                            value={paymentMethod}
+                            options={paymentMethodOptions}
+                            required
+                            onchange={handleMethodChange}
+                            class="slds-m-bottom_small">
+                        </lightning-combobox>
+                        <lightning-input
+                            type="text"
+                            label="Reference Number"
+                            value={referenceNumber}
+                            placeholder="Optional transaction or cheque ref"
+                            onchange={handleReferenceChange}>
+                        </lightning-input>
+                    </div>
+                    <footer class="slds-modal__footer">
+                        <lightning-button label="Cancel" onclick={handleCloseModal} class="slds-m-right_x-small"></lightning-button>
+                        <lightning-button label="Record Payment" variant="brand" disabled={isSaving} onclick={handleConfirmPayment}></lightning-button>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+    </div>
+</template>

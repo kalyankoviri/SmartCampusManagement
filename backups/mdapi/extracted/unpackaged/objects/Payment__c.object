@@ -1,0 +1,465 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionOverrides>
+        <actionName>Accept</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Accept</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Accept</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>CancelEdit</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>CancelEdit</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>CancelEdit</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Clone</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Clone</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Clone</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Delete</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Delete</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Delete</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Edit</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Edit</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Edit</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>List</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>List</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>List</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>New</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>New</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>New</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>SaveEdit</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>SaveEdit</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>SaveEdit</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Tab</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Tab</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Tab</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <allowInChatterGroups>false</allowInChatterGroups>
+    <compactLayoutAssignment>SYSTEM</compactLayoutAssignment>
+    <deploymentStatus>Deployed</deploymentStatus>
+    <enableActivities>false</enableActivities>
+    <enableBulkApi>true</enableBulkApi>
+    <enableFeeds>false</enableFeeds>
+    <enableHistory>false</enableHistory>
+    <enableLicensing>false</enableLicensing>
+    <enableReports>false</enableReports>
+    <enableSearch>true</enableSearch>
+    <enableSharing>true</enableSharing>
+    <enableStreamingApi>true</enableStreamingApi>
+    <externalSharingModel>ControlledByParent</externalSharingModel>
+    <fields>
+        <fullName>Payment_Amount__c</fullName>
+        <label>Payment Amount</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackTrending>false</trackTrending>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Payment_Date__c</fullName>
+        <label>Payment Date</label>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>Payment_Method__c</fullName>
+        <label>Payment Method</label>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value>
+                    <fullName>- Cash</fullName>
+                    <default>false</default>
+                    <label>- Cash</label>
+                </value>
+                <value>
+                    <fullName>- Credit Card</fullName>
+                    <default>false</default>
+                    <label>- Credit Card</label>
+                </value>
+                <value>
+                    <fullName>- Debit Card</fullName>
+                    <default>false</default>
+                    <label>- Debit Card</label>
+                </value>
+                <value>
+                    <fullName>- UPI</fullName>
+                    <default>false</default>
+                    <label>- UPI</label>
+                </value>
+                <value>
+                    <fullName>- Net Banking</fullName>
+                    <default>false</default>
+                    <label>- Net Banking</label>
+                </value>
+                <value>
+                    <fullName>- Bank Transfer</fullName>
+                    <default>false</default>
+                    <label>- Bank Transfer</label>
+                </value>
+                <value>
+                    <fullName>- Cheque</fullName>
+                    <default>false</default>
+                    <label>- Cheque</label>
+                </value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Payment_Number__c</fullName>
+        <displayFormat>PAY-{0000}</displayFormat>
+        <externalId>false</externalId>
+        <label>Payment Number</label>
+        <trackTrending>false</trackTrending>
+        <type>AutoNumber</type>
+    </fields>
+    <fields>
+        <fullName>Payment_Reference__c</fullName>
+        <externalId>false</externalId>
+        <label>Payment Reference</label>
+        <length>100</length>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Payment_Status__c</fullName>
+        <label>Payment Status</label>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value>
+                    <fullName>- Initiated</fullName>
+                    <default>false</default>
+                    <label>- Initiated</label>
+                </value>
+                <value>
+                    <fullName>- Pending</fullName>
+                    <default>false</default>
+                    <label>- Pending</label>
+                </value>
+                <value>
+                    <fullName>- Successful</fullName>
+                    <default>false</default>
+                    <label>- Successful</label>
+                </value>
+                <value>
+                    <fullName>- Failed</fullName>
+                    <default>false</default>
+                    <label>- Failed</label>
+                </value>
+                <value>
+                    <fullName>- Refunded</fullName>
+                    <default>false</default>
+                    <label>- Refunded</label>
+                </value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Receipt_Generated__c</fullName>
+        <defaultValue>false</defaultValue>
+        <label>Receipt Generated</label>
+        <trackTrending>false</trackTrending>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Remarks__c</fullName>
+        <label>Remarks</label>
+        <length>1000</length>
+        <trackTrending>false</trackTrending>
+        <type>LongTextArea</type>
+        <visibleLines>3</visibleLines>
+    </fields>
+    <fields>
+        <fullName>Student_Fee__c</fullName>
+        <label>Student Fee</label>
+        <referenceTo>Student_Fee__c</referenceTo>
+        <relationshipLabel>Payments</relationshipLabel>
+        <relationshipName>Payments</relationshipName>
+        <relationshipOrder>0</relationshipOrder>
+        <reparentableMasterDetail>false</reparentableMasterDetail>
+        <trackTrending>false</trackTrending>
+        <type>MasterDetail</type>
+        <writeRequiresMasterRead>false</writeRequiresMasterRead>
+    </fields>
+    <fields>
+        <fullName>Student__c</fullName>
+        <deleteConstraint>SetNull</deleteConstraint>
+        <label>Student</label>
+        <referenceTo>Student__c</referenceTo>
+        <relationshipLabel>Payments</relationshipLabel>
+        <relationshipName>Payments</relationshipName>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Transaction_ID__c</fullName>
+        <caseSensitive>false</caseSensitive>
+        <externalId>false</externalId>
+        <label>Transaction ID</label>
+        <length>100</length>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>true</unique>
+    </fields>
+    <label>Payment</label>
+    <listViews>
+        <fullName>All</fullName>
+        <filterScope>Everything</filterScope>
+        <label>All</label>
+    </listViews>
+    <nameField>
+        <label>Payment Name</label>
+        <type>Text</type>
+    </nameField>
+    <pluralLabel>Payments</pluralLabel>
+    <searchLayouts/>
+    <sharingModel>ControlledByParent</sharingModel>
+    <validationRules>
+        <fullName>Failed_Payment_Receipt_Validation</fullName>
+        <active>true</active>
+        <errorConditionFormula>AND(
+    ISPICKVAL(Payment_Status__c, &quot;Failed&quot;),
+    Receipt_Generated__c
+)</errorConditionFormula>
+        <errorDisplayField>Receipt_Generated__c</errorDisplayField>
+        <errorMessage>A receipt cannot be generated for a failed payment.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Payment_Amount_Positive</fullName>
+        <active>true</active>
+        <errorConditionFormula>Payment_Amount__c &lt;= 0</errorConditionFormula>
+        <errorDisplayField>Payment_Amount__c</errorDisplayField>
+        <errorMessage>Payment_Amount__c &lt;= 0</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Payment_Amount_Required</fullName>
+        <active>true</active>
+        <errorConditionFormula>ISBLANK(Payment_Amount__c)</errorConditionFormula>
+        <errorDisplayField>Payment_Amount__c</errorDisplayField>
+        <errorMessage>Payment amount is required.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Payment_Date_Cannot_Be_Future</fullName>
+        <active>true</active>
+        <errorConditionFormula>Payment_Date__c &gt; TODAY()</errorConditionFormula>
+        <errorDisplayField>Payment_Date__c</errorDisplayField>
+        <errorMessage>Payment date cannot be in the future.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Payment_Date_Required</fullName>
+        <active>true</active>
+        <errorConditionFormula>ISBLANK(Payment_Date__c)</errorConditionFormula>
+        <errorDisplayField>Payment_Date__c</errorDisplayField>
+        <errorMessage>Payment date is required.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Payment_Method_Required</fullName>
+        <active>true</active>
+        <errorConditionFormula>ISBLANK(TEXT(Payment_Method__c))</errorConditionFormula>
+        <errorDisplayField>Payment_Method__c</errorDisplayField>
+        <errorMessage>Payment method is required.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Payment_Reference_Length_Validation</fullName>
+        <active>true</active>
+        <errorConditionFormula>AND(
+    NOT(ISBLANK(Payment_Reference__c)),
+    LEN(TRIM(Payment_Reference__c)) &lt; 3
+)</errorConditionFormula>
+        <errorDisplayField>Payment_Reference__c</errorDisplayField>
+        <errorMessage>Payment reference must contain at least 3 characters.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Payment_Status_Required</fullName>
+        <active>true</active>
+        <errorConditionFormula>ISBLANK(TEXT(Payment_Status__c))</errorConditionFormula>
+        <errorDisplayField>Payment_Status__c</errorDisplayField>
+        <errorMessage>Payment status is required.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Payment_Student_Fee_Required</fullName>
+        <active>true</active>
+        <errorConditionFormula>ISBLANK(Student_Fee__c)</errorConditionFormula>
+        <errorDisplayField>Student_Fee__c</errorDisplayField>
+        <errorMessage>Student Fee record is required for every payment.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Payment_Student_Required</fullName>
+        <active>true</active>
+        <errorConditionFormula>ISBLANK(Student__c)</errorConditionFormula>
+        <errorDisplayField>Student__c</errorDisplayField>
+        <errorMessage>Student is required for every payment</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Refunded_Payment_Transaction_Required</fullName>
+        <active>true</active>
+        <errorConditionFormula>AND(
+    ISPICKVAL(Payment_Status__c, &quot;Refunded&quot;),
+    ISBLANK(Transaction_ID__c)
+)</errorConditionFormula>
+        <errorDisplayField>Transaction_ID__c</errorDisplayField>
+        <errorMessage>Transaction ID is required for refunded payments.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Successful_Payment_Date_Required</fullName>
+        <active>true</active>
+        <errorConditionFormula>AND(
+    ISPICKVAL(Payment_Status__c, &quot;Successful&quot;),
+    ISBLANK(Payment_Date__c)
+)</errorConditionFormula>
+        <errorDisplayField>Payment_Date__c</errorDisplayField>
+        <errorMessage>Payment date is required for successful payments.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Successful_Payment_Receipt_Required</fullName>
+        <active>true</active>
+        <errorConditionFormula>AND(
+    ISPICKVAL(Payment_Status__c, &quot;Successful&quot;),
+    NOT(Receipt_Generated__c)
+)</errorConditionFormula>
+        <errorDisplayField>Receipt_Generated__c</errorDisplayField>
+        <errorMessage>Receipt must be generated for successful payments.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Successful_Payment_Transaction_Required</fullName>
+        <active>true</active>
+        <errorConditionFormula>AND(
+    ISPICKVAL(Payment_Status__c, &quot;Successful&quot;),
+    ISBLANK(Transaction_ID__c)
+)</errorConditionFormula>
+        <errorDisplayField>Transaction_ID__c</errorDisplayField>
+        <errorMessage>Transaction ID is required for successful payments.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Transaction_ID_Length_Validation</fullName>
+        <active>true</active>
+        <errorConditionFormula>AND(
+    NOT(ISBLANK(Transaction_ID__c)),
+    LEN(TRIM(Transaction_ID__c)) &lt; 5
+)</errorConditionFormula>
+        <errorDisplayField>Transaction_ID__c</errorDisplayField>
+        <errorMessage>Transaction ID must contain at least 5 characters.</errorMessage>
+    </validationRules>
+    <visibility>Public</visibility>
+</CustomObject>

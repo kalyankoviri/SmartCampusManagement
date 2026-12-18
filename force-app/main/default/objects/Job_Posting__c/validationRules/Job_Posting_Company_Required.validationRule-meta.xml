@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Job_Posting_Company_Required</fullName>
+    <active>true</active>
+    <errorConditionFormula>ISBLANK(Company__c)</errorConditionFormula>
+    <errorDisplayField>Company__c</errorDisplayField>
+    <errorMessage>Company is required for every job posting.</errorMessage>
+</ValidationRule>

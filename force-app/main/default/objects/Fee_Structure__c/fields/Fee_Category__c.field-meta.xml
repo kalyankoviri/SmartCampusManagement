@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Fee_Category__c</fullName>
+    <label>Fee Category</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Tuition Fee</fullName>
+                <default>false</default>
+                <label>Tuition Fee</label>
+            </value>
+            <value>
+                <fullName>Laboratory Fee</fullName>
+                <default>false</default>
+                <label>Laboratory Fee</label>
+            </value>
+            <value>
+                <fullName>Library Fee</fullName>
+                <default>false</default>
+                <label>Library Fee</label>
+            </value>
+            <value>
+                <fullName>Examination Fee</fullName>
+                <default>false</default>
+                <label>Examination Fee</label>
+            </value>
+            <value>
+                <fullName>Hostel Fee</fullName>
+                <default>false</default>
+                <label>Hostel Fee</label>
+            </value>
+            <value>
+                <fullName>Transport Fee</fullName>
+                <default>false</default>
+                <label>Transport Fee</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

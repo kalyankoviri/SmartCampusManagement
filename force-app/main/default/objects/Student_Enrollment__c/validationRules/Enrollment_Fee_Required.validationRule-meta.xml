@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Enrollment_Fee_Required</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    OR(
+        ISPICKVAL(Enrollment_Status__c, &quot;Confirmed&quot;),
+        ISPICKVAL(Enrollment_Status__c, &quot;In Progress&quot;)
+    ),
+    Total_Fee__c &lt;= 0
+)</errorConditionFormula>
+    <errorDisplayField>Total_Fee__c</errorDisplayField>
+    <errorMessage>A valid enrollment fee greater than zero is required for confirmed or in-progress enrollments.</errorMessage>
+</ValidationRule>

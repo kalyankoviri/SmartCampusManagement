@@ -1,0 +1,10 @@
+.faculty-banner {
+    background: linear-gradient(90deg, #f5f3ff 0%, #ffffff 100%);
+    border-left: 4px solid #5a67d8;
+}
+
+.quick-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}

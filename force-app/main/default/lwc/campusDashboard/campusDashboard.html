@@ -1,0 +1,178 @@
+<template>
+    <div class="dashboard-wrapper slds-p-around_medium">
+        <!-- Header & Global SOSL Search -->
+        <div class="slds-grid slds-wrap slds-gutters slds-m-bottom_medium slds-grid_vertical-align-center">
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12">
+                <h1 class="slds-text-heading_medium slds-text-color_default">
+                    <lightning-icon icon-name="standard:home" size="small" class="slds-m-right_x-small"></lightning-icon>
+                    Campus Executive Dashboard
+                </h1>
+                <p class="slds-text-body_small slds-text-color_weak">
+                    Real-time academic, attendance, finance, and placement overview
+                </p>
+            </div>
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 search-container">
+                <lightning-input
+                    type="search"
+                    label="Global Campus Search"
+                    variant="label-hidden"
+                    placeholder="Search students, faculty, courses, companies, jobs..."
+                    value={searchTerm}
+                    onchange={handleSearchChange}>
+                </lightning-input>
+                <template if:true={showSearchResults}>
+                    <div class="search-dropdown slds-box slds-box_x-small slds-theme_default">
+                        <template if:true={isSearching}>
+                            <div class="slds-p-around_small slds-text-align_center">
+                                <lightning-spinner alternative-text="Searching" size="small"></lightning-spinner>
+                            </div>
+                        </template>
+                        <template if:false={isSearching}>
+                            <template if:true={hasSearchResults}>
+                                <ul class="slds-has-dividers_bottom-space">
+                                    <template for:each={searchResults} for:item="item">
+                                        <li key={item.id} class="slds-item search-result-item" data-id={item.id} data-object={item.objectApiName} onclick={handleResultClick}>
+                                            <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center">
+                                                <div>
+                                                    <div class="slds-text-title_bold">{item.title}</div>
+                                                    <div class="slds-text-body_small slds-text-color_weak">{item.subtitle}</div>
+                                                </div>
+                                                <lightning-badge label={item.objectLabel}></lightning-badge>
+                                            </div>
+                                        </li>
+                                    </template>
+                                </ul>
+                            </template>
+                            <template if:false={hasSearchResults}>
+                                <div class="slds-p-around_small slds-text-color_weak slds-text-align_center">
+                                    No matching records found for "{searchTerm}".
+                                </div>
+                            </template>
+                        </template>
+                    </div>
+                </template>
+            </div>
+        </div>
+
+        <template if:true={isLoading}>
+            <div class="slds-is-relative slds-p-around_large">
+                <lightning-spinner alternative-text="Loading Dashboard" size="medium"></lightning-spinner>
+            </div>
+        </template>
+
+        <template if:false={isLoading}>
+            <!-- KPI Cards Grid -->
+            <div class="slds-grid slds-wrap slds-gutters slds-m-bottom_medium">
+                <div class="slds-col slds-size_1-of-1 slds-small-size_6-of-12 slds-large-size_2-of-12 slds-m-bottom_small">
+                    <div class="kpi-card kpi-blue slds-box slds-theme_default">
+                        <div class="kpi-label">Active Students</div>
+                        <div class="kpi-value">{kpis.activeStudents}</div>
+                        <div class="kpi-sub">Total: {kpis.totalStudents}</div>
+                    </div>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-small-size_6-of-12 slds-large-size_2-of-12 slds-m-bottom_small">
+                    <div class="kpi-card kpi-indigo slds-box slds-theme_default">
+                        <div class="kpi-label">Faculty &amp; Courses</div>
+                        <div class="kpi-value">{kpis.totalFaculty}</div>
+                        <div class="kpi-sub">{kpis.activeCourses} Active Courses</div>
+                    </div>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-small-size_6-of-12 slds-large-size_2-of-12 slds-m-bottom_small">
+                    <div class="kpi-card kpi-green slds-box slds-theme_default">
+                        <div class="kpi-label">Attendance Rate</div>
+                        <div class="kpi-value">{kpis.averageAttendanceRate}%</div>
+                        <div class="kpi-sub">Campus Average</div>
+                    </div>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-small-size_6-of-12 slds-large-size_2-of-12 slds-m-bottom_small">
+                    <div class="kpi-card kpi-teal slds-box slds-theme_default">
+                        <div class="kpi-label">Fee Collection</div>
+                        <div class="kpi-value">{feeCollectionRate}%</div>
+                        <div class="kpi-sub">{kpis.overdueFeeCount} Overdue</div>
+                    </div>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-small-size_6-of-12 slds-large-size_2-of-12 slds-m-bottom_small">
+                    <div class="kpi-card kpi-purple slds-box slds-theme_default">
+                        <div class="kpi-label">Open Placements</div>
+                        <div class="kpi-value">{kpis.openJobPostings}</div>
+                        <div class="kpi-sub">{kpis.totalApplications} Applications</div>
+                    </div>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-small-size_6-of-12 slds-large-size_2-of-12 slds-m-bottom_small">
+                    <div class="kpi-card kpi-amber slds-box slds-theme_default">
+                        <div class="kpi-label">Unread Alerts</div>
+                        <div class="kpi-value">{kpis.unreadNotifications}</div>
+                        <div class="kpi-sub">Student Notifications</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts & Announcements -->
+            <div class="slds-grid slds-wrap slds-gutters">
+                <!-- Department Enrollment CSS Bar Chart -->
+                <div class="slds-col slds-size_1-of-1 slds-large-size_7-of-12 slds-m-bottom_medium">
+                    <lightning-card title="Students by Department" icon-name="standard:metrics">
+                        <div class="slds-p-around_medium">
+                            <template if:true={hasDepartmentStats}>
+                                <template for:each={departmentStats} for:item="dept">
+                                    <div key={dept.departmentId} class="chart-row slds-m-bottom_small">
+                                        <div class="slds-grid slds-grid_align-spread slds-m-bottom_xx-small">
+                                            <span class="slds-text-title_bold">{dept.departmentName} ({dept.departmentCode})</span>
+                                            <span class="slds-text-body_small slds-text-color_weak">
+                                                {dept.studentCount} Students • {dept.courseCount} Courses
+                                            </span>
+                                        </div>
+                                        <div class="bar-track">
+                                            <div class="bar-fill" style={dept.barStyle}></div>
+                                        </div>
+                                    </div>
+                                </template>
+                            </template>
+                            <template if:false={hasDepartmentStats}>
+                                <p class="slds-text-color_weak">No active department statistics available.</p>
+                            </template>
+                        </div>
+                    </lightning-card>
+                </div>
+
+                <!-- Announcements & Quick Navigation -->
+                <div class="slds-col slds-size_1-of-1 slds-large-size_5-of-12 slds-m-bottom_medium">
+                    <lightning-card title="Quick Portal Navigation" icon-name="standard:apps" class="slds-m-bottom_medium">
+                        <div class="slds-p-around_medium quick-nav-grid">
+                            <lightning-button label="Student Portal" icon-name="utility:user" data-portal="student" onclick={handlePortalNav}></lightning-button>
+                            <lightning-button label="Faculty Portal" icon-name="utility:education" data-portal="faculty" onclick={handlePortalNav}></lightning-button>
+                            <lightning-button label="Mark Attendance" icon-name="utility:check" data-portal="attendance" onclick={handlePortalNav}></lightning-button>
+                            <lightning-button label="Finance &amp; Fees" icon-name="utility:moneybag" data-portal="finance" onclick={handlePortalNav}></lightning-button>
+                            <lightning-button label="Placements" icon-name="utility:company" data-portal="placement" onclick={handlePortalNav}></lightning-button>
+                        </div>
+                    </lightning-card>
+
+                    <div class="slds-m-top_medium">
+                        <lightning-card title="Campus Announcements" icon-name="standard:announcement">
+                            <div class="slds-p-around_medium">
+                                <template if:true={hasAnnouncements}>
+                                    <ul class="slds-has-dividers_bottom-space">
+                                        <template for:each={announcements} for:item="ann">
+                                            <li key={ann.Id} class="slds-item slds-p-vertical_x-small">
+                                                <div class="slds-grid slds-grid_align-spread">
+                                                    <span class="slds-text-title_bold">{ann.Name}</span>
+                                                    <lightning-badge label={ann.Priority__c}></lightning-badge>
+                                                </div>
+                                                <p class="slds-text-body_small slds-text-color_weak slds-m-top_xx-small">
+                                                    {ann.Description__c}
+                                                </p>
+                                            </li>
+                                        </template>
+                                    </ul>
+                                </template>
+                                <template if:false={hasAnnouncements}>
+                                    <p class="slds-text-color_weak">No published announcements.</p>
+                                </template>
+                            </div>
+                        </lightning-card>
+                    </div>
+                </div>
+            </div>
+        </template>
+    </div>
+</template>

@@ -1,0 +1,430 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionOverrides>
+        <actionName>Accept</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Accept</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Accept</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>CancelEdit</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>CancelEdit</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>CancelEdit</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Clone</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Clone</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Clone</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Delete</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Delete</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Delete</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Edit</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Edit</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Edit</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>List</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>List</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>List</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>New</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>New</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>New</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>SaveEdit</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>SaveEdit</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>SaveEdit</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Tab</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Tab</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Tab</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <allowInChatterGroups>false</allowInChatterGroups>
+    <compactLayoutAssignment>SYSTEM</compactLayoutAssignment>
+    <deploymentStatus>Deployed</deploymentStatus>
+    <enableActivities>false</enableActivities>
+    <enableBulkApi>true</enableBulkApi>
+    <enableFeeds>false</enableFeeds>
+    <enableHistory>false</enableHistory>
+    <enableLicensing>false</enableLicensing>
+    <enableReports>false</enableReports>
+    <enableSearch>true</enableSearch>
+    <enableSharing>true</enableSharing>
+    <enableStreamingApi>true</enableStreamingApi>
+    <externalSharingModel>ControlledByParent</externalSharingModel>
+    <fields>
+        <fullName>Academic_Term__c</fullName>
+        <deleteConstraint>SetNull</deleteConstraint>
+        <label>Academic Term</label>
+        <referenceTo>Academic_Term__c</referenceTo>
+        <relationshipLabel>Student Fees</relationshipLabel>
+        <relationshipName>Student_Fees</relationshipName>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Amount_Paid__c</fullName>
+        <label>Amount Paid</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackTrending>false</trackTrending>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Balance_Amount__c</fullName>
+        <formula>Total_Fee__c + Late_Fee__c - Discount__c - Amount_Paid__c</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Balance Amount</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackTrending>false</trackTrending>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Discount__c</fullName>
+        <label>Discount</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackTrending>false</trackTrending>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Due_Date__c</fullName>
+        <label>Due Date</label>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>Fee_Structure__c</fullName>
+        <deleteConstraint>SetNull</deleteConstraint>
+        <label>Fee Structure</label>
+        <referenceTo>Fee_Structure__c</referenceTo>
+        <relationshipLabel>Student Fees</relationshipLabel>
+        <relationshipName>Student_Fees</relationshipName>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Late_Fee__c</fullName>
+        <label>Late Fee</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackTrending>false</trackTrending>
+        <type>Currency</type>
+    </fields>
+    <fields>
+        <fullName>Payment_Status__c</fullName>
+        <label>Payment Status</label>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value>
+                    <fullName>- Pending</fullName>
+                    <default>false</default>
+                    <label>- Pending</label>
+                </value>
+                <value>
+                    <fullName>- Partially Paid</fullName>
+                    <default>false</default>
+                    <label>- Partially Paid</label>
+                </value>
+                <value>
+                    <fullName>- Paid</fullName>
+                    <default>false</default>
+                    <label>- Paid</label>
+                </value>
+                <value>
+                    <fullName>- Overdue</fullName>
+                    <default>false</default>
+                    <label>- Overdue</label>
+                </value>
+                <value>
+                    <fullName>- Waived</fullName>
+                    <default>false</default>
+                    <label>- Waived</label>
+                </value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Remarks__c</fullName>
+        <label>Remarks</label>
+        <length>1000</length>
+        <trackTrending>false</trackTrending>
+        <type>LongTextArea</type>
+        <visibleLines>3</visibleLines>
+    </fields>
+    <fields>
+        <fullName>Student_Fee_Number__c</fullName>
+        <displayFormat>SF-{00000}</displayFormat>
+        <externalId>false</externalId>
+        <label>Student Fee Number</label>
+        <trackTrending>false</trackTrending>
+        <type>AutoNumber</type>
+    </fields>
+    <fields>
+        <fullName>Student__c</fullName>
+        <label>Student</label>
+        <referenceTo>Student__c</referenceTo>
+        <relationshipLabel>Student Fees</relationshipLabel>
+        <relationshipName>Student_Fees</relationshipName>
+        <relationshipOrder>0</relationshipOrder>
+        <reparentableMasterDetail>false</reparentableMasterDetail>
+        <trackTrending>false</trackTrending>
+        <type>MasterDetail</type>
+        <writeRequiresMasterRead>false</writeRequiresMasterRead>
+    </fields>
+    <fields>
+        <fullName>Total_Fee__c</fullName>
+        <label>Total Fee</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackTrending>false</trackTrending>
+        <type>Currency</type>
+    </fields>
+    <label>Student Fee</label>
+    <listViews>
+        <fullName>All</fullName>
+        <filterScope>Everything</filterScope>
+        <label>All</label>
+    </listViews>
+    <nameField>
+        <label>Student Fee Name</label>
+        <type>Text</type>
+    </nameField>
+    <pluralLabel>Student Fees</pluralLabel>
+    <searchLayouts/>
+    <sharingModel>ControlledByParent</sharingModel>
+    <validationRules>
+        <fullName>Overdue_Status_Date_Validation</fullName>
+        <active>true</active>
+        <errorConditionFormula>AND(
+    ISPICKVAL(Payment_Status__c, &quot;Overdue&quot;),
+    Due_Date__c &gt;= TODAY(),
+    Amount_Paid__c &lt; Total_Fee__c + Late_Fee__c - Discount__c
+)</errorConditionFormula>
+        <errorDisplayField>Payment_Status__c</errorDisplayField>
+        <errorMessage>A fee can be marked Overdue only after its due date has passed.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Paid_Status_Full_Payment_Required</fullName>
+        <active>true</active>
+        <errorConditionFormula>AND(
+    ISPICKVAL(Payment_Status__c, &quot;Paid&quot;),
+    Amount_Paid__c &lt; Total_Fee__c + Late_Fee__c - Discount__c
+)</errorConditionFormula>
+        <errorDisplayField>Payment_Status__c</errorDisplayField>
+        <errorMessage>Payment status cannot be Paid until the full payable amount is received.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Partial_Payment_Status_Validation</fullName>
+        <active>true</active>
+        <errorConditionFormula>AND(
+    ISPICKVAL(Payment_Status__c, &quot;Partially Paid&quot;),
+    OR(
+        Amount_Paid__c &lt;= 0,
+        Amount_Paid__c &gt;= Total_Fee__c + Late_Fee__c - Discount__c
+    )
+)</errorConditionFormula>
+        <errorDisplayField>Payment_Status__c</errorDisplayField>
+        <errorMessage>Partially Paid status requires an amount greater than zero and less than the total payable amount.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Student_Fee_Academic_Term_Required</fullName>
+        <active>true</active>
+        <errorConditionFormula>ISBLANK(Academic_Term__c)</errorConditionFormula>
+        <errorDisplayField>Academic_Term__c</errorDisplayField>
+        <errorMessage>Academic term is required.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Student_Fee_Discount_Limit</fullName>
+        <active>true</active>
+        <errorConditionFormula>Discount__c &gt; Total_Fee__c</errorConditionFormula>
+        <errorDisplayField>Discount__c</errorDisplayField>
+        <errorMessage>Discount cannot exceed the total fee.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Student_Fee_Discount_Negative</fullName>
+        <active>true</active>
+        <errorConditionFormula>Discount__c &lt; 0</errorConditionFormula>
+        <errorDisplayField>Discount__c</errorDisplayField>
+        <errorMessage>Discount cannot be negative.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Student_Fee_Due_Date_Required</fullName>
+        <active>true</active>
+        <errorConditionFormula>ISBLANK(Due_Date__c)</errorConditionFormula>
+        <errorDisplayField>Due_Date__c</errorDisplayField>
+        <errorMessage>Student fee due date is required.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Student_Fee_Late_Fee_Validation</fullName>
+        <active>true</active>
+        <errorConditionFormula>Late_Fee__c &lt; 0</errorConditionFormula>
+        <errorDisplayField>Late_Fee__c</errorDisplayField>
+        <errorMessage>Late fee cannot be negative.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Student_Fee_Paid_Negative_Validation</fullName>
+        <active>true</active>
+        <errorConditionFormula>Amount_Paid__c &lt; 0</errorConditionFormula>
+        <errorDisplayField>Amount_Paid__c</errorDisplayField>
+        <errorMessage>Amount paid cannot be negative.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Student_Fee_Payment_Limit</fullName>
+        <active>true</active>
+        <errorConditionFormula>Amount_Paid__c &gt; Total_Fee__c + Late_Fee__c - Discount__c</errorConditionFormula>
+        <errorDisplayField>Amount_Paid__c</errorDisplayField>
+        <errorMessage>Amount paid cannot exceed the total payable fee.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Student_Fee_Status_Required</fullName>
+        <active>true</active>
+        <errorConditionFormula>ISBLANK(TEXT(Payment_Status__c))</errorConditionFormula>
+        <errorDisplayField>Payment_Status__c</errorDisplayField>
+        <errorMessage>Payment status is required.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Student_Fee_Structure_Required</fullName>
+        <active>true</active>
+        <errorConditionFormula>ISBLANK(Fee_Structure__c)</errorConditionFormula>
+        <errorDisplayField>Fee_Structure__c</errorDisplayField>
+        <errorMessage>Fee structure is required.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Student_Fee_Student_Required</fullName>
+        <active>true</active>
+        <errorConditionFormula>ISBLANK(Student__c)</errorConditionFormula>
+        <errorDisplayField>Student__c</errorDisplayField>
+        <errorMessage>Student is required.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Student_Fee_Total_Positive</fullName>
+        <active>true</active>
+        <errorConditionFormula>Total_Fee__c &lt;= 0</errorConditionFormula>
+        <errorDisplayField>Total_Fee__c</errorDisplayField>
+        <errorMessage>Total fee must be greater than zero.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Student_Fee_Total_Required</fullName>
+        <active>true</active>
+        <errorConditionFormula>ISBLANK(Total_Fee__c)</errorConditionFormula>
+        <errorDisplayField>Total_Fee__c</errorDisplayField>
+        <errorMessage>Total fee is required.</errorMessage>
+    </validationRules>
+    <visibility>Public</visibility>
+</CustomObject>

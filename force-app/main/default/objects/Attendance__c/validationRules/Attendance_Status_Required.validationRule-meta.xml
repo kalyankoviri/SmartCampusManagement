@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Attendance_Status_Required</fullName>
+    <active>true</active>
+    <errorConditionFormula>ISBLANK(TEXT(Attendance_Status__c))</errorConditionFormula>
+    <errorDisplayField>Attendance_Status__c</errorDisplayField>
+    <errorMessage>Attendance status is required.</errorMessage>
+</ValidationRule>

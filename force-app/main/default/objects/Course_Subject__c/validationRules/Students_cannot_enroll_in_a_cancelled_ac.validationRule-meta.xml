@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Students_cannot_enroll_in_a_cancelled_ac</fullName>
+    <active>true</active>
+    <errorConditionFormula>ISBLANK(Subject_Code__c)</errorConditionFormula>
+    <errorDisplayField>Subject_Code__c</errorDisplayField>
+    <errorMessage>Subject code is required</errorMessage>
+</ValidationRule>

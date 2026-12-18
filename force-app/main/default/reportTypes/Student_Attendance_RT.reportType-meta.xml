@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ReportType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <baseObject>Attendance__c</baseObject>
+    <category>other</category>
+    <deployed>true</deployed>
+    <description>Custom Report Type for Student Attendance records</description>
+    <label>Student Attendance</label>
+    <sections>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Id</field>
+            <table>Attendance__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Name</field>
+            <table>Attendance__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Student__c</field>
+            <table>Attendance__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Class_Schedule__c</field>
+            <table>Attendance__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Faculty__c</field>
+            <table>Attendance__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Attendance_Date__c</field>
+            <table>Attendance__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Attendance_Status__c</field>
+            <table>Attendance__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Attendance_Method__c</field>
+            <table>Attendance__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>CreatedDate</field>
+            <table>Attendance__c</table>
+        </columns>
+        <masterLabel>Attendance</masterLabel>
+    </sections>
+</ReportType>

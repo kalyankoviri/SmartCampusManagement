@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Exam_Date_Required</fullName>
+    <active>true</active>
+    <errorConditionFormula>ISBLANK(Exam_Date__c)</errorConditionFormula>
+    <errorDisplayField>Exam_Date__c</errorDisplayField>
+    <errorMessage>Examination date is required</errorMessage>
+</ValidationRule>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Exam_Passing_Marks_Negative_Validation</fullName>
+    <active>true</active>
+    <errorConditionFormula>Passing_Marks__c &lt; 0</errorConditionFormula>
+    <errorDisplayField>Passing_Marks__c</errorDisplayField>
+    <errorMessage>Passing marks cannot be negative.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Notification_Message_Required</fullName>
+    <active>true</active>
+    <errorConditionFormula>ISBLANK(Message__c)</errorConditionFormula>
+    <errorDisplayField>Message__c</errorDisplayField>
+    <errorMessage>Notification message is required.</errorMessage>
+</ValidationRule>

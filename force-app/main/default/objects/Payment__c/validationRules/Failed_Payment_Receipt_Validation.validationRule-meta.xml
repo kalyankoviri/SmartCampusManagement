@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Failed_Payment_Receipt_Validation</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISPICKVAL(Payment_Status__c, &quot;Failed&quot;),
+    Receipt_Generated__c
+)</errorConditionFormula>
+    <errorDisplayField>Receipt_Generated__c</errorDisplayField>
+    <errorMessage>A receipt cannot be generated for a failed payment.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Screening_Notes_Length_Validation</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    NOT(ISBLANK(Screening_Notes__c)),
+    LEN(TRIM(Screening_Notes__c)) &lt; 5
+)</errorConditionFormula>
+    <errorDisplayField>Screening_Notes__c</errorDisplayField>
+    <errorMessage>Screening notes must contain at least 5 characters.</errorMessage>
+</ValidationRule>

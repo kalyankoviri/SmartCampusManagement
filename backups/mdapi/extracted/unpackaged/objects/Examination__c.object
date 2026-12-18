@@ -1,0 +1,467 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionOverrides>
+        <actionName>Accept</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Accept</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Accept</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>CancelEdit</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>CancelEdit</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>CancelEdit</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Clone</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Clone</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Clone</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Delete</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Delete</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Delete</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Edit</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Edit</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Edit</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>List</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>List</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>List</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>New</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>New</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>New</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>SaveEdit</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>SaveEdit</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>SaveEdit</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Tab</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Tab</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Tab</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <allowInChatterGroups>false</allowInChatterGroups>
+    <compactLayoutAssignment>SYSTEM</compactLayoutAssignment>
+    <deploymentStatus>Deployed</deploymentStatus>
+    <enableActivities>false</enableActivities>
+    <enableBulkApi>true</enableBulkApi>
+    <enableFeeds>false</enableFeeds>
+    <enableHistory>false</enableHistory>
+    <enableLicensing>false</enableLicensing>
+    <enableReports>false</enableReports>
+    <enableSearch>true</enableSearch>
+    <enableSharing>true</enableSharing>
+    <enableStreamingApi>true</enableStreamingApi>
+    <externalSharingModel>Private</externalSharingModel>
+    <fields>
+        <fullName>Academic_Term__c</fullName>
+        <deleteConstraint>SetNull</deleteConstraint>
+        <label>Academic Term</label>
+        <referenceTo>Academic_Term__c</referenceTo>
+        <relationshipLabel>Examinations</relationshipLabel>
+        <relationshipName>Examinations</relationshipName>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Course_Subject__c</fullName>
+        <deleteConstraint>SetNull</deleteConstraint>
+        <label>Course Subject</label>
+        <referenceTo>Course_Subject__c</referenceTo>
+        <relationshipLabel>Examinations</relationshipLabel>
+        <relationshipName>Examinations</relationshipName>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Course__c</fullName>
+        <deleteConstraint>SetNull</deleteConstraint>
+        <label>Course</label>
+        <referenceTo>Course__c</referenceTo>
+        <relationshipLabel>Examinations</relationshipLabel>
+        <relationshipName>Examinations</relationshipName>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>End_Time__c</fullName>
+        <label>End Time</label>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Time</type>
+    </fields>
+    <fields>
+        <fullName>Exam_Date__c</fullName>
+        <label>Exam Date</label>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>Exam_Number__c</fullName>
+        <displayFormat>EXM-{0000}</displayFormat>
+        <externalId>false</externalId>
+        <label>Exam Number</label>
+        <trackTrending>false</trackTrending>
+        <type>AutoNumber</type>
+    </fields>
+    <fields>
+        <fullName>Exam_Status__c</fullName>
+        <label>Exam Status</label>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value>
+                    <fullName>- Scheduled</fullName>
+                    <default>false</default>
+                    <label>- Scheduled</label>
+                </value>
+                <value>
+                    <fullName>- Ongoing</fullName>
+                    <default>false</default>
+                    <label>- Ongoing</label>
+                </value>
+                <value>
+                    <fullName>- Completed</fullName>
+                    <default>false</default>
+                    <label>- Completed</label>
+                </value>
+                <value>
+                    <fullName>- Cancelled</fullName>
+                    <default>false</default>
+                    <label>- Cancelled</label>
+                </value>
+                <value>
+                    <fullName>- Postponed</fullName>
+                    <default>false</default>
+                    <label>- Postponed</label>
+                </value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Exam_Type__c</fullName>
+        <label>Exam Type</label>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value>
+                    <fullName>- Internal Assessment</fullName>
+                    <default>false</default>
+                    <label>- Internal Assessment</label>
+                </value>
+                <value>
+                    <fullName>- Mid Examination</fullName>
+                    <default>false</default>
+                    <label>- Mid Examination</label>
+                </value>
+                <value>
+                    <fullName>- Practical Examination</fullName>
+                    <default>false</default>
+                    <label>- Practical Examination</label>
+                </value>
+                <value>
+                    <fullName>- Semester Examination</fullName>
+                    <default>false</default>
+                    <label>- Semester Examination</label>
+                </value>
+                <value>
+                    <fullName>- Supplementary Examination</fullName>
+                    <default>false</default>
+                    <label>- Supplementary Examination</label>
+                </value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Examination_Venue__c</fullName>
+        <externalId>false</externalId>
+        <label>Examination Venue</label>
+        <length>100</length>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Instructions__c</fullName>
+        <label>Instructions</label>
+        <length>32768</length>
+        <trackTrending>false</trackTrending>
+        <type>LongTextArea</type>
+        <visibleLines>3</visibleLines>
+    </fields>
+    <fields>
+        <fullName>Maximum_Marks__c</fullName>
+        <externalId>false</externalId>
+        <label>Maximum Marks</label>
+        <precision>5</precision>
+        <required>false</required>
+        <scale>0</scale>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Passing_Marks__c</fullName>
+        <externalId>false</externalId>
+        <label>Passing Marks</label>
+        <precision>5</precision>
+        <required>false</required>
+        <scale>0</scale>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Start_Time__c</fullName>
+        <label>Start Time</label>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Time</type>
+    </fields>
+    <label>Examination</label>
+    <listViews>
+        <fullName>All</fullName>
+        <filterScope>Everything</filterScope>
+        <label>All</label>
+    </listViews>
+    <nameField>
+        <label>Examination Name</label>
+        <type>Text</type>
+    </nameField>
+    <pluralLabel>Examinations</pluralLabel>
+    <searchLayouts/>
+    <sharingModel>ReadWrite</sharingModel>
+    <validationRules>
+        <fullName>Completed_Exam_Date_Validation</fullName>
+        <active>true</active>
+        <errorConditionFormula>AND(
+    ISPICKVAL(Exam_Status__c, &quot;Completed&quot;),
+    Exam_Date__c &gt; TODAY()
+)</errorConditionFormula>
+        <errorDisplayField>Exam_Status__c</errorDisplayField>
+        <errorMessage>A future examination cannot be marked as completed.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Exam_Academic_Term_Required</fullName>
+        <active>true</active>
+        <errorConditionFormula>ISBLANK(Academic_Term__c)</errorConditionFormula>
+        <errorDisplayField>Academic_Term__c</errorDisplayField>
+        <errorMessage>Academic term is required for every examination.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Exam_Course_Required</fullName>
+        <active>true</active>
+        <errorConditionFormula>ISBLANK(Course__c)</errorConditionFormula>
+        <errorDisplayField>Course__c</errorDisplayField>
+        <errorMessage>Course is required for every examination.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Exam_Course_Subject_Required</fullName>
+        <active>true</active>
+        <errorConditionFormula>ISBLANK(Course_Subject__c)</errorConditionFormula>
+        <errorDisplayField>Course_Subject__c</errorDisplayField>
+        <errorMessage>Course subject is required for every examination.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Exam_Date_Cannot_Be_Past</fullName>
+        <active>true</active>
+        <errorConditionFormula>AND(
+    ISNEW(),
+    NOT(ISBLANK(Exam_Date__c)),
+    Exam_Date__c &lt; TODAY()
+)</errorConditionFormula>
+        <errorDisplayField>Exam_Date__c</errorDisplayField>
+        <errorMessage>New examination date cannot be in the past.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Exam_Date_Required</fullName>
+        <active>true</active>
+        <errorConditionFormula>ISBLANK(Exam_Date__c)</errorConditionFormula>
+        <errorDisplayField>Exam_Date__c</errorDisplayField>
+        <errorMessage>Examination date is required</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Exam_End_Time_Required</fullName>
+        <active>true</active>
+        <errorConditionFormula>ISBLANK(End_Time__c)</errorConditionFormula>
+        <errorDisplayField>End_Time__c</errorDisplayField>
+        <errorMessage>Examination end time is required</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Exam_Maximum_Marks_Validation</fullName>
+        <active>true</active>
+        <errorConditionFormula>Maximum_Marks__c &lt;= 0</errorConditionFormula>
+        <errorDisplayField>Maximum_Marks__c</errorDisplayField>
+        <errorMessage>Maximum marks must be greater than zero.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Exam_Passing_Marks_Negative_Validation</fullName>
+        <active>true</active>
+        <errorConditionFormula>Passing_Marks__c &lt; 0</errorConditionFormula>
+        <errorDisplayField>Passing_Marks__c</errorDisplayField>
+        <errorMessage>Passing marks cannot be negative.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Exam_Passing_Marks_Upper_Limit</fullName>
+        <active>true</active>
+        <errorConditionFormula>AND(
+    Maximum_Marks__c &gt; 0,
+    Passing_Marks__c &gt; Maximum_Marks__c
+)</errorConditionFormula>
+        <errorDisplayField>Passing_Marks__c</errorDisplayField>
+        <errorMessage>Passing marks cannot exceed maximum marks.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Exam_Start_Time_Required</fullName>
+        <active>true</active>
+        <errorConditionFormula>ISBLANK(Start_Time__c)</errorConditionFormula>
+        <errorDisplayField>Start_Time__c</errorDisplayField>
+        <errorMessage>Examination start time is required.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Exam_Status_Required</fullName>
+        <active>true</active>
+        <errorConditionFormula>ISBLANK(TEXT(Exam_Status__c))</errorConditionFormula>
+        <errorDisplayField>Exam_Status__c</errorDisplayField>
+        <errorMessage>Examination status is required.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Exam_Time_Sequence_Validation</fullName>
+        <active>true</active>
+        <errorConditionFormula>AND(
+    NOT(ISBLANK(Start_Time__c)),
+    NOT(ISBLANK(End_Time__c)),
+    End_Time__c &lt;= Start_Time__c
+)</errorConditionFormula>
+        <errorDisplayField>End_Time__c</errorDisplayField>
+        <errorMessage>Examination end time must be later than start time.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Exam_Type_Required</fullName>
+        <active>true</active>
+        <errorConditionFormula>ISBLANK(TEXT(Exam_Type__c))</errorConditionFormula>
+        <errorDisplayField>Exam_Type__c</errorDisplayField>
+        <errorMessage>Examination type is required.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Exam_Venue_Required</fullName>
+        <active>true</active>
+        <errorConditionFormula>ISBLANK(Examination_Venue__c)</errorConditionFormula>
+        <errorDisplayField>Examination_Venue__c</errorDisplayField>
+        <errorMessage>Examination venue is required.</errorMessage>
+    </validationRules>
+    <visibility>Public</visibility>
+</CustomObject>

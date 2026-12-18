@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Non_Technical</fullName>
+    <active>false</active>
+    <label>Non Technical</label>
+    <picklistValues>
+        <picklist>Designation__c</picklist>
+        <values>
+            <fullName>Assistant Professor</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Associate Professor</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Lecturer</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Professor</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Status__c</picklist>
+        <values>
+            <fullName>Active</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Inactive</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Subject__c</picklist>
+        <values>
+            <fullName>ES</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IEHV</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>OR</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

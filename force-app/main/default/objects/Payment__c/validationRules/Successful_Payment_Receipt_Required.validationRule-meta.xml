@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Successful_Payment_Receipt_Required</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISPICKVAL(Payment_Status__c, &quot;Successful&quot;),
+    NOT(Receipt_Generated__c)
+)</errorConditionFormula>
+    <errorDisplayField>Receipt_Generated__c</errorDisplayField>
+    <errorMessage>Receipt must be generated for successful payments.</errorMessage>
+</ValidationRule>

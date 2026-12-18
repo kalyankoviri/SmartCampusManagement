@@ -1,0 +1,498 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionOverrides>
+        <actionName>Accept</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Accept</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Accept</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>CancelEdit</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>CancelEdit</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>CancelEdit</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Clone</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Clone</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Clone</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Delete</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Delete</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Delete</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Edit</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Edit</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Edit</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>List</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>List</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>List</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>New</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>New</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>New</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>SaveEdit</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>SaveEdit</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>SaveEdit</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Tab</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Tab</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Tab</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <allowInChatterGroups>false</allowInChatterGroups>
+    <compactLayoutAssignment>SYSTEM</compactLayoutAssignment>
+    <deploymentStatus>Deployed</deploymentStatus>
+    <enableActivities>false</enableActivities>
+    <enableBulkApi>true</enableBulkApi>
+    <enableFeeds>false</enableFeeds>
+    <enableHistory>false</enableHistory>
+    <enableLicensing>false</enableLicensing>
+    <enableReports>false</enableReports>
+    <enableSearch>false</enableSearch>
+    <enableSharing>true</enableSharing>
+    <enableStreamingApi>true</enableStreamingApi>
+    <externalSharingModel>ControlledByParent</externalSharingModel>
+    <fields>
+        <fullName>Application_Date__c</fullName>
+        <label>Application Date</label>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>Application_Number__c</fullName>
+        <displayFormat>APP-{0000}</displayFormat>
+        <externalId>false</externalId>
+        <label>Application Number</label>
+        <trackTrending>false</trackTrending>
+        <type>AutoNumber</type>
+    </fields>
+    <fields>
+        <fullName>Application_Status__c</fullName>
+        <label>Application Status</label>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value>
+                    <fullName>- Applied</fullName>
+                    <default>false</default>
+                    <label>- Applied</label>
+                </value>
+                <value>
+                    <fullName>- Shortlisted</fullName>
+                    <default>false</default>
+                    <label>- Shortlisted</label>
+                </value>
+                <value>
+                    <fullName>- Assessment</fullName>
+                    <default>false</default>
+                    <label>- Assessment</label>
+                </value>
+                <value>
+                    <fullName>- Interview</fullName>
+                    <default>false</default>
+                    <label>- Interview</label>
+                </value>
+                <value>
+                    <fullName>- Selected</fullName>
+                    <default>false</default>
+                    <label>- Selected</label>
+                </value>
+                <value>
+                    <fullName>- Rejected</fullName>
+                    <default>false</default>
+                    <label>- Rejected</label>
+                </value>
+                <value>
+                    <fullName>- Withdrawn</fullName>
+                    <default>false</default>
+                    <label>- Withdrawn</label>
+                </value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>Applied_Through__c</fullName>
+        <label>Applied Through</label>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Picklist</type>
+        <valueSet>
+            <restricted>true</restricted>
+            <valueSetDefinition>
+                <sorted>false</sorted>
+                <value>
+                    <fullName>- Campus Placement</fullName>
+                    <default>false</default>
+                    <label>- Campus Placement</label>
+                </value>
+                <value>
+                    <fullName>- Referral</fullName>
+                    <default>false</default>
+                    <label>- Referral</label>
+                </value>
+                <value>
+                    <fullName>- Direct</fullName>
+                    <default>false</default>
+                    <label>- Direct</label>
+                </value>
+            </valueSetDefinition>
+        </valueSet>
+    </fields>
+    <fields>
+        <fullName>CGPA__c</fullName>
+        <externalId>false</externalId>
+        <label>CGPA</label>
+        <precision>5</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Candidate__c</fullName>
+        <deleteConstraint>SetNull</deleteConstraint>
+        <label>Candidate</label>
+        <referenceTo>Candidate__c</referenceTo>
+        <relationshipLabel>Job Applications</relationshipLabel>
+        <relationshipName>Job_Applications</relationshipName>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Cover_Letter__c</fullName>
+        <label>Cover Letter</label>
+        <length>2768</length>
+        <trackTrending>false</trackTrending>
+        <type>LongTextArea</type>
+        <visibleLines>3</visibleLines>
+    </fields>
+    <fields>
+        <fullName>Graduation_Year__c</fullName>
+        <externalId>false</externalId>
+        <label>Graduation Year</label>
+        <precision>4</precision>
+        <required>false</required>
+        <scale>0</scale>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Job_Posting__c</fullName>
+        <deleteConstraint>SetNull</deleteConstraint>
+        <label>Job Posting</label>
+        <referenceTo>Job_Posting__c</referenceTo>
+        <relationshipLabel>Job Applications</relationshipLabel>
+        <relationshipName>Job_Applications</relationshipName>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Position__c</fullName>
+        <deleteConstraint>SetNull</deleteConstraint>
+        <label>Position</label>
+        <referenceTo>Position__c</referenceTo>
+        <relationshipLabel>Job Applications</relationshipLabel>
+        <relationshipName>Job_Applications</relationshipName>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Resume_URL__c</fullName>
+        <label>Resume URL</label>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Url</type>
+    </fields>
+    <fields>
+        <fullName>Screening_Notes__c</fullName>
+        <label>Screening Notes</label>
+        <length>1000</length>
+        <trackTrending>false</trackTrending>
+        <type>LongTextArea</type>
+        <visibleLines>3</visibleLines>
+    </fields>
+    <fields>
+        <fullName>Status_Date__c</fullName>
+        <label>Status Date</label>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>Student__c</fullName>
+        <label>Student</label>
+        <referenceTo>Student__c</referenceTo>
+        <relationshipLabel>Job Applications</relationshipLabel>
+        <relationshipName>Job_Applications</relationshipName>
+        <relationshipOrder>0</relationshipOrder>
+        <reparentableMasterDetail>false</reparentableMasterDetail>
+        <trackTrending>false</trackTrending>
+        <type>MasterDetail</type>
+        <writeRequiresMasterRead>false</writeRequiresMasterRead>
+    </fields>
+    <label>Job Application</label>
+    <nameField>
+        <label>Job Application Name</label>
+        <type>Text</type>
+    </nameField>
+    <pluralLabel>Job Applications</pluralLabel>
+    <searchLayouts/>
+    <sharingModel>ControlledByParent</sharingModel>
+    <validationRules>
+        <fullName>Application_After_Job_Deadline</fullName>
+        <active>true</active>
+        <errorConditionFormula>AND(
+    NOT(ISBLANK(Application_Date__c)),
+    NOT(ISBLANK(Job_Posting__r.Application_Deadline__c)),
+    Application_Date__c &gt; Job_Posting__r.Application_Deadline__c
+)</errorConditionFormula>
+        <errorDisplayField>Application_Date__c</errorDisplayField>
+        <errorMessage>Application date cannot be after the job posting deadline.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Application_CGPA_Range_Validation</fullName>
+        <active>true</active>
+        <errorConditionFormula>OR(
+    CGPA__c &lt; 0,
+    CGPA__c &gt; 10
+)</errorConditionFormula>
+        <errorDisplayField>CGPA__c</errorDisplayField>
+        <errorMessage>CGPA must be between 0 and 10.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Application_Date_Cannot_Be_Future</fullName>
+        <active>true</active>
+        <errorConditionFormula>Application_Date__c &gt; TODAY()</errorConditionFormula>
+        <errorDisplayField>Application_Date__c</errorDisplayField>
+        <errorMessage>Application date cannot be in the future.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Application_Date_Required</fullName>
+        <active>true</active>
+        <errorConditionFormula>ISBLANK(Application_Date__c)</errorConditionFormula>
+        <errorDisplayField>Application_Date__c</errorDisplayField>
+        <errorMessage>Application date is required</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Application_Status_Date_Required</fullName>
+        <active>true</active>
+        <errorConditionFormula>AND(
+    NOT(ISPICKVAL(Application_Status__c, &quot;Applied&quot;)),
+    ISBLANK(Status_Date__c)
+)</errorConditionFormula>
+        <errorDisplayField>Status_Date__c</errorDisplayField>
+        <errorMessage>Status date is required when the application status changes from Applied.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Application_Status_Required</fullName>
+        <active>true</active>
+        <errorConditionFormula>ISBLANK(TEXT(Application_Status__c))</errorConditionFormula>
+        <errorDisplayField>Application_Status__c</errorDisplayField>
+        <errorMessage>Please select an application status.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Applied_Through_Required</fullName>
+        <active>true</active>
+        <errorConditionFormula>ISBLANK(TEXT(Applied_Through__c))</errorConditionFormula>
+        <errorDisplayField>Applied_Through__c</errorDisplayField>
+        <errorMessage>Please select how the student applied.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Closed_Job_Application_Validation</fullName>
+        <active>true</active>
+        <errorConditionFormula>OR(
+    ISPICKVAL(Job_Posting__r.Job_Status__c, &quot;Closed&quot;),
+    ISPICKVAL(Job_Posting__r.Job_Status__c, &quot;Cancelled&quot;)
+)</errorConditionFormula>
+        <errorMessage>Applications cannot be submitted for closed or cancelled jobs.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Cover_Letter_Length_Validation</fullName>
+        <active>true</active>
+        <errorConditionFormula>AND(
+    NOT(ISBLANK(Cover_Letter__c)),
+    LEN(TRIM(Cover_Letter__c)) &lt; 20
+)</errorConditionFormula>
+        <errorDisplayField>Cover_Letter__c</errorDisplayField>
+        <errorMessage>Cover letter must contain at least 20 characters.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Graduation_Year_Validation</fullName>
+        <active>true</active>
+        <errorConditionFormula>AND(
+    NOT(ISBLANK(Graduation_Year__c)),
+    OR(
+        Graduation_Year__c &lt; 2000,
+        Graduation_Year__c &gt; YEAR(TODAY()) + 6
+    )
+)</errorConditionFormula>
+        <errorDisplayField>Graduation_Year__c</errorDisplayField>
+        <errorMessage>Please enter a valid graduation year.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Job_Minimum_CGPA_Validation</fullName>
+        <active>true</active>
+        <errorConditionFormula>AND(
+    NOT(ISBLANK(CGPA__c)),
+    NOT(ISBLANK(Job_Posting__r.Minimum_CGPA__c)),
+    CGPA__c &lt; Job_Posting__r.Minimum_CGPA__c
+)</errorConditionFormula>
+        <errorDisplayField>CGPA__c</errorDisplayField>
+        <errorMessage>Student CGPA does not meet the minimum eligibility criteria for this job.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Job_Posting_Required</fullName>
+        <active>true</active>
+        <errorConditionFormula>ISBLANK(Job_Posting__c)</errorConditionFormula>
+        <errorDisplayField>Job_Posting__c</errorDisplayField>
+        <errorMessage>Please select a job posting.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Resume_Required_For_Shortlisted</fullName>
+        <active>true</active>
+        <errorConditionFormula>AND(
+    OR(
+        ISPICKVAL(Application_Status__c, &quot;Shortlisted&quot;),
+        ISPICKVAL(Application_Status__c, &quot;Assessment&quot;),
+        ISPICKVAL(Application_Status__c, &quot;Interview&quot;),
+        ISPICKVAL(Application_Status__c, &quot;Selected&quot;)
+    ),
+    ISBLANK(Resume_URL__c)
+)</errorConditionFormula>
+        <errorDisplayField>Resume_URL__c</errorDisplayField>
+        <errorMessage>Resume URL is required for shortlisted and advanced applications.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Screening_Notes_Length_Validation</fullName>
+        <active>true</active>
+        <errorConditionFormula>AND(
+    NOT(ISBLANK(Screening_Notes__c)),
+    LEN(TRIM(Screening_Notes__c)) &lt; 5
+)</errorConditionFormula>
+        <errorDisplayField>Screening_Notes__c</errorDisplayField>
+        <errorMessage>Screening notes must contain at least 5 characters.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Status_Date_After_Application_Date</fullName>
+        <active>true</active>
+        <errorConditionFormula>AND(
+    NOT(ISBLANK(Status_Date__c)),
+    NOT(ISBLANK(Application_Date__c)),
+    Status_Date__c &lt; Application_Date__c
+)</errorConditionFormula>
+        <errorDisplayField>Status_Date__c</errorDisplayField>
+        <errorMessage>Status date cannot be earlier than application date.</errorMessage>
+    </validationRules>
+    <visibility>Public</visibility>
+</CustomObject>

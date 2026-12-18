@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Closed_Job_Application_Validation</fullName>
+    <active>true</active>
+    <errorConditionFormula>OR(
+    ISPICKVAL(Job_Posting__r.Job_Status__c, &quot;Closed&quot;),
+    ISPICKVAL(Job_Posting__r.Job_Status__c, &quot;Cancelled&quot;)
+)</errorConditionFormula>
+    <errorMessage>Applications cannot be submitted for closed or cancelled jobs.</errorMessage>
+</ValidationRule>

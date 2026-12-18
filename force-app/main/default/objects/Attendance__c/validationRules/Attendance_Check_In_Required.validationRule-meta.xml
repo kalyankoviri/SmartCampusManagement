@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Attendance_Check_In_Required</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISPICKVAL(Attendance_Status__c, &quot;Present&quot;),
+    ISBLANK(Check_In_Time__c)
+)</errorConditionFormula>
+    <errorDisplayField>Check_In_Time__c</errorDisplayField>
+    <errorMessage>Check-in time is required for present students.</errorMessage>
+</ValidationRule>

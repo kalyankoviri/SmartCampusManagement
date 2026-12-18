@@ -11,44 +11,44 @@
         <valueSetDefinition>
             <sorted>false</sorted>
             <value>
-                <fullName>- Semester 1</fullName>
+                <fullName>Semester 1</fullName>
                 <default>false</default>
-                <label>- Semester 1</label>
+                <label>Semester 1</label>
             </value>
             <value>
-                <fullName>- Semester 2</fullName>
+                <fullName>Semester 2</fullName>
                 <default>false</default>
-                <label>- Semester 2</label>
+                <label>Semester 2</label>
             </value>
             <value>
-                <fullName>- Semester 3</fullName>
+                <fullName>Semester 3</fullName>
                 <default>false</default>
-                <label>- Semester 3</label>
+                <label>Semester 3</label>
             </value>
             <value>
-                <fullName>- Semester 4</fullName>
+                <fullName>Semester 4</fullName>
                 <default>false</default>
-                <label>- Semester 4</label>
+                <label>Semester 4</label>
             </value>
             <value>
-                <fullName>- Semester 5</fullName>
+                <fullName>Semester 5</fullName>
                 <default>false</default>
-                <label>- Semester 5</label>
+                <label>Semester 5</label>
             </value>
             <value>
-                <fullName>- Semester 6</fullName>
+                <fullName>Semester 6</fullName>
                 <default>false</default>
-                <label>- Semester 6</label>
+                <label>Semester 6</label>
             </value>
             <value>
-                <fullName>- Semester 7</fullName>
+                <fullName>Semester 7</fullName>
                 <default>false</default>
-                <label>- Semester 7</label>
+                <label>Semester 7</label>
             </value>
             <value>
-                <fullName>- Semester 8</fullName>
+                <fullName>Semester 8</fullName>
                 <default>false</default>
-                <label>- Semester 8</label>
+                <label>Semester 8</label>
             </value>
         </valueSetDefinition>
     </valueSet>

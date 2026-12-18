@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Fee_Description_Length_Validation</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    NOT(ISBLANK(Fee_Description__c)),
+    LEN(TRIM(Fee_Description__c)) &lt; 10
+)</errorConditionFormula>
+    <errorDisplayField>Fee_Description__c</errorDisplayField>
+    <errorMessage>Fee description must contain at least 10 characters.</errorMessage>
+</ValidationRule>

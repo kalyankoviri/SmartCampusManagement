@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Student_Fee_Late_Fee_Validation</fullName>
+    <active>true</active>
+    <errorConditionFormula>Late_Fee__c &lt; 0</errorConditionFormula>
+    <errorDisplayField>Late_Fee__c</errorDisplayField>
+    <errorMessage>Late fee cannot be negative.</errorMessage>
+</ValidationRule>

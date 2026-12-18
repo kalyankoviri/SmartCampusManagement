@@ -1,0 +1,12 @@
+.student-banner {
+    background: linear-gradient(90deg, #f3f8ff 0%, #ffffff 100%);
+    border-left: 4px solid #0176d3;
+}
+
+.attendance-pill {
+    background-color: #eef4ff;
+    color: #014486;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+}

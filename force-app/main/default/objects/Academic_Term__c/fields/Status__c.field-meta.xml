@@ -11,24 +11,24 @@
         <valueSetDefinition>
             <sorted>false</sorted>
             <value>
-                <fullName>- Upcoming</fullName>
+                <fullName>Upcoming</fullName>
                 <default>false</default>
-                <label>- Upcoming</label>
+                <label>Upcoming</label>
             </value>
             <value>
-                <fullName>- Ongoing</fullName>
+                <fullName>Ongoing</fullName>
                 <default>false</default>
-                <label>- Ongoing</label>
+                <label>Ongoing</label>
             </value>
             <value>
-                <fullName>- Completed</fullName>
+                <fullName>Completed</fullName>
                 <default>false</default>
-                <label>- Completed</label>
+                <label>Completed</label>
             </value>
             <value>
-                <fullName>- Cancelled</fullName>
+                <fullName>Cancelled</fullName>
                 <default>false</default>
-                <label>- Cancelled</label>
+                <label>Cancelled</label>
             </value>
         </valueSetDefinition>
     </valueSet>

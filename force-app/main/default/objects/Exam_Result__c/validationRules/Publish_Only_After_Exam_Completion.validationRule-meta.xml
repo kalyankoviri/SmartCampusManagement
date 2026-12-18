@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Publish_Only_After_Exam_Completion</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    Published__c,
+    NOT(
+        ISPICKVAL(
+            Examination__r.Exam_Status__c,
+            &quot;Completed&quot;
+        )
+    )
+)</errorConditionFormula>
+    <errorDisplayField>Published__c</errorDisplayField>
+    <errorMessage>Results can only be published after the examination is completed.</errorMessage>
+</ValidationRule>

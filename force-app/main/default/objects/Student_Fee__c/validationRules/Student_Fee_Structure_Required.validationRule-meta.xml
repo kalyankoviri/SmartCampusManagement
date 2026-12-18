@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Student_Fee_Structure_Required</fullName>
+    <active>true</active>
+    <errorConditionFormula>ISBLANK(Fee_Structure__c)</errorConditionFormula>
+    <errorDisplayField>Fee_Structure__c</errorDisplayField>
+    <errorMessage>Fee structure is required.</errorMessage>
+</ValidationRule>

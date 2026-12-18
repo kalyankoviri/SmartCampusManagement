@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Result_Maximum_Marks_Positive</fullName>
+    <active>true</active>
+    <errorConditionFormula>Maximum_Marks__c &lt;= 0</errorConditionFormula>
+    <errorDisplayField>Maximum_Marks__c</errorDisplayField>
+    <errorMessage>Maximum marks must be greater than zero.</errorMessage>
+</ValidationRule>

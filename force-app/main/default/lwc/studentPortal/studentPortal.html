@@ -1,0 +1,154 @@
+<template>
+    <div class="slds-p-around_medium">
+        <lightning-card title="Student Portal" icon-name="standard:avatar">
+            <div slot="actions">
+                <lightning-combobox
+                    name="studentSelector"
+                    label="Select Student"
+                    variant="label-hidden"
+                    value={selectedStudentId}
+                    placeholder="Choose a student..."
+                    options={studentOptions}
+                    onchange={handleStudentChange}>
+                </lightning-combobox>
+            </div>
+
+            <div class="slds-p-around_medium">
+                <template if:true={isLoading}>
+                    <div class="slds-is-relative slds-p-around_large">
+                        <lightning-spinner alternative-text="Loading Student Data" size="medium"></lightning-spinner>
+                    </div>
+                </template>
+
+                <template if:false={isLoading}>
+                    <template if:true={portalData}>
+                        <!-- Student Summary Banner -->
+                        <div class="student-banner slds-box slds-m-bottom_medium">
+                            <div class="slds-grid slds-wrap slds-grid_align-spread slds-grid_vertical-align-center">
+                                <div>
+                                    <h2 class="slds-text-heading_small">{portalData.student.name}</h2>
+                                    <p class="slds-text-body_small slds-text-color_weak">
+                                        ID: {portalData.student.studentId} • {portalData.student.departmentName} • {portalData.student.email}
+                                    </p>
+                                </div>
+                                <div class="slds-grid slds-grid_vertical-align-center slds-m-top_x-small">
+                                    <div class="attendance-pill slds-m-right_small">
+                                        Attendance: <strong>{portalData.attendancePercentage}%</strong>
+                                    </div>
+                                    <lightning-badge label={portalData.student.status}></lightning-badge>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Portal Tabs -->
+                        <lightning-tabset>
+                            <lightning-tab label="Enrollments">
+                                <template if:true={hasEnrollments}>
+                                    <lightning-datatable
+                                        key-field="id"
+                                        data={portalData.enrollments}
+                                        columns={enrollmentColumns}
+                                        hide-checkbox-column>
+                                    </lightning-datatable>
+                                </template>
+                                <template if:false={hasEnrollments}>
+                                    <p class="slds-p-around_medium slds-text-color_weak">No enrollments found.</p>
+                                </template>
+                            </lightning-tab>
+
+                            <lightning-tab label="Attendance">
+                                <div class="slds-m-bottom_small">
+                                    <div class="slds-text-body_small slds-m-bottom_xx-small">
+                                        Overall Attendance: <strong>{portalData.attendancePercentage}%</strong>
+                                    </div>
+                                    <lightning-progress-bar value={portalData.attendancePercentage} size="large"></lightning-progress-bar>
+                                </div>
+                                <template if:true={hasAttendance}>
+                                    <lightning-datatable
+                                        key-field="id"
+                                        data={portalData.attendanceRecords}
+                                        columns={attendanceColumns}
+                                        hide-checkbox-column>
+                                    </lightning-datatable>
+                                </template>
+                                <template if:false={hasAttendance}>
+                                    <p class="slds-p-around_medium slds-text-color_weak">No attendance records found.</p>
+                                </template>
+                            </lightning-tab>
+
+                            <lightning-tab label="Exam Results">
+                                <template if:true={hasResults}>
+                                    <lightning-datatable
+                                        key-field="id"
+                                        data={portalData.examResults}
+                                        columns={resultColumns}
+                                        hide-checkbox-column>
+                                    </lightning-datatable>
+                                </template>
+                                <template if:false={hasResults}>
+                                    <p class="slds-p-around_medium slds-text-color_weak">No exam results available.</p>
+                                </template>
+                            </lightning-tab>
+
+                            <lightning-tab label="Fees">
+                                <template if:true={hasFees}>
+                                    <lightning-datatable
+                                        key-field="id"
+                                        data={portalData.fees}
+                                        columns={feeColumns}
+                                        hide-checkbox-column>
+                                    </lightning-datatable>
+                                </template>
+                                <template if:false={hasFees}>
+                                    <p class="slds-p-around_medium slds-text-color_weak">No fee records found.</p>
+                                </template>
+                            </lightning-tab>
+
+                            <lightning-tab label="Notifications">
+                                <template if:true={hasNotifications}>
+                                    <ul class="slds-has-dividers_bottom-space">
+                                        <template for:each={portalData.notifications} for:item="notif">
+                                            <li key={notif.id} class="slds-item slds-p-around_small">
+                                                <div class="slds-grid slds-wrap slds-grid_align-spread slds-grid_vertical-align-center">
+                                                    <div>
+                                                        <div class="slds-text-title_bold">
+                                                            {notif.title}
+                                                            <lightning-badge label={notif.priority} class="slds-m-left_x-small"></lightning-badge>
+                                                        </div>
+                                                        <p class="slds-text-body_small slds-m-top_xx-small">{notif.message}</p>
+                                                    </div>
+                                                    <div>
+                                                        <template if:true={notif.isUnread}>
+                                                            <lightning-button
+                                                                label="Mark Read"
+                                                                variant="neutral"
+                                                                data-id={notif.id}
+                                                                onclick={handleMarkRead}>
+                                                            </lightning-button>
+                                                        </template>
+                                                        <template if:false={notif.isUnread}>
+                                                            <lightning-badge label="Read"></lightning-badge>
+                                                        </template>
+                                                    </div>
+                                                </div>
+                                            </li>
+                                        </template>
+                                    </ul>
+                                </template>
+                                <template if:false={hasNotifications}>
+                                    <p class="slds-p-around_medium slds-text-color_weak">No notifications for this student.</p>
+                                </template>
+                            </lightning-tab>
+                        </lightning-tabset>
+                    </template>
+
+                    <template if:false={portalData}>
+                        <div class="slds-p-around_large slds-text-align_center slds-text-color_weak">
+                            Select a student from the dropdown above to view their academic profile.
+                        </div>
+                    </template>
+                </template>
+            </div>
+        </lightning-card>
+    </div>
+</template>

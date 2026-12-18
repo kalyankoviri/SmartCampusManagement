@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Faculty_Specialization_Length_Validation</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    NOT(ISBLANK(Specialization__c)),
+    LEN(TRIM(Specialization__c)) &lt; 3
+)</errorConditionFormula>
+    <errorDisplayField>Specialization__c</errorDisplayField>
+    <errorMessage>Specialization must contain at least 3 characters.</errorMessage>
+</ValidationRule>

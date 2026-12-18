@@ -1,0 +1,13 @@
+.eligibility-pass {
+    background-color: #ebf7e6;
+    border-color: #2e844a;
+    color: #194e31;
+    font-weight: 600;
+}
+
+.eligibility-fail {
+    background-color: #fef0f0;
+    border-color: #ba0517;
+    color: #8e030f;
+    font-weight: 600;
+}

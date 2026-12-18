@@ -1,0 +1,60 @@
+<template>
+    <div class="app-shell slds-box slds-p-around_none" onnavigateportal={handleNavigatePortal}>
+        <!-- Top Brand Header -->
+        <header class="shell-header slds-p-horizontal_large slds-p-vertical_medium">
+            <div class="slds-grid slds-wrap slds-grid_align-spread slds-grid_vertical-align-center">
+                <div class="slds-grid slds-grid_vertical-align-center">
+                    <lightning-icon icon-name="standard:education" size="medium" variant="inverse" class="slds-m-right_small"></lightning-icon>
+                    <div>
+                        <h1 class="shell-title">Smart Campus Management</h1>
+                        <p class="shell-subtitle">Unified Academic, Attendance, Finance &amp; Placement Portal</p>
+                    </div>
+                </div>
+                <div class="slds-m-top_x-small">
+                    <span class="active-pill">Active Module: {activeTabLabel}</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Body: Sidebar Navigation + Portal Content -->
+        <div class="slds-grid slds-wrap">
+            <nav class="shell-sidebar slds-col slds-size_1-of-1 slds-large-size_2-of-12 slds-p-around_small" aria-label="Portal Navigation">
+                <ul class="slds-nav-vertical__list">
+                    <template for:each={navItems} for:item="item">
+                        <li key={item.id} class={item.itemClass}>
+                            <button
+                                type="button"
+                                class="nav-btn slds-button slds-button_reset"
+                                data-id={item.id}
+                                onclick={handleNavClick}>
+                                <lightning-icon icon-name={item.icon} size="x-small" class="slds-m-right_x-small"></lightning-icon>
+                                <span>{item.label}</span>
+                            </button>
+                        </li>
+                    </template>
+                </ul>
+            </nav>
+
+            <main class="shell-content slds-col slds-size_1-of-1 slds-large-size_10-of-12">
+                <template if:true={isDashboard}>
+                    <c-campus-dashboard></c-campus-dashboard>
+                </template>
+                <template if:true={isStudent}>
+                    <c-student-portal></c-student-portal>
+                </template>
+                <template if:true={isFaculty}>
+                    <c-faculty-portal></c-faculty-portal>
+                </template>
+                <template if:true={isAttendance}>
+                    <c-attendance-screen></c-attendance-screen>
+                </template>
+                <template if:true={isFinance}>
+                    <c-finance-portal></c-finance-portal>
+                </template>
+                <template if:true={isPlacement}>
+                    <c-placement-portal></c-placement-portal>
+                </template>
+            </main>
+        </div>
+    </div>
+</template>

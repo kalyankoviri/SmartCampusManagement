@@ -1,0 +1,435 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionOverrides>
+        <actionName>Accept</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Accept</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Accept</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>CancelEdit</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>CancelEdit</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>CancelEdit</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Clone</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Clone</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Clone</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Delete</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Delete</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Delete</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Edit</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Edit</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Edit</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>List</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>List</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>List</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>New</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>New</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>New</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>SaveEdit</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>SaveEdit</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>SaveEdit</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Tab</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Tab</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>Tab</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <formFactor>Large</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <formFactor>Small</formFactor>
+        <type>Default</type>
+    </actionOverrides>
+    <allowInChatterGroups>false</allowInChatterGroups>
+    <compactLayoutAssignment>SYSTEM</compactLayoutAssignment>
+    <deploymentStatus>Deployed</deploymentStatus>
+    <enableActivities>false</enableActivities>
+    <enableBulkApi>true</enableBulkApi>
+    <enableFeeds>false</enableFeeds>
+    <enableHistory>false</enableHistory>
+    <enableLicensing>false</enableLicensing>
+    <enableReports>false</enableReports>
+    <enableSearch>true</enableSearch>
+    <enableSharing>true</enableSharing>
+    <enableStreamingApi>true</enableStreamingApi>
+    <externalSharingModel>ControlledByParent</externalSharingModel>
+    <label>Exam Result</label>
+    <nameField>
+        <label>Exam Result Name</label>
+        <type>Text</type>
+    </nameField>
+    <pluralLabel>Exam Results</pluralLabel>
+    <searchLayouts></searchLayouts>
+    <sharingModel>ControlledByParent</sharingModel>
+    <visibility>Public</visibility>
+    <fields>
+        <fullName>Examination__c</fullName>
+        <deleteConstraint>SetNull</deleteConstraint>
+        <label>Examination</label>
+        <referenceTo>Examination__c</referenceTo>
+        <relationshipLabel>Exam Results</relationshipLabel>
+        <relationshipName>Exam_Results</relationshipName>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Grade__c</fullName>
+        <externalId>false</externalId>
+        <formula>IF(
+    Percentage__c &gt;= 90, &quot;A+&quot;,
+    IF(
+        Percentage__c &gt;= 80, &quot;A&quot;,
+        IF(
+            Percentage__c &gt;= 70, &quot;B&quot;,
+            IF(
+                Percentage__c &gt;= 60, &quot;C&quot;,
+                IF(Percentage__c &gt;= 40, &quot;D&quot;, &quot;F&quot;)
+            )
+        )
+    )
+)</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Grade</label>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Marks_Obtained__c</fullName>
+        <externalId>false</externalId>
+        <label>Marks Obtained</label>
+        <precision>7</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Maximum_Marks__c</fullName>
+        <externalId>false</externalId>
+        <label>Maximum Marks</label>
+        <precision>7</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Percentage__c</fullName>
+        <formula>IF(
+    Maximum_Marks__c &gt; 0,
+    (Marks_Obtained__c / Maximum_Marks__c) * 100,
+    0
+)</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Percentage</label>
+        <precision>18</precision>
+        <required>false</required>
+        <scale>2</scale>
+        <trackTrending>false</trackTrending>
+        <type>Percent</type>
+    </fields>
+    <fields>
+        <fullName>Published__c</fullName>
+        <defaultValue>false</defaultValue>
+        <label>Published</label>
+        <trackTrending>false</trackTrending>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Remarks__c</fullName>
+        <label>Remarks</label>
+        <length>1000</length>
+        <trackTrending>false</trackTrending>
+        <type>LongTextArea</type>
+        <visibleLines>3</visibleLines>
+    </fields>
+    <fields>
+        <fullName>Result_Date__c</fullName>
+        <label>Result Date</label>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Date</type>
+    </fields>
+    <fields>
+        <fullName>Result_Number__c</fullName>
+        <displayFormat>RES-{00000}</displayFormat>
+        <externalId>false</externalId>
+        <label>Result Number</label>
+        <trackTrending>false</trackTrending>
+        <type>AutoNumber</type>
+    </fields>
+    <fields>
+        <fullName>Result_Status__c</fullName>
+        <externalId>false</externalId>
+        <formula>IF(
+    Percentage__c &gt;= 40,
+    &quot;Pass&quot;,
+    &quot;Fail&quot;
+)</formula>
+        <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+        <label>Result Status</label>
+        <required>false</required>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Student__c</fullName>
+        <label>Student</label>
+        <referenceTo>Student__c</referenceTo>
+        <relationshipLabel>Exam Results</relationshipLabel>
+        <relationshipName>Exam_Results</relationshipName>
+        <relationshipOrder>0</relationshipOrder>
+        <reparentableMasterDetail>false</reparentableMasterDetail>
+        <trackTrending>false</trackTrending>
+        <type>MasterDetail</type>
+        <writeRequiresMasterRead>false</writeRequiresMasterRead>
+    </fields>
+    <listViews>
+        <fullName>All</fullName>
+        <filterScope>Everything</filterScope>
+        <label>All</label>
+    </listViews>
+    <validationRules>
+        <fullName>Exam_Result_Examination_Required</fullName>
+        <active>true</active>
+        <errorConditionFormula>ISBLANK(Examination__c)</errorConditionFormula>
+        <errorDisplayField>Examination__c</errorDisplayField>
+        <errorMessage>Examination is required for every exam result.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Exam_Result_Student_Required</fullName>
+        <active>true</active>
+        <errorConditionFormula>ISBLANK(Student__c)</errorConditionFormula>
+        <errorDisplayField>Student__c</errorDisplayField>
+        <errorMessage>Student is required for every exam result.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Marks_Cannot_Be_Negative</fullName>
+        <active>true</active>
+        <errorConditionFormula>Marks_Obtained__c &lt; 0</errorConditionFormula>
+        <errorDisplayField>Marks_Obtained__c</errorDisplayField>
+        <errorMessage>Marks obtained cannot be negative.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Marks_Cannot_Exceed_Maximum</fullName>
+        <active>true</active>
+        <errorConditionFormula>AND(
+    Maximum_Marks__c &gt; 0,
+    Marks_Obtained__c &gt; Maximum_Marks__c
+)</errorConditionFormula>
+        <errorDisplayField>Marks_Obtained__c</errorDisplayField>
+        <errorMessage>Marks obtained cannot exceed maximum marks.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Marks_Obtained_Required</fullName>
+        <active>true</active>
+        <errorConditionFormula>ISBLANK(Marks_Obtained__c)</errorConditionFormula>
+        <errorDisplayField>Marks_Obtained__c</errorDisplayField>
+        <errorMessage>Marks obtained is required.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Publish_Only_After_Exam_Completion</fullName>
+        <active>true</active>
+        <errorConditionFormula>AND(
+    Published__c,
+    NOT(
+        ISPICKVAL(
+            Examination__r.Exam_Status__c,
+            &quot;Completed&quot;
+        )
+    )
+)</errorConditionFormula>
+        <errorDisplayField>Published__c</errorDisplayField>
+        <errorMessage>Results can only be published after the examination is completed.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Published_Result_Cannot_Be_Unpublished</fullName>
+        <active>true</active>
+        <errorConditionFormula>AND(
+    PRIORVALUE(Published__c),
+    NOT(Published__c)
+)</errorConditionFormula>
+        <errorDisplayField>Published__c</errorDisplayField>
+        <errorMessage>Once published, a result cannot be unpublished.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Published_Result_Date_Required</fullName>
+        <active>true</active>
+        <errorConditionFormula>AND(
+    Published__c,
+    ISBLANK(Result_Date__c)
+)</errorConditionFormula>
+        <errorDisplayField>Result_Date__c</errorDisplayField>
+        <errorMessage>Result date is required before publishing the result.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Published_Result_Marks_Required</fullName>
+        <active>true</active>
+        <errorConditionFormula>AND(
+    Published__c,
+    OR(
+        ISBLANK(Marks_Obtained__c),
+        ISBLANK(Maximum_Marks__c)
+    )
+)</errorConditionFormula>
+        <errorDisplayField>Published__c</errorDisplayField>
+        <errorMessage>Marks obtained and maximum marks are required before publishing.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Result_Date_After_Exam_Date</fullName>
+        <active>true</active>
+        <errorConditionFormula>AND(
+    NOT(ISBLANK(Result_Date__c)),
+    Result_Date__c &lt; Examination__r.Exam_Date__c
+)</errorConditionFormula>
+        <errorDisplayField>Result_Date__c</errorDisplayField>
+        <errorMessage>Result date cannot be earlier than the examination date.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Result_Date_Cannot_Be_Future</fullName>
+        <active>true</active>
+        <errorConditionFormula>Result_Date__c &gt; TODAY()</errorConditionFormula>
+        <errorDisplayField>Result_Date__c</errorDisplayField>
+        <errorMessage>Result date cannot be in the future.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Result_Date_Required</fullName>
+        <active>true</active>
+        <errorConditionFormula>ISBLANK(Result_Date__c)</errorConditionFormula>
+        <errorDisplayField>Result_Date__c</errorDisplayField>
+        <errorMessage>Result date is required.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Result_Date_Validation</fullName>
+        <active>true</active>
+        <errorConditionFormula>AND(
+    Published__c,
+    Result_Date__c &lt; TODAY() - 3650
+)</errorConditionFormula>
+        <errorDisplayField>Result_Date__c</errorDisplayField>
+        <errorMessage>Published result date cannot be more than 10 years old.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Result_Maximum_Marks_Positive</fullName>
+        <active>true</active>
+        <errorConditionFormula>Maximum_Marks__c &lt;= 0</errorConditionFormula>
+        <errorDisplayField>Maximum_Marks__c</errorDisplayField>
+        <errorMessage>Maximum marks must be greater than zero.</errorMessage>
+    </validationRules>
+    <validationRules>
+        <fullName>Result_Remarks_Length_Validation</fullName>
+        <active>true</active>
+        <errorConditionFormula>AND(
+    NOT(ISBLANK(Remarks__c)),
+    LEN(TRIM(Remarks__c)) &lt; 5
+)</errorConditionFormula>
+        <errorDisplayField>Remarks__c</errorDisplayField>
+        <errorMessage>Result remarks must contain at least 5 characters.</errorMessage>
+    </validationRules>
+</CustomObject>

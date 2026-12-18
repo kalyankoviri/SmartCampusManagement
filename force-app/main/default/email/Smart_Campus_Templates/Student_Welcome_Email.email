@@ -1,0 +1,15 @@
+Dear {!Student__c.Name},
+
+Welcome to the Smart Campus Management System!
+
+Your student profile has been successfully registered with the following details:
+- Student ID: {!Student__c.Student_Id__c}
+- Department: {!Student__c.Department__c}
+- Admission Date: {!Student__c.Admission_Date__c}
+- Status: {!Student__c.Status__c}
+- Registered Email: {!Student__c.Email__c}
+
+You can now access your academic schedules, attendance records, fee details, and placement opportunities through the Smart Campus portal.
+
+Best Regards,
+Smart Campus Administration

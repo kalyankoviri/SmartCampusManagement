@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Job_Minimum_CGPA_Validation</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    NOT(ISBLANK(CGPA__c)),
+    NOT(ISBLANK(Job_Posting__r.Minimum_CGPA__c)),
+    CGPA__c &lt; Job_Posting__r.Minimum_CGPA__c
+)</errorConditionFormula>
+    <errorDisplayField>CGPA__c</errorDisplayField>
+    <errorMessage>Student CGPA does not meet the minimum eligibility criteria for this job.</errorMessage>
+</ValidationRule>

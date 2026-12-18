@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Read_Date_After_Sent_Date</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    NOT(ISBLANK(Read_Date__c)),
+    NOT(ISBLANK(Sent_Date__c)),
+    Read_Date__c &lt; Sent_Date__c
+)</errorConditionFormula>
+    <errorDisplayField>Read_Date__c</errorDisplayField>
+    <errorMessage>Read date cannot be earlier than sent date.</errorMessage>
+</ValidationRule>

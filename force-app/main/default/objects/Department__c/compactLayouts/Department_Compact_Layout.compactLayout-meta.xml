@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Department_Compact_Layout</fullName>
+    <fields>Name</fields>
+    <fields>Department_Code__c</fields>
+    <fields>Department_Head__c</fields>
+    <fields>Status__c</fields>
+    <fields>Student_Count__c</fields>
+    <fields>Department_Email__c</fields>
+    <label>Department Compact Layout</label>
+</CompactLayout>

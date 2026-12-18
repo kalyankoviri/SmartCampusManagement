@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Faculty_ID_Format_Validation</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    NOT(ISBLANK(Faculty_ID__c)),
+    NOT(REGEX(Faculty_ID__c, &quot;^FAC[0-9]{4}$&quot;))
+)</errorConditionFormula>
+    <errorDisplayField>Faculty_ID__c</errorDisplayField>
+    <errorMessage>Faculty ID must follow the format FAC followed by 4 digits (e.g., FAC1001).</errorMessage>
+</ValidationRule>

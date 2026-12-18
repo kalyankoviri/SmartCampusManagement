@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Notification_Recipient_Required</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISBLANK(Student__c),
+    ISBLANK(Faculty__c)
+)</errorConditionFormula>
+    <errorMessage>Select at least one recipient: Student or Faculty.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Expiry_Date_After_Publish_Date</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    NOT(ISBLANK(Publish_Date__c)),
+    NOT(ISBLANK(Expiry_Date__c)),
+    Expiry_Date__c &lt;= Publish_Date__c
+)</errorConditionFormula>
+    <errorDisplayField>Expiry_Date__c</errorDisplayField>
+    <errorMessage>Expiry date must be later than publish date.</errorMessage>
+</ValidationRule>

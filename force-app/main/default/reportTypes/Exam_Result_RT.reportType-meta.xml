@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ReportType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <baseObject>Exam_Result__c</baseObject>
+    <category>other</category>
+    <deployed>true</deployed>
+    <description>Custom Report Type for Exam Result records</description>
+    <label>Exam Results</label>
+    <sections>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>Id</field>
+            <table>Exam_Result__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Name</field>
+            <table>Exam_Result__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Student__c</field>
+            <table>Exam_Result__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Examination__c</field>
+            <table>Exam_Result__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Marks_Obtained__c</field>
+            <table>Exam_Result__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Maximum_Marks__c</field>
+            <table>Exam_Result__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Percentage__c</field>
+            <table>Exam_Result__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Grade__c</field>
+            <table>Exam_Result__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Result_Status__c</field>
+            <table>Exam_Result__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>true</checkedByDefault>
+            <field>Published__c</field>
+            <table>Exam_Result__c</table>
+        </columns>
+        <columns>
+            <checkedByDefault>false</checkedByDefault>
+            <field>CreatedDate</field>
+            <table>Exam_Result__c</table>
+        </columns>
+        <masterLabel>Exam Result</masterLabel>
+    </sections>
+</ReportType>
